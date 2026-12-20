@@ -565,17 +565,17 @@ function simulate(planet, params = {}, onProgress) {
   // ---------------------------------------------------------------------
   // Fleuves : écoulement D8 après comblement des cuvettes (priority-flood, Barnes et al. 2014)
   // ---------------------------------------------------------------------
-  const rivers = routeRunoff(planet, ann.runoff, pr.yearDays);
+  const rivers = routeRunoff(planet, ann.runoff, pr.yearDays, ROmon);
 
   progress(1, 'Terminé');
   return {
     params: pr, W, H, N, phiH, phiF, decl: ins.decl, insolation: ins.Q,
     monthly: { T: Tmon, P: Pmon, snowfall: Smon, E: Emon, PET: PETmon, AET: AETmon, runoff: ROmon, soil: SOILmon, snow: SNOWmon, U: Umon, V: Vmon, pressure: Pres, cloud: Cmon, Wv: Wmon },
-    annual: ann, discharge: rivers.discharge, basin: rivers.basin, downstream: rivers.down,
+    annual: ann, discharge: rivers.discharge, dischargeMonthly: rivers.monthly, basin: rivers.basin, downstream: rivers.down,
   };
 }
 
-function routeRunoff(planet, runoff, yearDays) {
+function routeRunoff(planet, runoff, yearDays, monthlyRunoff) {
   const W = planet.W, H = planet.H, N = W * H, z = planet.elev, ocean = planet.ocean;
   const filled = new Float32Array(N), done = new Uint8Array(N), down = new Int32Array(N).fill(-1);
   // file de priorité (tas binaire) sur l'altitude comblée
@@ -592,13 +592,16 @@ function routeRunoff(planet, runoff, yearDays) {
   // cumul de l'eau, de l'amont vers l'aval (ordre décroissant d'altitude comblée)
   const order = Array.from({ length: N }, (_, k) => k).filter(k => !ocean[k]).sort((a, b) => filled[b] - filled[a]);
   const q = new Float32Array(N), basin = new Float32Array(N), sec = yearDays * 86400;
+  // débit de chaque mois : même routage avec l'écoulement du mois (sans délai de propagation)
+  const qm = monthlyRunoff ? monthlyRunoff.map(() => new Float32Array(N)) : [];
   for (const k of order) {
-    const a = planet.area[(k / W) | 0];
+    const a = planet.area[(k / W) | 0], d = down[k], land = d >= 0 && !ocean[d];
     q[k] += runoff[k] / 1000 * a / sec;                          // m³/s produits dans la case
     basin[k] += a / 1e6;                                          // bassin versant (km²)
-    if (down[k] >= 0 && !ocean[down[k]]) { q[down[k]] += q[k]; basin[down[k]] += basin[k]; }
+    if (land) { q[d] += q[k]; basin[d] += basin[k]; }
+    for (let m = 0; m < qm.length; m++) { qm[m][k] += monthlyRunoff[m][k] / 1000 * a / (sec / 12); if (land) qm[m][d] += qm[m][k]; }
   }
-  return { discharge: q, basin, down };
+  return { discharge: q, monthly: qm, basin, down };
 }
 
 const Climat = { DEFAULTS, simulate, insolation, dailyInsolation, solarLongitude, thornthwaite, heatIndex, esat, blurSphere, makeDiffuser };

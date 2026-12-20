@@ -7,7 +7,8 @@ onmessage = e => {
   const cls = Biomes.classify(planet, clim);
   const M = clim.monthly, tr = [];
   const flat = name => { const out = new Float32Array(12 * clim.N); for (let m = 0; m < 12; m++) out.set(M[name][m], m * clim.N); tr.push(out.buffer); return out; };
-  const monthly = {}; for (const n of ['T', 'P', 'snowfall', 'PET', 'AET', 'soil', 'snow', 'U', 'V', 'pressure', 'cloud']) monthly[n] = flat(n);
+  const monthly = {}; for (const n of ['T', 'P', 'snowfall', 'PET', 'AET', 'runoff', 'soil', 'snow', 'U', 'V', 'pressure', 'cloud']) monthly[n] = flat(n);
+  M.discharge = clim.dischargeMonthly; monthly.discharge = flat('discharge');
   const annual = clim.annual; for (const n in annual) tr.push(annual[n].buffer);
   tr.push(planet.elev.buffer, planet.ocean.buffer, clim.discharge.buffer, clim.downstream.buffer, clim.basin.buffer, cls.koppen.buffer, cls.holdridge.buffer, cls.whittaker.buffer);
   postMessage({
