@@ -9,7 +9,7 @@ Une carte de 2 000 × 2 000 m, à 1 pixel par mètre :
 - une plaine en légère pente (1,5 m par km), avec une ou deux collines ;
 - une rivière à méandres (courbe engendrée par un sinus, Langbein & Leopold 1966) ;
 - l'humidité du sol de 0 (sec) à 1 (humide), qui combine l'indice TWI = ln(a / tan β), la hauteur au-dessus de la rivière et la distance à l'eau ;
-- une grille numérotée créée avec la carte (cases de 50, 100 ou 200 m), avec un résumé par case ;
+- une grille numérotée créée avec la carte : 1 case = 1 m × 1 m, soit 4 000 000 cases (regroupement possible en 10 m ou 100 m) ;
 - pas de végétation pour l'instant.
 
 ## Fichiers
@@ -34,8 +34,9 @@ puis ouvre http://localhost:8000.
 ## Utiliser le terrain dans du code
 
 ```js
-const t = new Terrain({ seed: 7, hills: 2, gridCell: 100 });
+const t = new Terrain({ seed: 7, hills: 2 });   // gridCell: 1 par défaut
 t.info(512, 830);        // { cell, alt, water, depth, slope, distWater, humidity }
 t.cellId(512, 830);      // numéro de la case
-t.grid.cells[0];         // résumé de la case 1
+t.cell(1);               // détail de la case 1 (coin en haut à gauche)
+t.cellId(1999, 1999);    // 4000000, la dernière case
 ```

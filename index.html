@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plaine et rivière</title>
-<meta name="claude:search" content="Carte de terrain générée de 2 km sur 2 km, à 1 mètre par pixel : une plaine en légère pente traversée par une rivière à méandres, avec une ou deux collines. On zoome, on se déplace, on lit au survol l'altitude, la pente, l'humidité du sol de 0 à 1 et la distance à l'eau. Une grille numérotée découpe la carte en cases dont on voit le résumé, et on régénère une nouvelle carte. Ressemble à une carte topographique ombrée avec courbes de niveau, base d'une future simulation d'animaux.">
+<meta name="claude:search" content="Carte de terrain générée de 2 km sur 2 km, à 1 mètre par pixel : une plaine en légère pente traversée par une rivière à méandres, avec une ou deux collines. On zoome, on se déplace, on lit au survol l'altitude, la pente, l'humidité du sol de 0 à 1 et la distance à l'eau. Une grille numérotée découpe la carte en 4 millions de cases de 1 m², dont on voit le détail, et on régénère une nouvelle carte. Ressemble à une carte topographique ombrée avec courbes de niveau, base d'une future simulation d'animaux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -28,6 +28,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding-top
 #zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 #scale{position:absolute;left:10px;bottom:10px;color:#fff;font-size:13px;background:rgba(20,16,10,.7);padding:3px 8px 6px;border-radius:5px}
 #scale i{display:block;height:6px;border:2px solid #fff;border-top:0;margin-top:2px;box-shadow:0 1px 2px #000}
+#gridhint{position:absolute;left:50%;transform:translateX(-50%);top:10px;color:#fff;font-size:13px;background:rgba(20,16,10,.7);padding:4px 10px;border-radius:5px}#gridhint:empty{display:none}
 #tip{position:absolute;pointer-events:none;background:rgba(20,16,10,.85);color:#fff;font-size:13px;padding:6px 9px;border-radius:5px;white-space:nowrap}
 #tip[hidden]{display:none}
 aside{display:flex;flex-direction:column;gap:16px}
@@ -71,6 +72,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:1
       <canvas id="map" aria-label="Carte du terrain"></canvas>
       <div id="zoom"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button><button id="zfit" aria-label="Voir toute la carte">⤢</button></div>
       <div id="scale"><span id="scl">200 m</span><i id="sbar"></i></div>
+      <div id="gridhint" aria-live="polite"></div>
       <div id="tip" hidden></div>
       <div id="busy">Génération du terrain…</div>
     </div>
@@ -104,7 +106,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:1
       <label for="rw">Largeur de la rivière <b id="rwv">22 m</b></label>
       <input type="range" id="rw" min="6" max="60" step="1" value="22">
       <label for="gs">Taille des cases de la grille</label>
-      <select id="gs"><option value="50">50 m (1 600 cases)</option><option value="100" selected>100 m (400 cases)</option><option value="200">200 m (100 cases)</option></select>
+      <select id="gs"><option value="1" selected>1 m (4 000 000 cases)</option><option value="10">10 m (40 000 cases)</option><option value="100">100 m (400 cases)</option></select>
       <label for="me">Méandres <b id="mev">1</b></label>
       <input type="range" id="me" min="0" max="1.6" step="0.1" value="1">
       <div class="row"><button id="rand">Au hasard</button><button id="gen" class="main">Générer</button></div>
@@ -118,7 +120,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:1
   <div><h3>La rivière suit le modèle des méandres</h3><p>Son tracé est une courbe « engendrée par un sinus » (Langbein et Leopold, 1966) : la direction θ change le long du cours selon θ(s) = ω·sin(2πs/λ), avec une longueur d'onde λ d'environ 12 fois la largeur, comme dans les vraies rivières. Un bruit lent rend chaque boucle différente.</p></div>
   <div><h3>L'eau descend vers l'aval</h3><p>La plaine s'abaisse de 1,5 m par kilomètre d'ouest en est. Le niveau de l'eau baisse le long du cours, les berges dominent l'eau d'environ 1 m et le lit forme une cuvette, plus profonde au milieu.</p></div>
   <div><h3>L'humidité va de 0 (sec) à 1 (humide)</h3><p>Elle combine l'indice d'humidité topographique TWI = ln(a / tan β) (Beven et Kirkby, 1979), où a est la surface drainée en amont calculée par écoulement D8 et β la pente, la hauteur au-dessus de la rivière (la nappe est proche dans la plaine basse) et la proximité des berges. Elle est ensuite lissée sur une dizaine de mètres. L'eau vaut 1, les sommets des collines sont les plus secs.</p></div>
-  <div><h3>La grille est numérotée à la création</h3><p>Les cases sont numérotées de gauche à droite puis de haut en bas, la case 1 en haut à gauche. Chaque case garde son altitude moyenne, minimale et maximale, sa part d'eau et son humidité moyenne. Clique sur une case pour voir son résumé.</p></div>
+  <div><h3>Une case = 1 m × 1 m</h3><p>La grille est créée avec la carte : 2 000 colonnes × 2 000 lignes, soit 4 000 000 cases numérotées de gauche à droite puis de haut en bas (case 1 en haut à gauche, case 4 000 000 en bas à droite). Chaque case correspond exactement à une cellule de données, avec sa propre altitude, pente, humidité et distance à l'eau. Les traits apparaissent en zoomant, les numéros en zoomant encore. On peut aussi regrouper par cases de 10 m ou 100 m.</p></div>
   <div><h3>Prêt pour les animaux</h3><p>Chaque mètre carré garde son altitude, sa pente, son humidité, l'eau et la distance à l'eau la plus proche (transformée de distance exacte). Les animaux s'en serviront pour boire, se déplacer et choisir où vivre. Le code est dans terrain.js, séparé de l'affichage.</p></div>
 </section>
 <script src="terrain.js"></script>
@@ -201,7 +203,7 @@ function size() {
 function fit() { view = { x: 0, y: 0, z: cv.width / (T ? T.size : 2000) }; clamp(); }
 function clamp() {
   const S = T ? T.size : 2000, min = cv.width / S;
-  view.z = Math.max(min, Math.min(view.z, 40 * (devicePixelRatio || 1)));
+  view.z = Math.max(min, Math.min(view.z, 90 * (devicePixelRatio || 1)));
   const vw = cv.width / view.z, vh = cv.height / view.z;
   view.x = Math.max(0, Math.min(S - vw, view.x)); view.y = Math.max(0, Math.min(S - vh, view.y));
 }
@@ -215,17 +217,22 @@ function draw() {
     const g = T.grid, px = g.cell * view.z;
     const c0 = Math.floor(view.x / g.cell), c1 = Math.min(g.cols - 1, Math.floor((view.x + cv.width / view.z) / g.cell));
     const r0 = Math.floor(view.y / g.cell), r1 = Math.min(g.rows - 1, Math.floor((view.y + cv.height / view.z) / g.cell));
+    const show = px / dpr0 >= 6;
     ctx.lineWidth = dpr0; ctx.strokeStyle = 'rgba(255,255,255,.45)';
     ctx.beginPath();
+    if (show) {
     for (let c = c0; c <= c1 + 1; c++) { const X = Math.round((c * g.cell - view.x) * view.z) + .5; ctx.moveTo(X, 0); ctx.lineTo(X, cv.height); }
     for (let r = r0; r <= r1 + 1; r++) { const Y = Math.round((r * g.cell - view.y) * view.z) + .5; ctx.moveTo(0, Y); ctx.lineTo(cv.width, Y); }
+    }
     ctx.stroke();
     if (sel) {
       const X = (sel.x0 - view.x) * view.z, Y = (sel.y0 - view.y) * view.z;
-      ctx.lineWidth = 3 * dpr0; ctx.strokeStyle = '#ff6f3c'; ctx.strokeRect(X, Y, sel.size * view.z, sel.size * view.z);
+      const w = Math.max(sel.size * view.z, 8 * dpr0), o = (w - sel.size * view.z) / 2;
+      ctx.lineWidth = 3 * dpr0; ctx.strokeStyle = '#ff6f3c'; ctx.strokeRect(X - o, Y - o, w, w);
     }
-    const fs = Math.min(15, Math.max(11, px / dpr0 / 3.4)) * dpr0;
-    if (px / dpr0 >= 30) {
+    const fs = 11 * dpr0, digits = String(g.count).length;
+    $('gridhint').textContent = show ? '' : `Zoome pour voir les cases de ${g.cell} m`;
+    if (px / dpr0 >= digits * 6.8 + 8 && (c1 - c0 + 1) * (r1 - r0 + 1) < 3000) {
       ctx.font = `600 ${fs}px Inter, sans-serif`; ctx.textBaseline = 'top';
       ctx.lineWidth = 3 * dpr0; ctx.strokeStyle = 'rgba(0,0,0,.65)'; ctx.fillStyle = '#fff';
       for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
@@ -237,6 +244,7 @@ function draw() {
     const X = (sel.x0 - view.x) * view.z, Y = (sel.y0 - view.y) * view.z;
     ctx.lineWidth = 3 * dpr0; ctx.strokeStyle = '#ff6f3c'; ctx.strokeRect(X, Y, sel.size * view.z, sel.size * view.z);
   }
+  if (!$('grid').checked) $('gridhint').textContent = '';
   // échelle : longueur ronde proche de 110 px à l'écran
   const dpr = devicePixelRatio || 1, mPerCss = dpr / view.z, target = 110 * mPerCss;
   const nice = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(v => v >= target * 0.6) || 1000;
@@ -269,7 +277,7 @@ wrap.addEventListener('pointermove', e => {
   const mx = view.x + p[0] / view.z, my = view.y + p[1] / view.z;
   if (mx < 0 || my < 0 || mx >= T.size || my >= T.size) { $('tip').hidden = true; return; }
   const i = Math.floor(my) * T.size + Math.floor(mx);
-  const cid = Math.floor(my / T.grid.cell) * T.grid.cols + Math.floor(mx / T.grid.cell) + 1;
+  const cid = (Math.floor(my / T.grid.cell) * T.grid.cols + Math.floor(mx / T.grid.cell) + 1).toLocaleString('fr-FR');
   const lines = [`Case n° ${cid} · x ${Math.floor(mx)} m, y ${Math.floor(my)} m`, `Altitude ${T.alt[i].toFixed(1)} m`, `Humidité ${T.humidity[i].toFixed(2).replace('.', ',')}`];
   if (T.water[i]) lines.push(`Dans l'eau, profondeur ${T.depth[i].toFixed(1)} m`);
   else lines.push(`Pente ${T.slope[i].toFixed(1)}°`, `Eau à ${Math.round(T.distWater[i])} m`);
@@ -282,7 +290,7 @@ wrap.addEventListener('pointermove', e => {
 const up = e => {
   if (e.type === 'pointerup' && downAt && T && ptrs.size === 1 && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) < 6) {
     const p = toCanvas(e), mx = view.x + p[0] / view.z, my = view.y + p[1] / view.z;
-    if (mx >= 0 && my >= 0 && mx < T.size && my < T.size) select(T.grid.cells[Math.floor(my / T.grid.cell) * T.grid.cols + Math.floor(mx / T.grid.cell)]);
+    if (mx >= 0 && my >= 0 && mx < T.size && my < T.size) select(Terrain.cellSummary(T, Math.floor(my / T.grid.cell) * T.grid.cols + Math.floor(mx / T.grid.cell) + 1));
   }
   downAt = null; ptrs.delete(e.pointerId); pinch = 0; if (!ptrs.size) wrap.classList.remove('drag'); };
 wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', up);
@@ -290,14 +298,24 @@ wrap.addEventListener('pointerleave', () => { $('tip').hidden = true; });
 const f1 = v => v.toFixed(1).replace('.', ',');
 function select(c) {
   sel = c; draw();
-  $('ctitle').textContent = `Case n° ${c.id}`;
-  const rows = [
+  $('ctitle').textContent = `Case n° ${c.id.toLocaleString('fr-FR')}`;
+  const one = c.size === 1;
+  const rows = one ? [
+    ['Position', `colonne ${c.col}, ligne ${c.row}`],
+    ['Surface', '1 m × 1 m'],
+    ['Altitude', f1(c.alt) + ' m'],
+    ['Pente', f1(c.slope) + '°'],
+    ['Eau', c.water ? 'oui' : 'non'],
+    ["Distance à l'eau", Math.round(c.distWater) + ' m'],
+    ['Humidité', c.humidity.toFixed(2).replace('.', ',')],
+  ] : [
     ['Position', `colonne ${c.col}, ligne ${c.row}`],
     ['Coin', `x ${c.x0} m, y ${c.y0} m`],
     ['Altitude moyenne', f1(c.alt) + ' m'],
     ['Altitude min – max', `${f1(c.altMin)} – ${f1(c.altMax)} m`],
     ["Part d'eau", Math.round(c.water * 100) + ' %'],
     ['Humidité moyenne', c.humidity.toFixed(2).replace('.', ',')],
+    ['Surface', `${c.size} m × ${c.size} m`],
   ];
   const box = $('cinfo'); box.textContent = '';
   const dl = document.createElement('dl');
@@ -329,8 +347,8 @@ function figs() {
     [(T.waterArea / 10000).toFixed(1).replace('.', ',') + ' ha', 'surface en eau'],
     ...T.hills.map((h, k) => [Math.round(h.top) + ' m', `sommet de la colline ${k + 1}`]),
     [Math.round(T.maxAlt - T.minAlt) + ' m', 'dénivelé total de la carte'],
-    [(T.grid.cells.reduce((a, c) => a + c.humidity, 0) / T.grid.count).toFixed(2).replace('.', ','), 'humidité moyenne du sol (0 sec, 1 humide)'],
-    [T.grid.count + ' cases', `grille de ${T.grid.cell} m × ${T.grid.cell} m`],
+    [(T.humidity.reduce((a, v) => a + v, 0) / T.humidity.length).toFixed(2).replace('.', ','), 'humidité moyenne du sol (0 sec, 1 humide)'],
+    [T.grid.count.toLocaleString('fr-FR') + ' cases', `grille de ${T.grid.cell} m × ${T.grid.cell} m`],
   ];
   $('figs').innerHTML = f.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
 }
@@ -356,7 +374,7 @@ $('rand').onclick = () => { $('seed').value = Math.floor(Math.random() * 100000)
 // garder les réglages si la page se recharge
 function save() { window.claude?.hot?.snapshot?.(() => P()); }
 function start(d) {
-  if (d && d.seed !== undefined) { $('seed').value = d.seed; $('hills').value = d.hills; $('hh').value = d.hillHeight; $('rw').value = d.riverWidth; $('me').value = d.meander; if (d.gridCell) $('gs').value = d.gridCell; }
+  if (d && d.seed !== undefined) { $('seed').value = d.seed; $('hills').value = d.hills; $('hh').value = d.hillHeight; $('rw').value = d.riverWidth; $('me').value = d.meander; if (d.gridCell) $('gs').value = d.gridCell; if (!$('gs').value) $('gs').value = '1'; }
   labels(); size(); generate();
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});

@@ -8,7 +8,8 @@
 //   distWater  distance à l'eau la plus proche (m)
 //   flow       surface drainée en amont de la cellule (m²), par écoulement D8
 //   humidity   humidité du sol, de 0 (sec) à 1 (humide / dans l'eau)
-//   grid       grille numérotée (cases de gridCell m), avec un résumé par case
+//   grid       grille numérotée : par défaut 1 case = 1 m × 1 m, soit 4 000 000 cases.
+//              Case n° id = y*cols + x + 1 (case 1 en haut à gauche). Résumé : Terrain.cellSummary.
 (function (root) {
 'use strict';
 
@@ -80,7 +81,7 @@ const DEFAULTS = {
   riverWidth: 22,      // largeur moyenne de la rivière (m)
   riverDepth: 2.5,     // profondeur maximale (m)
   meander: 1,          // force des méandres (0 = droite, 2 = très sinueuse)
-  gridCell: 100,       // côté d'une case de la grille numérotée (m)
+  gridCell: 1,         // côté d'une case de la grille numérotée (m) : 1 case = 1 m²
 };
 
 class Terrain {
@@ -271,19 +272,12 @@ class Terrain {
 
     // 7) Grille numérotée : cases de gridCell × gridCell m, numérotées de 1 à n,
     //    de gauche à droite puis de haut en bas (case 1 en haut à gauche).
+    //    Avec gridCell = 1, chaque case est exactement une cellule de données (1 m²) :
+    //    son altitude, son humidité, etc. sont lues directement dans les tableaux.
+    //    Le résumé d'une case est calculé à la demande (Terrain.cellSummary), pour ne pas
+    //    créer 4 millions d'objets.
     const gc = pr.gridCell, cols = Math.ceil(S / gc), rows = Math.ceil(S / gc);
-    const cells = [];
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const x0 = c * gc, y0 = r * gc, x1 = Math.min(S, x0 + gc), y1 = Math.min(S, y0 + gc);
-      let sa = 0, sh = 0, sw = 0, n = 0, amin = 1e9, amax = -1e9;
-      for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) {
-        const i = yy * S + xx; sa += alt[i]; sh += hum[i]; sw += water[i]; n++;
-        if (alt[i] < amin) amin = alt[i]; if (alt[i] > amax) amax = alt[i];
-      }
-      cells.push({ id: r * cols + c + 1, col: c + 1, row: r + 1, x0, y0, size: gc,
-        alt: sa / n, altMin: amin, altMax: amax, humidity: sh / n, water: sw / n });
-    }
-    this.grid = { cell: gc, cols, rows, count: cols * rows, cells };
+    this.grid = { cell: gc, cols, rows, count: cols * rows };
 
     // Statistiques
     let mn = 1e9, mx = -1e9, wa = 0;
@@ -295,11 +289,26 @@ class Terrain {
   idx(x, y) { return Math.floor(y) * this.size + Math.floor(x); }
   // numéro de la case de la grille qui contient le point (x, y)
   cellId(x, y) { const g = this.grid; return Math.floor(y / g.cell) * g.cols + Math.floor(x / g.cell) + 1; }
+  cell(id) { return Terrain.cellSummary(this, id); }
   info(x, y) {
     const i = this.idx(x, y);
     return { cell: this.cellId(x, y), alt: this.alt[i], water: !!this.water[i], depth: this.depth[i], slope: this.slope[i], distWater: this.distWater[i], humidity: this.humidity[i] };
   }
 }
+
+// Résumé d'une case de la grille (fonctionne avec un Terrain ou avec les données envoyées par le worker).
+Terrain.cellSummary = function (t, id) {
+  const g = t.grid, S = t.size, c = (id - 1) % g.cols, r = Math.floor((id - 1) / g.cols);
+  const x0 = c * g.cell, y0 = r * g.cell, x1 = Math.min(S, x0 + g.cell), y1 = Math.min(S, y0 + g.cell);
+  let sa = 0, sh = 0, sw = 0, ss = 0, n = 0, amin = 1e9, amax = -1e9, dmin = 1e9;
+  for (let yy = y0; yy < y1; yy++) for (let xx = x0; xx < x1; xx++) {
+    const i = yy * S + xx; sa += t.alt[i]; sh += t.humidity[i]; sw += t.water[i]; ss += t.slope[i]; n++;
+    if (t.alt[i] < amin) amin = t.alt[i]; if (t.alt[i] > amax) amax = t.alt[i];
+    if (t.distWater[i] < dmin) dmin = t.distWater[i];
+  }
+  return { id, col: c + 1, row: r + 1, x0, y0, size: g.cell, area: n,
+    alt: sa / n, altMin: amin, altMax: amax, slope: ss / n, humidity: sh / n, water: sw / n, distWater: dmin };
+};
 
 Terrain.DEFAULTS = DEFAULTS;
 root.Terrain = Terrain;
