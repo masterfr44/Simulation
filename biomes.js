@@ -206,7 +206,16 @@ function aptitude(esp, cond) {
   } else fH = cond.humidity > 0.08 && cond.humidity < 0.95 ? 1 : 0;   // indifférente, sauf extrêmes
   // chaleur : écart à l'indice T d'Ellenberg (null = indifférente)
   const te = esp.ellenberg && esp.ellenberg.T_temperature;
-  const fT = te == null ? 1 : Math.exp(-Math.pow((cond.Tell - te) / 1.5, 2));
+  // plage optimale [bas, haut] de la fiche :
+  //  - le mois le plus froid ne doit pas dépasser bas + 2 °C : une plante de climat à saisons
+  //    ne pousse pas sous les tropiques, où il n'y a jamais de saison fraîche ;
+  //  - pour une espèce indifférente (T = null), l'été ne doit être ni trop chaud ni trop froid.
+  const opt = esp.temperature_C && esp.temperature_C.optimum;
+  let fT = te == null ? 1 : Math.exp(-Math.pow((cond.Tell - te) / 1.5, 2));
+  if (opt) {
+    fT *= Math.exp(-Math.pow(Math.max(0, cond.Tcold - (opt[0] + 2)) / 2, 2));
+    if (te == null) fT *= Math.exp(-Math.pow(Math.max(0, cond.Thot - opt[1], opt[0] - 8 - cond.Thot) / 3, 2));
+  }
   // gel : le froid extrême d'un hiver ≈ mois le plus froid − 15 °C
   const gel = esp.temperature_C && esp.temperature_C.resistance_gel;
   const fG = gel == null ? 1 : cond.Tcold - 15 >= gel ? 1 : Math.max(0, 1 - (gel - (cond.Tcold - 15)) / 8);
@@ -214,7 +223,10 @@ function aptitude(esp, cond) {
   const seuil = esp.temperature_C && esp.temperature_C.seuil_croissance;
   const nm = seuil == null ? 12 : cond.T.filter(t => t >= seuil).length;
   const fS = Math.min(1, nm / 3);
-  return { score: fH * fT * fG * fS, humidite: fH, chaleur: fT, gel: fG, saison: fS };
+  // chaleur extrême : le jour le plus chaud d'un été ≈ mois le plus chaud + 8 °C
+  const tmax = esp.temperature_C && esp.temperature_C.maximum_supporte;
+  const fC = tmax == null ? 1 : cond.Thot + 8 <= tmax ? 1 : Math.max(0, 1 - (cond.Thot + 8 - tmax) / 4);
+  return { score: fH * fT * fG * fS * fC, humidite: fH, chaleur: fT, gel: fG, saison: fS, canicule: fC };
 }
 
 // Toutes les espèces d'un catalogue (tableau de fichiers d'environnement), triées par aptitude.

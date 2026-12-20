@@ -19,6 +19,18 @@
     "exposition au soleil",
     "embroussaillement sans pâturage"
   ],
+  "biomes": {
+    "whittaker": [
+      "Forêt tempérée décidue",
+      "Prairie et steppe tempérées"
+    ],
+    "koppen": [
+      "Cfb",
+      "Cfa",
+      "Dfb",
+      "Csb"
+    ]
+  },
   "nombre_especes": 12,
   "especes": [
     {
@@ -34,6 +46,7 @@
       ],
       "profondeur_racines_m": 1.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 8,
         "T_temperature": 5,
@@ -45,7 +58,7 @@
       "humidite_sol_simulation": [
         0.07,
         0.22,
-        0.37
+        0.52
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -88,7 +101,19 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "graminée dominante des pelouses calcaires",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Csb"
+        ]
+      }
     },
     {
       "nom_commun": "Brachypode penné",
@@ -103,6 +128,7 @@
       ],
       "profondeur_racines_m": 0.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 6,
         "T_temperature": 5,
@@ -114,7 +140,7 @@
       "humidite_sol_simulation": [
         0.18,
         0.33,
-        0.48
+        0.53
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -155,7 +181,19 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "envahit la pelouse quand le pâturage cesse et étouffe les autres espèces",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Csb"
+        ]
+      }
     },
     {
       "nom_commun": "Thym faux-pouliot",
@@ -170,6 +208,7 @@
       ],
       "profondeur_racines_m": 0.4,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 8,
         "T_temperature": null,
@@ -181,7 +220,7 @@
       "humidite_sol_simulation": [
         0.18,
         0.33,
-        0.48
+        0.53
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -222,7 +261,19 @@
       },
       "toxicite": "huiles essentielles (thymol)",
       "role_ecologique": "plante hôte des papillons Azurés (Phengaris), ressource majeure pour abeilles",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Csb"
+        ]
+      }
     },
     {
       "nom_commun": "Petite pimprenelle",
@@ -237,6 +288,7 @@
       ],
       "profondeur_racines_m": 0.8,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 6,
@@ -248,7 +300,7 @@
       "humidite_sol_simulation": [
         0.07,
         0.22,
-        0.37
+        0.52
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -291,7 +343,19 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Csb"
+        ]
+      }
     },
     {
       "nom_commun": "Lotier corniculé",
@@ -306,6 +370,7 @@
       ],
       "profondeur_racines_m": 1.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": null,
@@ -317,7 +382,7 @@
       "humidite_sol_simulation": [
         0.18,
         0.33,
-        0.48
+        0.53
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -360,7 +425,19 @@
       },
       "toxicite": "glycosides cyanogènes (faible)",
       "role_ecologique": "fixe l'azote, plante hôte de nombreux Azurés",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Csb"
+        ]
+      }
     },
     {
       "nom_commun": "Sauge des prés",
@@ -375,6 +452,7 @@
       ],
       "profondeur_racines_m": 1.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 8,
         "T_temperature": 6,
@@ -386,7 +464,7 @@
       "humidite_sol_simulation": [
         0.07,
         0.22,
-        0.37
+        0.52
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -427,7 +505,19 @@
       },
       "toxicite": "huiles essentielles",
       "role_ecologique": "",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Csb"
+        ]
+      }
     },
     {
       "nom_commun": "Origan",
@@ -442,6 +532,7 @@
       ],
       "profondeur_racines_m": 0.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 6,
@@ -453,7 +544,7 @@
       "humidite_sol_simulation": [
         0.07,
         0.22,
-        0.37
+        0.52
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -492,7 +583,19 @@
       },
       "toxicite": "faible (carvacrol)",
       "role_ecologique": "très visité par papillons et abeilles",
-      "notes": "Lisières sèches."
+      "notes": "Lisières sèches.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Csb"
+        ]
+      }
     },
     {
       "nom_commun": "Aubépine monogyne",
@@ -507,6 +610,7 @@
       ],
       "profondeur_racines_m": 2.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 5,
@@ -518,7 +622,7 @@
       "humidite_sol_simulation": [
         0.18,
         0.33,
-        0.48
+        0.53
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -560,7 +664,19 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "haie épineuse : nids et abri, protège les jeunes arbres du broutage",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Csb"
+        ]
+      }
     },
     {
       "nom_commun": "Prunellier",
@@ -575,6 +691,7 @@
       ],
       "profondeur_racines_m": 1.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 5,
@@ -586,7 +703,7 @@
       "humidite_sol_simulation": [
         0.18,
         0.33,
-        0.48
+        0.53
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -628,7 +745,19 @@
       },
       "toxicite": "noyaux cyanogènes (amygdaline)",
       "role_ecologique": "colonise les pelouses abandonnées en fourrés denses",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Csb"
+        ]
+      }
     },
     {
       "nom_commun": "Églantier",
@@ -643,6 +772,7 @@
       ],
       "profondeur_racines_m": 1.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 8,
         "T_temperature": 5,
@@ -654,7 +784,7 @@
       "humidite_sol_simulation": [
         0.18,
         0.33,
-        0.48
+        0.53
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -697,7 +827,19 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "haies et lisières",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Csb"
+        ]
+      }
     },
     {
       "nom_commun": "Chêne pédonculé",
@@ -712,6 +854,7 @@
       ],
       "profondeur_racines_m": 4.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 6,
@@ -764,7 +907,19 @@
       },
       "toxicite": "tanins : toxiques pour bovins et chevaux en grande quantité",
       "role_ecologique": "arbre clé : abrite plus d'espèces que tout autre arbre européen",
-      "notes": "Pousse aussi en plaine humide ; sur la colline, il forme le bois avec le charme."
+      "notes": "Pousse aussi en plaine humide ; sur la colline, il forme le bois avec le charme.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Csb"
+        ]
+      }
     },
     {
       "nom_commun": "Charme",
@@ -779,6 +934,7 @@
       ],
       "profondeur_racines_m": 1.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 4,
         "T_temperature": 6,
@@ -828,7 +984,19 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "supporte l'ombre : forme le sous-étage de la chênaie",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Csb"
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,823 @@
+{
+  "environnement": "foret_tropicale_saisonniere",
+  "nom": "Forêt tropicale saisonnière (sèche ou de mousson)",
+  "description": "Forêts chaudes qui perdent tout ou partie de leurs feuilles pendant une saison sèche de 3 à 6 mois (Inde, Asie du Sud-Est, Amérique centrale, Madagascar).",
+  "conditions_terrain": {
+    "water": 0,
+    "humidity": [
+      0.3,
+      0.75
+    ]
+  },
+  "facteurs_cles": [
+    "saison sèche",
+    "mousson",
+    "feux de surface",
+    "chaleur constante"
+  ],
+  "biomes": {
+    "whittaker": [
+      "Forêt tropicale saisonnière"
+    ],
+    "koppen": [
+      "Aw",
+      "Am",
+      "Cwa"
+    ]
+  },
+  "nombre_especes": 10,
+  "especes": [
+    {
+      "nom_commun": "Teck",
+      "nom_scientifique": "Tectona grandis",
+      "famille": "Lamiaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux caduc",
+      "longevite_ans": "100-500",
+      "hauteur_m": [
+        25,
+        40
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 9,
+        "K_continentalite": 4,
+        "F_humidite": 5,
+        "R_ph": 6,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 5,
+        "seuil_croissance": 18,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        6.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "juin",
+          "nov"
+        ],
+        "vitesse": "rapide : 1-2 m/an jeune",
+        "production": "8-15 t MS/ha/an"
+      },
+      "floraison": [
+        "juin",
+        "sep"
+      ],
+      "pollinisation": "abeilles",
+      "dispersion_graines": "vent, eau, gravité",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "longue (dormance)",
+      "multiplication_vegetative": "rejets de souche",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "cerf axis",
+          "chenilles (Hyblaea)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "perd ses grandes feuilles en saison sèche ; résiste aux feux de surface",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale saisonnière"
+        ],
+        "koppen": [
+          "Aw",
+          "Am",
+          "Cwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Sal",
+      "nom_scientifique": "Shorea robusta",
+      "famille": "Dipterocarpaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux semi-caduc",
+      "longevite_ans": "100-150",
+      "hauteur_m": [
+        25,
+        40
+      ],
+      "profondeur_racines_m": 4.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 9,
+        "K_continentalite": 4,
+        "F_humidite": 5,
+        "R_ph": 4,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 0,
+        "seuil_croissance": 15,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 46
+      },
+      "ph_sol": [
+        5.0,
+        7.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "6-10 t MS/ha/an"
+      },
+      "floraison": [
+        "mar",
+        "avr"
+      ],
+      "pollinisation": "thrips (insectes minuscules)",
+      "dispersion_graines": "vent (fruits ailés), juste avant la mousson",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "aucune (graines germent en quelques jours)",
+      "multiplication_vegetative": "rejets",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "éléphant",
+          "cerf sambar",
+          "singes"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "forme les forêts de sal du nord de l'Inde et du Népal (habitat du tigre)",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale saisonnière"
+        ],
+        "koppen": [
+          "Aw",
+          "Am",
+          "Cwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Bambou mâle",
+      "nom_scientifique": "Dendrocalamus strictus",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "vivace ligneux",
+      "longevite_ans": "30-45 (meurt après floraison)",
+      "hauteur_m": [
+        8,
+        16
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 9,
+        "K_continentalite": 4,
+        "F_humidite": 4,
+        "R_ph": 5,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.53
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -3,
+        "seuil_croissance": 15,
+        "optimum": [
+          22,
+          35
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        5.5,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "juin",
+          "oct"
+        ],
+        "vitesse": "jusqu'à 30 cm/jour pendant la mousson",
+        "production": "5-10 t MS/ha/an"
+      },
+      "floraison": "tous les 30-45 ans, de façon synchrone",
+      "pollinisation": "vent",
+      "dispersion_graines": "gravité",
+      "graines_par_plante_an": "énorme lors de la floraison groupée",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes (touffe)",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "éléphant",
+          "gaur",
+          "rats (pullulent lors des floraisons)"
+        ],
+        "valeur": "bonne"
+      },
+      "toxicite": "pousses crues : glycosides cyanogènes",
+      "role_ecologique": "la floraison synchrone tue les touffes et déclenche des invasions de rats",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale saisonnière"
+        ],
+        "koppen": [
+          "Aw",
+          "Am",
+          "Cwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Lapacho rose",
+      "nom_scientifique": "Handroanthus impetiginosus",
+      "famille": "Bignoniaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux caduc",
+      "longevite_ans": "100+",
+      "hauteur_m": [
+        8,
+        30
+      ],
+      "profondeur_racines_m": 3.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 9,
+        "K_continentalite": 5,
+        "F_humidite": 4,
+        "R_ph": 6,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.53
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 0,
+        "seuil_croissance": 15,
+        "optimum": [
+          22,
+          32
+        ],
+        "maximum_supporte": 42
+      },
+      "ph_sol": [
+        5.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "sep",
+          "mai"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "sep"
+      ],
+      "pollinisation": "abeilles, colibris",
+      "dispersion_graines": "vent (graines ailées)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "perroquets",
+          "abeilles"
+        ],
+        "valeur": "nectar"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "fleurit sans feuilles en saison sèche",
+      "notes": "Amérique du Sud.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale saisonnière"
+        ],
+        "koppen": [
+          "Aw",
+          "Am",
+          "Cwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Gommier rouge",
+      "nom_scientifique": "Bursera simaruba",
+      "famille": "Burseraceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux caduc",
+      "longevite_ans": "100",
+      "hauteur_m": [
+        10,
+        25
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 9,
+        "K_continentalite": 4,
+        "F_humidite": 3,
+        "R_ph": 7,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.52
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 2,
+        "seuil_croissance": 18,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        6.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "nov"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": [
+        "fév",
+        "mai"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "oiseaux (viréos, toucans)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "boutures naturelles (branches tombées)",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "oiseaux",
+          "singes hurleurs"
+        ],
+        "valeur": "fruits riches en lipides"
+      },
+      "toxicite": "résine",
+      "role_ecologique": "écorce verte qui fait la photosynthèse quand l'arbre est sans feuilles",
+      "notes": "Amérique centrale et Caraïbes.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale saisonnière"
+        ],
+        "koppen": [
+          "Aw",
+          "Am",
+          "Cwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Acajou à grandes feuilles",
+      "nom_scientifique": "Swietenia macrophylla",
+      "famille": "Meliaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux semi-caduc",
+      "longevite_ans": "200-350",
+      "hauteur_m": [
+        30,
+        50
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 5,
+        "R_ph": 6,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 5,
+        "seuil_croissance": 18,
+        "optimum": [
+          24,
+          32
+        ],
+        "maximum_supporte": 42
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "juin"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "vent (graines ailées)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chenilles (Hypsipyla)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "a besoin de trouées de lumière pour se régénérer",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale saisonnière",
+          "Forêt tropicale humide"
+        ],
+        "koppen": [
+          "Aw",
+          "Am",
+          "Af"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Terminalia à écorce de crocodile",
+      "nom_scientifique": "Terminalia elliptica",
+      "famille": "Combretaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux caduc",
+      "longevite_ans": "150+",
+      "hauteur_m": [
+        20,
+        30
+      ],
+      "profondeur_racines_m": 3.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 9,
+        "K_continentalite": 4,
+        "F_humidite": 4,
+        "R_ph": 6,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.53
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 0,
+        "seuil_croissance": 15,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        5.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "juin",
+          "nov"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "juil"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "vent (fruits ailés)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rejets",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chenilles du ver à soie tussah",
+          "éléphant"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "écorce épaisse en plaques qui résiste au feu",
+      "notes": "Inde, Asie du Sud-Est.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale saisonnière"
+        ],
+        "koppen": [
+          "Aw",
+          "Am",
+          "Cwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Arbre-oreille",
+      "nom_scientifique": "Enterolobium cyclocarpum",
+      "famille": "Fabaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux caduc",
+      "longevite_ans": "100+",
+      "hauteur_m": [
+        20,
+        35
+      ],
+      "profondeur_racines_m": 4.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 4,
+        "F_humidite": 4,
+        "R_ph": 6,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.53
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 5,
+        "seuil_croissance": 18,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        5.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "nov"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": [
+        "fév",
+        "avr"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "grands mammifères (gousses en forme d'oreille)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "longue",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "tapir",
+          "bovins",
+          "chevaux (gousses)"
+        ],
+        "valeur": "gousses très nutritives"
+      },
+      "toxicite": "saponines",
+      "role_ecologique": "fixe l'azote ; ses graines étaient dispersées par la mégafaune disparue",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale saisonnière"
+        ],
+        "koppen": [
+          "Aw",
+          "Am",
+          "Cwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Guazuma",
+      "nom_scientifique": "Guazuma ulmifolia",
+      "famille": "Malvaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux semi-caduc",
+      "longevite_ans": "50+",
+      "hauteur_m": [
+        8,
+        20
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 9,
+        "K_continentalite": 4,
+        "F_humidite": 4,
+        "R_ph": 6,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.53
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 5,
+        "seuil_croissance": 18,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        5.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "oct"
+      ],
+      "pollinisation": "abeilles",
+      "dispersion_graines": "mammifères (fruits)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "longue",
+      "multiplication_vegetative": "rejets",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chevaux",
+          "bovins",
+          "singes",
+          "agoutis"
+        ],
+        "valeur": "fruits et feuilles de saison sèche"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "pionnier des forêts sèches perturbées",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale saisonnière",
+          "Savane"
+        ],
+        "koppen": [
+          "Aw",
+          "Am"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Palissandre indien",
+      "nom_scientifique": "Dalbergia latifolia",
+      "famille": "Fabaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux semi-caduc",
+      "longevite_ans": "150+",
+      "hauteur_m": [
+        15,
+        30
+      ],
+      "profondeur_racines_m": 3.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 9,
+        "K_continentalite": 4,
+        "F_humidite": 5,
+        "R_ph": 6,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 2,
+        "seuil_croissance": 15,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "août",
+        "oct"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "vent (gousses plates)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "drageons",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "cerf",
+          "gaur"
+        ],
+        "valeur": "bonne (feuilles)"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "fixe l'azote",
+      "notes": "Inde.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale saisonnière"
+        ],
+        "koppen": [
+          "Aw",
+          "Am",
+          "Cwa"
+        ]
+      }
+    }
+  ]
+}

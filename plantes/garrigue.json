@@ -1,0 +1,992 @@
+{
+  "environnement": "garrigue",
+  "nom": "Bois et garrigue méditerranéens",
+  "description": "Climat à été sec et chaud, hiver doux et pluvieux : bois de chênes verts, maquis, garrigue, chaparral de Californie. Feuilles dures (sclérophylles) et feux d'été fréquents.",
+  "conditions_terrain": {
+    "water": 0,
+    "humidity": [
+      0.05,
+      0.5
+    ]
+  },
+  "facteurs_cles": [
+    "sécheresse d'été",
+    "feux",
+    "sols calcaires ou siliceux pauvres",
+    "gelées rares"
+  ],
+  "biomes": {
+    "whittaker": [
+      "Bois et garrigue"
+    ],
+    "koppen": [
+      "Csa",
+      "Csb",
+      "BSk",
+      "BSh"
+    ]
+  },
+  "nombre_especes": 12,
+  "especes": [
+    {
+      "nom_commun": "Chêne vert",
+      "nom_scientifique": "Quercus ilex",
+      "famille": "Fagaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "500-1000",
+      "hauteur_m": [
+        5,
+        25
+      ],
+      "profondeur_racines_m": 6.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 5,
+        "T_temperature": 8,
+        "K_continentalite": 4,
+        "F_humidite": 3,
+        "R_ph": 6,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.52
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -15,
+        "seuil_croissance": 7,
+        "optimum": [
+          18,
+          26
+        ],
+        "maximum_supporte": 42
+      },
+      "ph_sol": [
+        5.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "juin"
+        ],
+        "vitesse": "lente : 10-30 cm/an",
+        "production": "3-5 t MS/ha/an"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "geai, rongeurs, sanglier (glands)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "rejets de souche vigoureux après le feu",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "sanglier",
+          "cerf",
+          "chèvres",
+          "geai"
+        ],
+        "valeur": "glands riches"
+      },
+      "toxicite": "tanins",
+      "role_ecologique": "forme la chênaie verte, climax méditerranéen",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Bois et garrigue"
+        ],
+        "koppen": [
+          "Csa",
+          "Csb",
+          "BSk",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Chêne kermès",
+      "nom_scientifique": "Quercus coccifera",
+      "famille": "Fagaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "100+",
+      "hauteur_m": [
+        0.5,
+        2.0
+      ],
+      "profondeur_racines_m": 4.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 9,
+        "K_continentalite": 4,
+        "F_humidite": 2,
+        "R_ph": 7,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -12,
+        "seuil_croissance": 8,
+        "optimum": [
+          20,
+          28
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        6.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "juin"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "rongeurs, oiseaux",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "drageons après le feu",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chèvres",
+          "lapins"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "tanins",
+      "role_ecologique": "garrigue épineuse qui repousse en 2-3 ans après un feu",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Bois et garrigue"
+        ],
+        "koppen": [
+          "Csa",
+          "Csb",
+          "BSk",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Pistachier lentisque",
+      "nom_scientifique": "Pistacia lentiscus",
+      "famille": "Anacardiaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "100+",
+      "hauteur_m": [
+        1,
+        5
+      ],
+      "profondeur_racines_m": 3.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 3,
+        "R_ph": 6,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.52
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -8,
+        "seuil_croissance": 10,
+        "optimum": [
+          20,
+          28
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        5.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "mar",
+        "mai"
+      ],
+      "pollinisation": "vent (dioïque)",
+      "dispersion_graines": "oiseaux (fauvettes, grives)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "rejets",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chèvres",
+          "oiseaux (fruits)"
+        ],
+        "valeur": "fruits riches en lipides en hiver"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "maquis thermophile ; résine (mastic)",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Bois et garrigue"
+        ],
+        "koppen": [
+          "Csa",
+          "Csb",
+          "BSk",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Romarin",
+      "nom_scientifique": "Salvia rosmarinus",
+      "famille": "Lamiaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "20-30",
+      "hauteur_m": [
+        0.5,
+        1.5
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 8,
+        "K_continentalite": 4,
+        "F_humidite": 2,
+        "R_ph": 8,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -12,
+        "seuil_croissance": 8,
+        "optimum": [
+          18,
+          28
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        6.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "fév",
+          "juin"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "jan",
+        "déc"
+      ],
+      "pollinisation": "abeilles",
+      "dispersion_graines": "gravité, fourmis",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "marcottage",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chèvres (peu)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "huiles essentielles (camphre, cinéole)",
+      "role_ecologique": "nectar en hiver ; ses huiles très inflammables favorisent le feu",
+      "notes": "Fleurit presque toute l'année.",
+      "biomes": {
+        "whittaker": [
+          "Bois et garrigue"
+        ],
+        "koppen": [
+          "Csa",
+          "Csb",
+          "BSk",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Thym commun",
+      "nom_scientifique": "Thymus vulgaris",
+      "famille": "Lamiaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte",
+      "cycle": "ligneux",
+      "longevite_ans": "10-15",
+      "hauteur_m": [
+        0.1,
+        0.4
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 8,
+        "K_continentalite": 4,
+        "F_humidite": 2,
+        "R_ph": 8,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -15,
+        "seuil_croissance": 7,
+        "optimum": [
+          18,
+          28
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        6.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "juin"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "mar",
+        "juin"
+      ],
+      "pollinisation": "abeilles",
+      "dispersion_graines": "gravité, fourmis",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "faible",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chèvres",
+          "moutons (peu)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "thymol",
+      "role_ecologique": "plante dominante de la garrigue calcaire dégradée",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Bois et garrigue"
+        ],
+        "koppen": [
+          "Csa",
+          "Csb",
+          "BSk",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Ciste de Montpellier",
+      "nom_scientifique": "Cistus monspeliensis",
+      "famille": "Cistaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "10-20",
+      "hauteur_m": [
+        0.5,
+        1.5
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 2,
+        "R_ph": 3,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -8,
+        "seuil_croissance": 8,
+        "optimum": [
+          20,
+          28
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        4.5,
+        7.0
+      ],
+      "croissance": {
+        "saison": [
+          "fév",
+          "juin"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "juin"
+      ],
+      "pollinisation": "abeilles, coléoptères",
+      "dispersion_graines": "gravité ; graines à tégument dur qui germent après le feu",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "très longue (décennies)",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chèvres (peu)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "résine (labdanum)",
+      "role_ecologique": "pionnier après incendie sur sol siliceux",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Bois et garrigue"
+        ],
+        "koppen": [
+          "Csa",
+          "Csb",
+          "BSk",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Lavande stéchade",
+      "nom_scientifique": "Lavandula stoechas",
+      "famille": "Lamiaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte",
+      "cycle": "ligneux",
+      "longevite_ans": "10-15",
+      "hauteur_m": [
+        0.3,
+        1.0
+      ],
+      "profondeur_racines_m": 0.8,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 2,
+        "R_ph": 3,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -10,
+        "seuil_croissance": 8,
+        "optimum": [
+          18,
+          28
+        ],
+        "maximum_supporte": 42
+      },
+      "ph_sol": [
+        4.5,
+        7.0
+      ],
+      "croissance": {
+        "saison": [
+          "fév",
+          "juin"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "mar",
+        "juin"
+      ],
+      "pollinisation": "abeilles, papillons",
+      "dispersion_graines": "gravité",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "faible",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "évitée"
+      },
+      "toxicite": "huiles essentielles (camphre, fenchone)",
+      "role_ecologique": "maquis sur silice",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Bois et garrigue"
+        ],
+        "koppen": [
+          "Csa",
+          "Csb",
+          "BSk",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Genévrier oxycèdre",
+      "nom_scientifique": "Juniperus oxycedrus",
+      "famille": "Cupressaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "200-500",
+      "hauteur_m": [
+        2,
+        8
+      ],
+      "profondeur_racines_m": 4.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 8,
+        "K_continentalite": 4,
+        "F_humidite": 2,
+        "R_ph": 7,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -15,
+        "seuil_croissance": 7,
+        "optimum": [
+          18,
+          28
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        5.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "juil"
+        ],
+        "vitesse": "très lente",
+        "production": "-"
+      },
+      "floraison": [
+        "mar",
+        "avr"
+      ],
+      "pollinisation": "vent (dioïque)",
+      "dispersion_graines": "oiseaux (galbules)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "moyenne (dormance)",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "grives",
+          "renard"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "huiles (cade)",
+      "role_ecologique": "colonise la garrigue abandonnée",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Bois et garrigue"
+        ],
+        "koppen": [
+          "Csa",
+          "Csb",
+          "BSk",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Arbousier",
+      "nom_scientifique": "Arbutus unedo",
+      "famille": "Ericaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "100-200",
+      "hauteur_m": [
+        3,
+        10
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": 8,
+        "K_continentalite": 2,
+        "F_humidite": 4,
+        "R_ph": 4,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.53
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -15,
+        "seuil_croissance": 7,
+        "optimum": [
+          16,
+          25
+        ],
+        "maximum_supporte": 40
+      },
+      "ph_sol": [
+        4.5,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "oct",
+        "déc"
+      ],
+      "pollinisation": "bourdons",
+      "dispersion_graines": "oiseaux, mammifères (arbouses)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rejets après feu",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "grives",
+          "renard",
+          "fouine",
+          "sanglier"
+        ],
+        "valeur": "fruits d'hiver riches en sucre"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "maquis haut sur sol acide ; nourrit le Pacha à deux queues (papillon)",
+      "notes": "Fleurs et fruits en même temps, en automne.",
+      "biomes": {
+        "whittaker": [
+          "Bois et garrigue"
+        ],
+        "koppen": [
+          "Csa",
+          "Csb",
+          "BSk",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Olivier sauvage",
+      "nom_scientifique": "Olea europaea var. sylvestris",
+      "famille": "Oleaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "500-2000",
+      "hauteur_m": [
+        2,
+        10
+      ],
+      "profondeur_racines_m": 6.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 9,
+        "K_continentalite": 4,
+        "F_humidite": 2,
+        "R_ph": 7,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -10,
+        "seuil_croissance": 10,
+        "optimum": [
+          20,
+          30
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        6.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "juin"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "oiseaux (fauvettes, étourneaux)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rejets",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chèvres",
+          "étourneaux",
+          "grives"
+        ],
+        "valeur": "fruits très riches en lipides"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "indique le climat méditerranéen le plus chaud",
+      "notes": "Il faut 200-300 h sous 7 °C pour fleurir.",
+      "biomes": {
+        "whittaker": [
+          "Bois et garrigue"
+        ],
+        "koppen": [
+          "Csa",
+          "Csb",
+          "BSk",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Pin d'Alep",
+      "nom_scientifique": "Pinus halepensis",
+      "famille": "Pinaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "150-200",
+      "hauteur_m": [
+        10,
+        25
+      ],
+      "profondeur_racines_m": 3.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 9,
+        "K_continentalite": 4,
+        "F_humidite": 2,
+        "R_ph": 7,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -15,
+        "seuil_croissance": 8,
+        "optimum": [
+          20,
+          28
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        6.0,
+        9.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "juin"
+        ],
+        "vitesse": "rapide jeune",
+        "production": "2-4 t MS/ha/an"
+      },
+      "floraison": [
+        "mar",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent ; cônes sérotineux qui s'ouvrent au feu",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "banque dans les cônes",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "écureuil",
+          "bec-croisé"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "résine",
+      "role_ecologique": "pionnier qui se régénère après le feu",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Bois et garrigue"
+        ],
+        "koppen": [
+          "Csa",
+          "Csb",
+          "BSk",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Adénostome",
+      "nom_scientifique": "Adenostoma fasciculatum",
+      "famille": "Rosaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "50-100",
+      "hauteur_m": [
+        1,
+        4
+      ],
+      "profondeur_racines_m": 6.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 2,
+        "R_ph": 5,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -10,
+        "seuil_croissance": 8,
+        "optimum": [
+          18,
+          30
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        5.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "juin"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "juin"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "gravité ; germination stimulée par la fumée",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "longue",
+      "multiplication_vegetative": "repousse de sa souche (lignotuber) après le feu",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "cerf mulet",
+          "chèvres"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "arbuste dominant du chaparral de Californie",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Bois et garrigue"
+        ],
+        "koppen": [
+          "Csa",
+          "Csb",
+          "BSk",
+          "BSh"
+        ]
+      }
+    }
+  ]
+}

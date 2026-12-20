@@ -1,0 +1,989 @@
+{
+  "environnement": "taiga",
+  "nom": "Forêt boréale (taïga)",
+  "description": "Forêt de conifères des hautes latitudes : hivers de 6 mois, sol acide (podzol), sous-bois d'éricacées et de mousses. Les incendies renouvellent la forêt tous les 50 à 200 ans.",
+  "conditions_terrain": {
+    "water": 0,
+    "humidity": [
+      0.3,
+      0.85
+    ]
+  },
+  "facteurs_cles": [
+    "froid hivernal",
+    "sol acide et pauvre",
+    "incendies",
+    "pergélisol discontinu"
+  ],
+  "biomes": {
+    "whittaker": [
+      "Forêt boréale (taïga)"
+    ],
+    "koppen": [
+      "Dfc",
+      "Dfd",
+      "Dwc",
+      "Dwd",
+      "Dsc"
+    ]
+  },
+  "nombre_especes": 12,
+  "especes": [
+    {
+      "nom_commun": "Épicéa commun",
+      "nom_scientifique": "Picea abies",
+      "famille": "Pinaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "200-400",
+      "hauteur_m": [
+        30,
+        50
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 5,
+        "T_temperature": 3,
+        "K_continentalite": 6,
+        "F_humidite": null,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -45,
+        "seuil_croissance": 5,
+        "optimum": [
+          14,
+          20
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        4.0,
+        7.0
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "sep"
+        ],
+        "vitesse": "0,3-0,6 m/an jeune",
+        "production": "3-6 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "juin"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (graines ailées)",
+      "graines_par_plante_an": "milliers (glandée tous les 3-5 ans)",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "marcottage en altitude",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "écureuil, bec-croisé (graines)",
+          "élan (peu)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "ombre dense : peu de sous-bois ; racines superficielles sensibles au vent",
+      "notes": "Taïga européenne ; remplacé par Picea obovata en Sibérie.",
+      "biomes": {
+        "whittaker": [
+          "Forêt boréale (taïga)",
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Dfc",
+          "Dfb",
+          "Cfb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Épinette noire",
+      "nom_scientifique": "Picea mariana",
+      "famille": "Pinaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "200",
+      "hauteur_m": [
+        5,
+        15
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": 2,
+        "K_continentalite": 7,
+        "F_humidite": 8,
+        "R_ph": 2,
+        "N_azote": 1
+      },
+      "humidite_sol_simulation": [
+        0.63,
+        0.78,
+        0.98
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -60,
+        "seuil_croissance": 4,
+        "optimum": [
+          12,
+          18
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        3.5,
+        6.0
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "août"
+        ],
+        "vitesse": "lente : 10-20 cm/an",
+        "production": "1-3 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "juin"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent ; cônes semi-sérotineux qui s'ouvrent après le feu",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "banque dans les cônes (aérienne)",
+      "multiplication_vegetative": "marcottage",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "tétras du Canada",
+          "écureuil roux"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "domine les tourbières et le pergélisol d'Amérique du Nord",
+      "notes": "Se régénère grâce aux incendies.",
+      "biomes": {
+        "whittaker": [
+          "Forêt boréale (taïga)"
+        ],
+        "koppen": [
+          "Dfc",
+          "Dfd",
+          "Dwc",
+          "Dwd",
+          "Dsc"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Pin sylvestre",
+      "nom_scientifique": "Pinus sylvestris",
+      "famille": "Pinaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "200-600",
+      "hauteur_m": [
+        20,
+        40
+      ],
+      "profondeur_racines_m": 3.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": null,
+        "K_continentalite": 7,
+        "F_humidite": null,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -50,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 35
+      },
+      "ph_sol": [
+        4.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "0,3-0,8 m/an jeune",
+        "production": "3-6 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "juin"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (graines ailées)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "élan (pousses)",
+          "grand tétras (aiguilles en hiver)",
+          "écureuil"
+        ],
+        "valeur": "moyenne en hiver"
+      },
+      "toxicite": "résine (terpènes)",
+      "role_ecologique": "pionnier des sols sableux et brûlés ; écorce épaisse résistante au feu",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt boréale (taïga)",
+          "Forêt tempérée décidue",
+          "Désert froid / steppe"
+        ],
+        "koppen": [
+          "Dfc",
+          "Dfb",
+          "Cfb",
+          "BSk"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Mélèze de Sibérie",
+      "nom_scientifique": "Larix sibirica",
+      "famille": "Pinaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux caduc",
+      "longevite_ans": "300-500",
+      "hauteur_m": [
+        20,
+        40
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 2,
+        "K_continentalite": 8,
+        "F_humidite": 4,
+        "R_ph": null,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.53
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -60,
+        "seuil_croissance": 4,
+        "optimum": [
+          14,
+          20
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        4.5,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "août"
+        ],
+        "vitesse": "0,4-0,7 m/an jeune",
+        "production": "2-4 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (graines ailées)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "élan",
+          "lièvre variable"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "conifère qui perd ses aiguilles : supporte les hivers les plus froids (−60 °C)",
+      "notes": "Larix gmelinii le remplace plus à l'est.",
+      "biomes": {
+        "whittaker": [
+          "Forêt boréale (taïga)"
+        ],
+        "koppen": [
+          "Dfc",
+          "Dfd",
+          "Dwc",
+          "Dwd",
+          "Dsc"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Sapin de Sibérie",
+      "nom_scientifique": "Abies sibirica",
+      "famille": "Pinaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "150-200",
+      "hauteur_m": [
+        20,
+        30
+      ],
+      "profondeur_racines_m": 1.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 3,
+        "T_temperature": 2,
+        "K_continentalite": 8,
+        "F_humidite": 6,
+        "R_ph": 5,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -50,
+        "seuil_croissance": 5,
+        "optimum": [
+          13,
+          20
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        4.5,
+        7.0
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "août"
+        ],
+        "vitesse": "lente jeune",
+        "production": "3-5 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "élan",
+          "zibeline (graines indirectement)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "supporte l'ombre : forêt sombre (taïga noire)",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt boréale (taïga)"
+        ],
+        "koppen": [
+          "Dfc",
+          "Dfd",
+          "Dwc",
+          "Dwd",
+          "Dsc"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Bouleau pubescent",
+      "nom_scientifique": "Betula pubescens",
+      "famille": "Betulaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "80-120",
+      "hauteur_m": [
+        10,
+        25
+      ],
+      "profondeur_racines_m": 1.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": null,
+        "K_continentalite": 3,
+        "F_humidite": 8,
+        "R_ph": 3,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.63,
+        0.78,
+        0.98
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -50,
+        "seuil_croissance": 4,
+        "optimum": [
+          14,
+          20
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        3.5,
+        7.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "rapide : 0,5-1 m/an",
+        "production": "3-6 t MS/ha/an"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (graines ailées, des km)",
+      "graines_par_plante_an": "jusqu'à 1 million",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rejets de souche",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "élan",
+          "lièvre",
+          "tétras (bourgeons)"
+        ],
+        "valeur": "bonne (rameaux)"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "pionnier après incendie, prépare le retour des conifères",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt boréale (taïga)",
+          "Toundra",
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Dfc",
+          "ET",
+          "Cfb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Tremble",
+      "nom_scientifique": "Populus tremula",
+      "famille": "Salicaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "80-100 (clone milliers)",
+      "hauteur_m": [
+        10,
+        25
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": 5,
+        "K_continentalite": 5,
+        "F_humidite": 5,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -50,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 34
+      },
+      "ph_sol": [
+        4.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "rapide",
+        "production": "4-8 t MS/ha/an"
+      },
+      "floraison": [
+        "mar",
+        "avr"
+      ],
+      "pollinisation": "vent (dioïque)",
+      "dispersion_graines": "vent (graines cotonneuses)",
+      "graines_par_plante_an": "millions",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "drageons : un clone peut couvrir des hectares",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "élan",
+          "castor",
+          "chevreuil"
+        ],
+        "valeur": "très bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "pionnier après feu ; nourriture principale du castor",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt boréale (taïga)",
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Dfc",
+          "Dfb",
+          "Cfb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Myrtille",
+      "nom_scientifique": "Vaccinium myrtillus",
+      "famille": "Ericaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte",
+      "cycle": "ligneux nain caduc",
+      "longevite_ans": "clone 100+",
+      "hauteur_m": [
+        0.15,
+        0.6
+      ],
+      "profondeur_racines_m": 0.4,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 5,
+        "T_temperature": null,
+        "K_continentalite": 5,
+        "F_humidite": null,
+        "R_ph": 2,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -45,
+        "seuil_croissance": 3,
+        "optimum": [
+          12,
+          20
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        3.5,
+        5.5
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "août"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "juin"
+      ],
+      "pollinisation": "bourdons",
+      "dispersion_graines": "oiseaux, ours, renards",
+      "graines_par_plante_an": "centaines par plante",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "ours",
+          "grand tétras",
+          "chevreuil",
+          "chenilles"
+        ],
+        "valeur": "baies et feuillage très recherchés"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "sous-bois dominant des forêts acides",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt boréale (taïga)",
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Dfc",
+          "Dfb",
+          "Cfb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Linnée boréale",
+      "nom_scientifique": "Linnaea borealis",
+      "famille": "Caprifoliaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte",
+      "cycle": "ligneux nain rampant",
+      "longevite_ans": "clone 50+",
+      "hauteur_m": [
+        0.05,
+        0.1
+      ],
+      "profondeur_racines_m": 0.1,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 3,
+        "T_temperature": 2,
+        "K_continentalite": 7,
+        "F_humidite": 5,
+        "R_ph": 2,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -50,
+        "seuil_croissance": 4,
+        "optimum": [
+          12,
+          18
+        ],
+        "maximum_supporte": 26
+      },
+      "ph_sol": [
+        4.0,
+        6.0
+      ],
+      "croissance": {
+        "saison": [
+          "juin",
+          "août"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "mouches, bourdons",
+      "dispersion_graines": "animaux (fruits collants)",
+      "graines_par_plante_an": "rares graines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "tiges rampantes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "tétras",
+          "lièvre"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "indicatrice des vieilles forêts boréales",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt boréale (taïga)"
+        ],
+        "koppen": [
+          "Dfc",
+          "Dfd",
+          "Dwc",
+          "Dwd",
+          "Dsc"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Lédon des marais",
+      "nom_scientifique": "Rhododendron tomentosum",
+      "famille": "Ericaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "30+",
+      "hauteur_m": [
+        0.3,
+        1.2
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": 2,
+        "K_continentalite": 7,
+        "F_humidite": 9,
+        "R_ph": 2,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.74,
+        0.89,
+        1.0
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -55,
+        "seuil_croissance": 3,
+        "optimum": [
+          12,
+          18
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        3.0,
+        5.0
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "août"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "juil"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "vent",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "évité"
+      },
+      "toxicite": "toxique (lédol, grayanotoxines)",
+      "role_ecologique": "tourbières boréales",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt boréale (taïga)"
+        ],
+        "koppen": [
+          "Dfc",
+          "Dfd",
+          "Dwc",
+          "Dwd",
+          "Dsc"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Épilobe en épi",
+      "nom_scientifique": "Chamaenerion angustifolium",
+      "famille": "Onagraceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 10+",
+      "hauteur_m": [
+        0.5,
+        2.0
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": null,
+        "K_continentalite": 5,
+        "F_humidite": 5,
+        "R_ph": 5,
+        "N_azote": 8
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -50,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        4.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "sep"
+        ],
+        "vitesse": "rapide",
+        "production": "0,3-0,6 kg MS/m²/an"
+      },
+      "floraison": [
+        "juil",
+        "sep"
+      ],
+      "pollinisation": "abeilles, bourdons",
+      "dispersion_graines": "vent (graines à aigrettes, 80 000 par plante)",
+      "graines_par_plante_an": "80 000",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes rapides",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "élan",
+          "ours",
+          "cerf"
+        ],
+        "valeur": "très bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "envahit les surfaces brûlées en 1 à 2 ans",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt boréale (taïga)",
+          "Forêt tempérée décidue",
+          "Toundra"
+        ],
+        "koppen": [
+          "Dfc",
+          "Dfb",
+          "Cfb",
+          "ET"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Hypne de Schreber",
+      "nom_scientifique": "Pleurozium schreberi",
+      "famille": "Hylocomiaceae (mousse)",
+      "forme_de_vie_raunkiaer": "bryophyte",
+      "cycle": "vivace",
+      "longevite_ans": "-",
+      "hauteur_m": [
+        0.05,
+        0.12
+      ],
+      "profondeur_racines_m": 0.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": null,
+        "K_continentalite": 6,
+        "F_humidite": 4,
+        "R_ph": 2,
+        "N_azote": 1
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.53
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -60,
+        "seuil_croissance": 0,
+        "optimum": [
+          10,
+          18
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        3.5,
+        5.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "2-5 cm/an",
+        "production": "50-150 g MS/m²/an"
+      },
+      "floraison": "aucune",
+      "pollinisation": "aucune (spores)",
+      "dispersion_graines": "vent (spores)",
+      "graines_par_plante_an": "-",
+      "banque_graines": "-",
+      "multiplication_vegetative": "fragments",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "nulle"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "tapis de mousse : garde l'humidité, isole le sol ; cyanobactéries associées fixant l'azote",
+      "notes": "Mousse, sans fleurs ni graines.",
+      "biomes": {
+        "whittaker": [
+          "Forêt boréale (taïga)"
+        ],
+        "koppen": [
+          "Dfc",
+          "Dfd",
+          "Dwc",
+          "Dwd",
+          "Dsc"
+        ]
+      }
+    }
+  ]
+}

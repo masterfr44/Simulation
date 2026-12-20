@@ -1,0 +1,844 @@
+{
+  "environnement": "prairie_temperee",
+  "nom": "Prairie et steppe tempérées",
+  "description": "Grandes plaines d'herbes sur sols noirs très fertiles (tchernozem) : Grandes Plaines d'Amérique, steppes d'Ukraine et de Russie, pampa. Les feux et les grands herbivores empêchent la forêt de s'installer.",
+  "conditions_terrain": {
+    "water": 0,
+    "humidity": [
+      0.15,
+      0.6
+    ]
+  },
+  "facteurs_cles": [
+    "sécheresse d'été",
+    "feux",
+    "pâturage des grands herbivores",
+    "hiver froid"
+  ],
+  "biomes": {
+    "whittaker": [
+      "Prairie et steppe tempérées"
+    ],
+    "koppen": [
+      "BSk",
+      "Dfa",
+      "Dfb",
+      "Cfa",
+      "Dwa"
+    ]
+  },
+  "nombre_especes": 10,
+  "especes": [
+    {
+      "nom_commun": "Barbon de Gérard",
+      "nom_scientifique": "Andropogon gerardii",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 50+",
+      "hauteur_m": [
+        1.0,
+        2.5
+      ],
+      "profondeur_racines_m": 3.0,
+      "photosynthese": "C4",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 7,
+        "K_continentalite": 6,
+        "F_humidite": 5,
+        "R_ph": 6,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 10,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 42
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "sep"
+        ],
+        "vitesse": "rapide en été",
+        "production": "4-8 t MS/ha/an"
+      },
+      "floraison": [
+        "août",
+        "sep"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent, gravité",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes courts",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bison",
+          "bovins",
+          "wapiti"
+        ],
+        "valeur": "très bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "domine la prairie à herbes hautes ; 2/3 de sa biomasse est sous terre",
+      "notes": "Repousse plus fort après le feu.",
+      "biomes": {
+        "whittaker": [
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "BSk",
+          "Dfa",
+          "Dfb",
+          "Cfa",
+          "Dwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Panic érigé",
+      "nom_scientifique": "Panicum virgatum",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 20+",
+      "hauteur_m": [
+        0.8,
+        2.5
+      ],
+      "profondeur_racines_m": 3.0,
+      "photosynthese": "C4",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 7,
+        "K_continentalite": 6,
+        "F_humidite": 6,
+        "R_ph": 6,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 10,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 42
+      },
+      "ph_sol": [
+        4.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "oct"
+        ],
+        "vitesse": "rapide",
+        "production": "5-15 t MS/ha/an"
+      },
+      "floraison": [
+        "juil",
+        "sep"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "gravité, oiseaux",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "longue",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bison",
+          "bovins",
+          "cerf de Virginie"
+        ],
+        "valeur": "bonne jeune"
+      },
+      "toxicite": "saponines (photosensibilisation chez le cheval)",
+      "role_ecologique": "abri pour oiseaux nicheurs au sol",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "BSk",
+          "Dfa",
+          "Dfb",
+          "Cfa",
+          "Dwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Schizachyrium à balais",
+      "nom_scientifique": "Schizachyrium scoparium",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10-20",
+      "hauteur_m": [
+        0.4,
+        1.2
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C4",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 7,
+        "K_continentalite": 6,
+        "F_humidite": 3,
+        "R_ph": 6,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.52
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 10,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 42
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "sep"
+        ],
+        "vitesse": "moyenne",
+        "production": "2-4 t MS/ha/an"
+      },
+      "floraison": [
+        "août",
+        "sep"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (graines plumeuses)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "touffes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bison",
+          "bovins"
+        ],
+        "valeur": "bonne en été"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "prairie mixte sur sols plus secs",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "BSk",
+          "Dfa",
+          "Dfb",
+          "Cfa",
+          "Dwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Boutéloua gracieux",
+      "nom_scientifique": "Bouteloua gracilis",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 100+",
+      "hauteur_m": [
+        0.15,
+        0.5
+      ],
+      "profondeur_racines_m": 1.5,
+      "photosynthese": "C4",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 7,
+        "K_continentalite": 8,
+        "F_humidite": 2,
+        "R_ph": 7,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -40,
+        "seuil_croissance": 10,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 45
+      },
+      "ph_sol": [
+        6.0,
+        9.0
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "sep"
+        ],
+        "vitesse": "pousse après chaque pluie",
+        "production": "0,5-2 t MS/ha/an"
+      },
+      "floraison": [
+        "juil",
+        "sep"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent, gravité",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "touffes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bison",
+          "chien de prairie",
+          "bovins"
+        ],
+        "valeur": "excellente, même sèche sur pied"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "prairie à herbes courtes, résiste au pâturage intense",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Prairie et steppe tempérées",
+          "Désert froid / steppe"
+        ],
+        "koppen": [
+          "BSk",
+          "Dfa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Agropyre de Smith",
+      "nom_scientifique": "Pascopyrum smithii",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "géophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 50+",
+      "hauteur_m": [
+        0.3,
+        1.0
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 6,
+        "K_continentalite": 8,
+        "F_humidite": 4,
+        "R_ph": 7,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.53
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -40,
+        "seuil_croissance": 4,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        6.0,
+        9.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "juil"
+        ],
+        "vitesse": "rapide au printemps frais",
+        "production": "1-3 t MS/ha/an"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "gravité",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bison",
+          "bovins",
+          "chevaux"
+        ],
+        "valeur": "très bonne au printemps"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "graminée C3 : pousse au printemps, les C4 prennent le relais en été",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "BSk",
+          "Dfa",
+          "Dfb",
+          "Cfa",
+          "Dwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Stipe pennée",
+      "nom_scientifique": "Stipa pennata",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.3,
+        1.0
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 6,
+        "K_continentalite": 7,
+        "F_humidite": 3,
+        "R_ph": 8,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.52
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -40,
+        "seuil_croissance": 5,
+        "optimum": [
+          18,
+          26
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        6.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "août"
+        ],
+        "vitesse": "moyenne",
+        "production": "1-3 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "juin"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (longue arête plumeuse de 30 cm)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "touffes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "moutons (jeune)",
+          "chevaux"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "steppe à plumes d'Ukraine et de Russie",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "BSk",
+          "Dfa",
+          "Dfb",
+          "Cfa",
+          "Dwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Échinacée à feuilles étroites",
+      "nom_scientifique": "Echinacea angustifolia",
+      "famille": "Asteraceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "20-40",
+      "hauteur_m": [
+        0.2,
+        0.6
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 7,
+        "K_continentalite": 7,
+        "F_humidite": 3,
+        "R_ph": 7,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.52
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 8,
+        "optimum": [
+          20,
+          30
+        ],
+        "maximum_supporte": 40
+      },
+      "ph_sol": [
+        6.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "abeilles, papillons",
+      "dispersion_graines": "gravité, oiseaux (chardonnerets)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "racine pivotante",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bison",
+          "cerf"
+        ],
+        "valeur": "bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "nectar pour pollinisateurs de prairie",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "BSk",
+          "Dfa",
+          "Dfb",
+          "Cfa",
+          "Dwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Amorpha blanchâtre",
+      "nom_scientifique": "Amorpha canescens",
+      "famille": "Fabaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte",
+      "cycle": "ligneux",
+      "longevite_ans": "50+",
+      "hauteur_m": [
+        0.3,
+        1.0
+      ],
+      "profondeur_racines_m": 4.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 7,
+        "K_continentalite": 7,
+        "F_humidite": 3,
+        "R_ph": 7,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.52
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 8,
+        "optimum": [
+          20,
+          30
+        ],
+        "maximum_supporte": 40
+      },
+      "ph_sol": [
+        5.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "sep"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "abeilles",
+      "dispersion_graines": "gravité",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "rhizomes courts",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bison",
+          "bovins",
+          "lapins"
+        ],
+        "valeur": "très bonne (protéines)"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "fixe l'azote ; racines jusqu'à 4 m",
+      "notes": "Disparaît vite sous pâturage intensif (indicatrice de bon état).",
+      "biomes": {
+        "whittaker": [
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "BSk",
+          "Dfa",
+          "Dfb",
+          "Cfa",
+          "Dwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Adonis du printemps",
+      "nom_scientifique": "Adonis vernalis",
+      "famille": "Ranunculaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "50-100",
+      "hauteur_m": [
+        0.1,
+        0.4
+      ],
+      "profondeur_racines_m": 1.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 6,
+        "K_continentalite": 7,
+        "F_humidite": 3,
+        "R_ph": 8,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.52
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -40,
+        "seuil_croissance": 3,
+        "optimum": [
+          12,
+          22
+        ],
+        "maximum_supporte": 35
+      },
+      "ph_sol": [
+        7.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "juil"
+        ],
+        "vitesse": "très lente",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "fourmis (élaïosome)",
+      "graines_par_plante_an": "dizaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "faible",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "évitée"
+      },
+      "toxicite": "toxique (glycosides cardiotoniques)",
+      "role_ecologique": "fleur précoce des steppes d'Europe de l'Est",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "BSk",
+          "Dfa",
+          "Dfb",
+          "Cfa",
+          "Dwa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Luzerne en faux",
+      "nom_scientifique": "Medicago falcata",
+      "famille": "Fabaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.2,
+        0.8
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 6,
+        "K_continentalite": 6,
+        "F_humidite": 3,
+        "R_ph": 8,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.52
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -40,
+        "seuil_croissance": 5,
+        "optimum": [
+          18,
+          28
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        6.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "moyenne",
+        "production": "2-4 t MS/ha/an"
+      },
+      "floraison": [
+        "juin",
+        "sep"
+      ],
+      "pollinisation": "abeilles, bourdons",
+      "dispersion_graines": "gravité",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "longue",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins",
+          "moutons",
+          "lièvre",
+          "saïga"
+        ],
+        "valeur": "excellente"
+      },
+      "toxicite": "météorisation en excès",
+      "role_ecologique": "fixe l'azote, racine pivotante profonde",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Prairie et steppe tempérées",
+          "Désert froid / steppe"
+        ],
+        "koppen": [
+          "BSk",
+          "Dfa",
+          "Dfb"
+        ]
+      }
+    }
+  ]
+}

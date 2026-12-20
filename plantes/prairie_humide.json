@@ -18,6 +18,17 @@
     "fauche ou pâturage",
     "nutriments"
   ],
+  "biomes": {
+    "whittaker": [
+      "Forêt tempérée décidue",
+      "Prairie et steppe tempérées"
+    ],
+    "koppen": [
+      "Cfb",
+      "Cfa",
+      "Dfb"
+    ]
+  },
   "nombre_especes": 8,
   "especes": [
     {
@@ -33,6 +44,7 @@
       ],
       "profondeur_racines_m": 0.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 5,
@@ -44,7 +56,7 @@
       "humidite_sol_simulation": [
         0.63,
         0.78,
-        0.93
+        0.98
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -86,7 +98,18 @@
       },
       "toxicite": "salicylates (faible)",
       "role_ecologique": "mégaphorbiaie lorsque la prairie n'est plus fauchée",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Jonc diffus",
@@ -101,6 +124,7 @@
       ],
       "profondeur_racines_m": 0.3,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 8,
         "T_temperature": 5,
@@ -112,7 +136,7 @@
       "humidite_sol_simulation": [
         0.52,
         0.67,
-        0.82
+        0.87
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -151,7 +175,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "indique un sol tassé et engorgé, souvent surpâturé",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Canche cespiteuse",
@@ -166,6 +201,7 @@
       ],
       "profondeur_racines_m": 0.6,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 6,
         "T_temperature": null,
@@ -177,7 +213,7 @@
       "humidite_sol_simulation": [
         0.52,
         0.67,
-        0.82
+        0.87
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -218,7 +254,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "abri pour insectes",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Lychnis fleur-de-coucou",
@@ -233,6 +280,7 @@
       ],
       "profondeur_racines_m": 0.2,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 5,
@@ -244,7 +292,7 @@
       "humidite_sol_simulation": [
         0.52,
         0.67,
-        0.82
+        0.87
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -285,7 +333,18 @@
       },
       "toxicite": "saponines (faible)",
       "role_ecologique": "nectar pour papillons",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Populage des marais",
@@ -300,6 +359,7 @@
       ],
       "profondeur_racines_m": 0.3,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": null,
@@ -350,7 +410,18 @@
       },
       "toxicite": "toxique (protoanémonine)",
       "role_ecologique": "fleurs précoces pour pollinisateurs",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Cardamine des prés",
@@ -365,6 +436,7 @@
       ],
       "profondeur_racines_m": 0.15,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 4,
         "T_temperature": null,
@@ -376,7 +448,7 @@
       "humidite_sol_simulation": [
         0.41,
         0.56,
-        0.71
+        0.76
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -418,7 +490,18 @@
       },
       "toxicite": "glucosinolates (faible)",
       "role_ecologique": "plante hôte de l'Aurore (Anthocharis cardamines)",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Vulpin des prés",
@@ -433,6 +516,7 @@
       ],
       "profondeur_racines_m": 0.6,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 6,
         "T_temperature": 5,
@@ -444,7 +528,7 @@
       "humidite_sol_simulation": [
         0.41,
         0.56,
-        0.71
+        0.76
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -487,7 +571,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "graminée dominante des prairies de fauche inondables",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Houlque laineuse",
@@ -502,6 +597,7 @@
       ],
       "profondeur_racines_m": 0.4,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 5,
@@ -513,7 +609,7 @@
       "humidite_sol_simulation": [
         0.41,
         0.56,
-        0.71
+        0.76
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -555,7 +651,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     }
   ]
 }

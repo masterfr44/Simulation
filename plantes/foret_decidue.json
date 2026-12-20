@@ -1,0 +1,980 @@
+{
+  "environnement": "foret_decidue",
+  "nom": "Forêt tempérée décidue (intérieur de la forêt)",
+  "description": "Hêtraies, chênaies et érablières d'Europe, d'Asie de l'Est et de l'est de l'Amérique : les arbres perdent leurs feuilles en hiver, la flore du sol fleurit au printemps avant que le feuillage ne fasse de l'ombre.",
+  "conditions_terrain": {
+    "water": 0,
+    "humidity": [
+      0.35,
+      0.75
+    ]
+  },
+  "facteurs_cles": [
+    "ombre du feuillage",
+    "gel de printemps",
+    "litière de feuilles",
+    "sol brun fertile"
+  ],
+  "biomes": {
+    "whittaker": [
+      "Forêt tempérée décidue"
+    ],
+    "koppen": [
+      "Cfb",
+      "Cfa",
+      "Dfb",
+      "Dfa"
+    ]
+  },
+  "nombre_especes": 12,
+  "especes": [
+    {
+      "nom_commun": "Hêtre",
+      "nom_scientifique": "Fagus sylvatica",
+      "famille": "Fagaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "200-300",
+      "hauteur_m": [
+        30,
+        45
+      ],
+      "profondeur_racines_m": 1.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 3,
+        "T_temperature": 5,
+        "K_continentalite": 2,
+        "F_humidite": 5,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 6,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 35
+      },
+      "ph_sol": [
+        4.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "lente jeune à l'ombre, 0,3-0,6 m/an au clair",
+        "production": "5-8 t MS/ha/an"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "geai, écureuil, gravité (faînes)",
+      "graines_par_plante_an": "milliers les années de fainée (tous les 3-7 ans)",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "rejets faibles",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "sanglier",
+          "écureuil",
+          "pinson du Nord",
+          "chevreuil"
+        ],
+        "valeur": "faînes riches en lipides"
+      },
+      "toxicite": "faînes crues : toxiques à forte dose (fagine)",
+      "role_ecologique": "ombre très dense qui élimine la concurrence ; climax en climat océanique",
+      "notes": "Craint les gelées tardives et les sécheresses d'été.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Dfa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Chêne sessile",
+      "nom_scientifique": "Quercus petraea",
+      "famille": "Fagaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "500-1000",
+      "hauteur_m": [
+        25,
+        40
+      ],
+      "profondeur_racines_m": 4.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": 6,
+        "K_continentalite": 2,
+        "F_humidite": 5,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 6,
+        "optimum": [
+          16,
+          24
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        4.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "lente",
+        "production": "4-7 t MS/ha/an"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "geai, écureuil, sanglier",
+      "graines_par_plante_an": "milliers (glandées irrégulières)",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "rejets de souche",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "sanglier",
+          "cerf",
+          "geai",
+          "chenilles"
+        ],
+        "valeur": "glands"
+      },
+      "toxicite": "tanins",
+      "role_ecologique": "plus résistant à la sécheresse que le chêne pédonculé",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Dfa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Érable sycomore",
+      "nom_scientifique": "Acer pseudoplatanus",
+      "famille": "Sapindaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "300-500",
+      "hauteur_m": [
+        25,
+        35
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 4,
+        "T_temperature": null,
+        "K_continentalite": 4,
+        "F_humidite": 6,
+        "R_ph": null,
+        "N_azote": 7
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 6,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 34
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "rapide : 0,5-1 m/an",
+        "production": "6-9 t MS/ha/an"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "abeilles, vent",
+      "dispersion_graines": "vent (samares doubles)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chevreuil",
+          "cerf",
+          "écureuil"
+        ],
+        "valeur": "bonne"
+      },
+      "toxicite": "graines : hypoglycine A (toxique pour chevaux)",
+      "role_ecologique": "ravins et pentes fraîches",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Dfa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Érable à sucre",
+      "nom_scientifique": "Acer saccharum",
+      "famille": "Sapindaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "300-400",
+      "hauteur_m": [
+        25,
+        35
+      ],
+      "profondeur_racines_m": 1.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 3,
+        "T_temperature": 5,
+        "K_continentalite": 6,
+        "F_humidite": 5,
+        "R_ph": 6,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -40,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 34
+      },
+      "ph_sol": [
+        5.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "sep"
+        ],
+        "vitesse": "lente à l'ombre",
+        "production": "5-8 t MS/ha/an"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "vent, insectes",
+      "dispersion_graines": "vent (samares)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "cerf de Virginie",
+          "écureuil",
+          "lièvre"
+        ],
+        "valeur": "bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "remonte l'eau des couches profondes la nuit (ascenseur hydraulique)",
+      "notes": "Est de l'Amérique du Nord.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Dfa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Tilleul à petites feuilles",
+      "nom_scientifique": "Tilia cordata",
+      "famille": "Malvaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "500-1000",
+      "hauteur_m": [
+        20,
+        30
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 5,
+        "T_temperature": 5,
+        "K_continentalite": 4,
+        "F_humidite": 5,
+        "R_ph": null,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 6,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 34
+      },
+      "ph_sol": [
+        4.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "moyenne",
+        "production": "5-7 t MS/ha/an"
+      },
+      "floraison": [
+        "juin",
+        "juil"
+      ],
+      "pollinisation": "abeilles",
+      "dispersion_graines": "vent (bractée qui tourne)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "moyenne (dormance)",
+      "multiplication_vegetative": "rejets",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chevreuil",
+          "chenilles"
+        ],
+        "valeur": "très bonne (fourrage d'émondage)"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "très mellifère ; litière qui enrichit le sol",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Dfa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Noisetier",
+      "nom_scientifique": "Corylus avellana",
+      "famille": "Betulaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "50-80 (souche plus)",
+      "hauteur_m": [
+        3,
+        6
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": null,
+        "R_ph": null,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 34
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "sep"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "jan",
+        "mar"
+      ],
+      "pollinisation": "vent (fleurs en hiver)",
+      "dispersion_graines": "écureuil, mulot, geai (noisettes)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "rejets de souche",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "écureuil",
+          "loir",
+          "muscardin",
+          "geai"
+        ],
+        "valeur": "noisettes très énergétiques"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "sous-étage des chênaies ; nourriture clé du muscardin",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Dfa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Lierre",
+      "nom_scientifique": "Hedera helix",
+      "famille": "Araliaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte (liane)",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "100-400",
+      "hauteur_m": [
+        0.1,
+        30
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 4,
+        "T_temperature": 5,
+        "K_continentalite": 2,
+        "F_humidite": 5,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -20,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 35
+      },
+      "ph_sol": [
+        4.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "0,5-1 m/an",
+        "production": "-"
+      },
+      "floraison": [
+        "sep",
+        "nov"
+      ],
+      "pollinisation": "mouches, guêpes, abeilles",
+      "dispersion_graines": "oiseaux (baies en fin d'hiver)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "tiges qui s'enracinent",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "cerf",
+          "chevreuil",
+          "grives, pigeons (baies)"
+        ],
+        "valeur": "fourrage d'hiver"
+      },
+      "toxicite": "baies et feuilles : saponines (hédérine)",
+      "role_ecologique": "dernier nectar de l'année et premiers fruits du printemps",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Forêt pluviale tempérée"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Csb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Anémone des bois",
+      "nom_scientifique": "Anemone nemorosa",
+      "famille": "Ranunculaceae",
+      "forme_de_vie_raunkiaer": "géophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 100+",
+      "hauteur_m": [
+        0.1,
+        0.3
+      ],
+      "profondeur_racines_m": 0.1,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 5,
+        "T_temperature": null,
+        "K_continentalite": 2,
+        "F_humidite": null,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 2,
+        "optimum": [
+          10,
+          18
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        4.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "fév",
+          "mai"
+        ],
+        "vitesse": "rapide avant que les arbres aient leurs feuilles",
+        "production": "-"
+      },
+      "floraison": [
+        "mar",
+        "avr"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "fourmis",
+      "graines_par_plante_an": "dizaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes (6 cm/an)",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chevreuil (peu)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "protoanémonine",
+      "role_ecologique": "colonise très lentement : indicatrice de forêt ancienne",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Dfa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Ail des ours",
+      "nom_scientifique": "Allium ursinum",
+      "famille": "Amaryllidaceae",
+      "forme_de_vie_raunkiaer": "géophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.2,
+        0.5
+      ],
+      "profondeur_racines_m": 0.2,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 2,
+        "T_temperature": 6,
+        "K_continentalite": 2,
+        "F_humidite": 6,
+        "R_ph": 7,
+        "N_azote": 8
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -25,
+        "seuil_croissance": 3,
+        "optimum": [
+          10,
+          18
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        5.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "fév",
+          "mai"
+        ],
+        "vitesse": "rapide au printemps",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "gravité, fourmis",
+      "graines_par_plante_an": "dizaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "bulbes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "sanglier",
+          "cerf"
+        ],
+        "valeur": "bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "tapis dense dans les forêts fraîches et riches",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Dfa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Jacinthe des bois",
+      "nom_scientifique": "Hyacinthoides non-scripta",
+      "famille": "Asparagaceae",
+      "forme_de_vie_raunkiaer": "géophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.2,
+        0.4
+      ],
+      "profondeur_racines_m": 0.2,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 5,
+        "T_temperature": 6,
+        "K_continentalite": 1,
+        "F_humidite": 5,
+        "R_ph": 5,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -15,
+        "seuil_croissance": 3,
+        "optimum": [
+          10,
+          18
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        4.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "fév",
+          "mai"
+        ],
+        "vitesse": "rapide au printemps",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "bourdons",
+      "dispersion_graines": "gravité",
+      "graines_par_plante_an": "dizaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "bulbes",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "évitée"
+      },
+      "toxicite": "toxique (glycosides, scillarènes)",
+      "role_ecologique": "",
+      "notes": "Forêts atlantiques.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Forêt pluviale tempérée"
+        ],
+        "koppen": [
+          "Cfb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Aspérule odorante",
+      "nom_scientifique": "Galium odoratum",
+      "famille": "Rubiaceae",
+      "forme_de_vie_raunkiaer": "géophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 10+",
+      "hauteur_m": [
+        0.1,
+        0.3
+      ],
+      "profondeur_racines_m": 0.2,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 2,
+        "T_temperature": 5,
+        "K_continentalite": 2,
+        "F_humidite": 5,
+        "R_ph": 6,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 3,
+        "optimum": [
+          12,
+          20
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "sep"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "juin"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "animaux (fruits à crochets)",
+      "graines_par_plante_an": "dizaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chevreuil"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "coumarine",
+      "role_ecologique": "tapis typique des hêtraies",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Dfa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Fougère mâle",
+      "nom_scientifique": "Dryopteris filix-mas",
+      "famille": "Dryopteridaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "20+",
+      "hauteur_m": [
+        0.5,
+        1.2
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 3,
+        "T_temperature": null,
+        "K_continentalite": 3,
+        "F_humidite": 5,
+        "R_ph": 5,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 4,
+        "optimum": [
+          12,
+          20
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        4.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": "aucune (fougère : spores de juillet à septembre)",
+      "pollinisation": "aucune",
+      "dispersion_graines": "vent (spores)",
+      "graines_par_plante_an": "millions de spores",
+      "banque_graines": "banque de spores",
+      "multiplication_vegetative": "souche",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "évitée"
+      },
+      "toxicite": "toxique (filicine)",
+      "role_ecologique": "",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb",
+          "Dfa"
+        ]
+      }
+    }
+  ]
+}

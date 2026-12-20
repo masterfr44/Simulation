@@ -1,0 +1,806 @@
+{
+  "environnement": "foret_pluviale_temperee",
+  "nom": "Forêt pluviale tempérée",
+  "description": "Forêts géantes des côtes très pluvieuses et douces (côte pacifique de l'Amérique du Nord, sud du Chili, Nouvelle-Zélande, Tasmanie) : conifères de 60 à 100 m, mousses et fougères partout.",
+  "conditions_terrain": {
+    "water": 0,
+    "humidity": [
+      0.55,
+      0.95
+    ]
+  },
+  "facteurs_cles": [
+    "pluie de 1 500 à 4 000 mm",
+    "brouillard",
+    "hivers doux",
+    "chablis (arbres renversés)"
+  ],
+  "biomes": {
+    "whittaker": [
+      "Forêt pluviale tempérée"
+    ],
+    "koppen": [
+      "Cfb",
+      "Cfc",
+      "Csb"
+    ]
+  },
+  "nombre_especes": 10,
+  "especes": [
+    {
+      "nom_commun": "Douglas",
+      "nom_scientifique": "Pseudotsuga menziesii",
+      "famille": "Pinaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "500-1000",
+      "hauteur_m": [
+        50,
+        90
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": 5,
+        "K_continentalite": 4,
+        "F_humidite": 5,
+        "R_ph": 5,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 36
+      },
+      "ph_sol": [
+        5.0,
+        7.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "rapide : 0,6-1 m/an",
+        "production": "10-15 t MS/ha/an"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (graines ailées)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "écureuil de Douglas",
+          "cerf (jeunes plants)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "écorce épaisse : survit aux feux modérés ; abrite la chouette tachetée",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt pluviale tempérée"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfc",
+          "Csb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Pruche de l'Ouest",
+      "nom_scientifique": "Tsuga heterophylla",
+      "famille": "Pinaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "400-500",
+      "hauteur_m": [
+        40,
+        70
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 2,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 6,
+        "R_ph": 4,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -25,
+        "seuil_croissance": 5,
+        "optimum": [
+          12,
+          20
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        4.0,
+        6.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "lente à l'ombre",
+        "production": "8-12 t MS/ha/an"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "marcottage",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "cerf",
+          "wapiti"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "supporte une ombre très dense ; germe sur les troncs pourrissants",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt pluviale tempérée"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfc",
+          "Csb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Thuya géant",
+      "nom_scientifique": "Thuja plicata",
+      "famille": "Cupressaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "1000-1500",
+      "hauteur_m": [
+        50,
+        70
+      ],
+      "profondeur_racines_m": 1.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 3,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 7,
+        "R_ph": 5,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.87
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -25,
+        "seuil_croissance": 5,
+        "optimum": [
+          12,
+          20
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        4.5,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "moyenne",
+        "production": "8-12 t MS/ha/an"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "marcottage",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "wapiti",
+          "cerf"
+        ],
+        "valeur": "bonne en hiver"
+      },
+      "toxicite": "thuyaplicines (bois imputrescible)",
+      "role_ecologique": "creux qui abritent ours et chauves-souris",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt pluviale tempérée"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfc",
+          "Csb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Épicéa de Sitka",
+      "nom_scientifique": "Picea sitchensis",
+      "famille": "Pinaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "700-800",
+      "hauteur_m": [
+        50,
+        90
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 5,
+        "T_temperature": 5,
+        "K_continentalite": 2,
+        "F_humidite": 7,
+        "R_ph": 4,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.87
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -25,
+        "seuil_croissance": 5,
+        "optimum": [
+          12,
+          18
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        4.0,
+        6.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "rapide",
+        "production": "10-20 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "écureuil roux"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "frange côtière embrumée, supporte les embruns salés",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt pluviale tempérée"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfc",
+          "Csb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Séquoia à feuilles d'if",
+      "nom_scientifique": "Sequoia sempervirens",
+      "famille": "Cupressaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "1200-2200",
+      "hauteur_m": [
+        60,
+        115
+      ],
+      "profondeur_racines_m": 4.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 5,
+        "T_temperature": 6,
+        "K_continentalite": 2,
+        "F_humidite": 7,
+        "R_ph": 5,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.87
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -12,
+        "seuil_croissance": 6,
+        "optimum": [
+          14,
+          20
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        5.0,
+        7.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "rapide : 1 m/an jeune",
+        "production": "15-25 t MS/ha/an (forêts les plus massives du monde)"
+      },
+      "floraison": [
+        "déc",
+        "mar"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent",
+      "graines_par_plante_an": "milliers, faible germination",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "rejets de souche et de racines (cercles d'arbres)",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "nulle"
+      },
+      "toxicite": "tanins",
+      "role_ecologique": "plus grand arbre du monde ; capte le brouillard (jusqu'à 1/3 de son eau)",
+      "notes": "Ne vit que dans la bande de brouillard de Californie.",
+      "biomes": {
+        "whittaker": [
+          "Forêt pluviale tempérée"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfc",
+          "Csb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Polystic à épée",
+      "nom_scientifique": "Polystichum munitum",
+      "famille": "Dryopteridaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace sempervirente",
+      "longevite_ans": "100+",
+      "hauteur_m": [
+        0.5,
+        1.8
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 3,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 6,
+        "R_ph": 5,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -20,
+        "seuil_croissance": 4,
+        "optimum": [
+          12,
+          20
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        4.5,
+        7.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": "aucune (spores en été)",
+      "pollinisation": "aucune",
+      "dispersion_graines": "vent (spores)",
+      "graines_par_plante_an": "millions de spores",
+      "banque_graines": "banque de spores",
+      "multiplication_vegetative": "souche",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "wapiti, cerf (en hiver)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "couvre le sol des forêts côtières",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt pluviale tempérée"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfc",
+          "Csb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Salal",
+      "nom_scientifique": "Gaultheria shallon",
+      "famille": "Ericaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "50+",
+      "hauteur_m": [
+        0.5,
+        3.0
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 4,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 6,
+        "R_ph": 3,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -20,
+        "seuil_croissance": 4,
+        "optimum": [
+          12,
+          20
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        3.5,
+        6.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "juil"
+      ],
+      "pollinisation": "bourdons",
+      "dispersion_graines": "oiseaux, ours (baies)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "cerf",
+          "wapiti",
+          "ours"
+        ],
+        "valeur": "baies et feuilles d'hiver"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "sous-bois dense",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt pluviale tempérée"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfc",
+          "Csb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Érable à grandes feuilles",
+      "nom_scientifique": "Acer macrophyllum",
+      "famille": "Sapindaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "200-300",
+      "hauteur_m": [
+        20,
+        30
+      ],
+      "profondeur_racines_m": 1.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 5,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 6,
+        "R_ph": 6,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -20,
+        "seuil_croissance": 5,
+        "optimum": [
+          14,
+          22
+        ],
+        "maximum_supporte": 34
+      },
+      "ph_sol": [
+        5.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "vent (samares)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "rejets",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "cerf",
+          "wapiti"
+        ],
+        "valeur": "bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "branches couvertes de mousses et de fougères épiphytes",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt pluviale tempérée"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfc",
+          "Csb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Hêtre austral de Menzies",
+      "nom_scientifique": "Nothofagus menziesii",
+      "famille": "Nothofagaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "400-600",
+      "hauteur_m": [
+        15,
+        30
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 4,
+        "T_temperature": 5,
+        "K_continentalite": 2,
+        "F_humidite": 7,
+        "R_ph": 4,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.87
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -15,
+        "seuil_croissance": 5,
+        "optimum": [
+          12,
+          18
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        4.0,
+        6.0
+      ],
+      "croissance": {
+        "saison": [
+          "oct",
+          "mar"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": "nov-déc (hémisphère sud)",
+      "pollinisation": "vent",
+      "dispersion_graines": "gravité (faines), peu dispersées",
+      "graines_par_plante_an": "milliers les années de masting",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "insectes"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "forêts de Nouvelle-Zélande ; les années de forte fructification déclenchent des pullulations de rongeurs",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt pluviale tempérée"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfc",
+          "Csb"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Fougère arborescente de Tasmanie",
+      "nom_scientifique": "Dicksonia antarctica",
+      "famille": "Dicksoniaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "vivace (fougère arborescente)",
+      "longevite_ans": "300-500",
+      "hauteur_m": [
+        2,
+        6
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 3,
+        "T_temperature": 6,
+        "K_continentalite": 2,
+        "F_humidite": 8,
+        "R_ph": 4,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.63,
+        0.78,
+        0.98
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -8,
+        "seuil_croissance": 6,
+        "optimum": [
+          12,
+          20
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        4.5,
+        6.5
+      ],
+      "croissance": {
+        "saison": [
+          "sep",
+          "avr"
+        ],
+        "vitesse": "3-5 cm/an de tronc",
+        "production": "-"
+      },
+      "floraison": "aucune (fougère : spores)",
+      "pollinisation": "aucune",
+      "dispersion_graines": "vent (spores)",
+      "graines_par_plante_an": "millions de spores",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "repousse du tronc couché",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "wallabies (jeunes frondes)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "tronc fibreux sur lequel poussent d'autres plantes (épiphytes)",
+      "notes": "Tasmanie, sud-est de l'Australie.",
+      "biomes": {
+        "whittaker": [
+          "Forêt pluviale tempérée"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfc",
+          "Csb"
+        ]
+      }
+    }
+  ]
+}

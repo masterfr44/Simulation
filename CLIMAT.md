@@ -51,7 +51,7 @@ Le calcul tourne 3 années de mise en route des saisons, puis 3 années où tout
 - humidité du sol : l'humidité topographique de `terrain.js` (0 à 1) est décalée selon l'indice climatique P/ETP (plus sec sous un climat aride, plus humide sous un climat pluvieux) ;
 - indices d'Ellenberg équivalents : F (humidité, 1 à 12) et T (chaleur, 1 à 9).
 
-`Biomes.especesPossibles(catalogue, conditions)` note chaque plante du dossier `plantes/` de 0 à 1 : humidité dans son intervalle, chaleur proche de son indice T d'Ellenberg, hiver moins froid que sa résistance au gel, assez de mois au-dessus de son seuil de croissance.
+`Biomes.especesPossibles(catalogue, conditions)` note chaque plante du dossier `plantes/` de 0 à 1 : humidité dans son intervalle, chaleur proche de son indice T d'Ellenberg, hiver moins froid que sa résistance au gel, assez de mois au-dessus de son seuil de croissance, mois le plus froid pas plus chaud que le bas de sa plage optimale + 2 °C (une plante de climat à saisons ne pousse pas sous les tropiques), été dont le jour le plus chaud (mois le plus chaud + 8 °C) reste sous sa température maximale supportée. Pour une espèce indifférente à la chaleur selon Ellenberg (T = null), l'été doit aussi tomber dans sa plage optimale.
 
 ## Réglages de la planète
 
