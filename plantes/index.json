@@ -1,0 +1,98 @@
+[
+  {
+    "fichier": "eau_courante.json",
+    "environnement": "eau_courante",
+    "nom": "Rivière (eau courante et zones calmes)",
+    "especes": [
+      "Ranunculus fluitans",
+      "Potamogeton nodosus",
+      "Myriophyllum spicatum",
+      "Nuphar lutea",
+      "Sparganium emersum"
+    ]
+  },
+  {
+    "fichier": "berge.json",
+    "environnement": "berge",
+    "nom": "Berge et roselière (sol gorgé d'eau)",
+    "especes": [
+      "Phragmites australis",
+      "Phalaris arundinacea",
+      "Typha latifolia",
+      "Iris pseudacorus",
+      "Carex acutiformis",
+      "Lythrum salicaria",
+      "Mentha aquatica",
+      "Glyceria maxima"
+    ]
+  },
+  {
+    "fichier": "ripisylve.json",
+    "environnement": "ripisylve",
+    "nom": "Ripisylve (forêt alluviale)",
+    "especes": [
+      "Salix alba",
+      "Populus nigra",
+      "Alnus glutinosa",
+      "Fraxinus excelsior",
+      "Salix purpurea",
+      "Sambucus nigra",
+      "Urtica dioica",
+      "Humulus lupulus",
+      "Rubus caesius"
+    ]
+  },
+  {
+    "fichier": "prairie_humide.json",
+    "environnement": "prairie_humide",
+    "nom": "Prairie humide",
+    "especes": [
+      "Filipendula ulmaria",
+      "Juncus effusus",
+      "Deschampsia cespitosa",
+      "Lychnis flos-cuculi",
+      "Caltha palustris",
+      "Cardamine pratensis",
+      "Alopecurus pratensis",
+      "Holcus lanatus"
+    ]
+  },
+  {
+    "fichier": "prairie_mesophile.json",
+    "environnement": "prairie_mesophile",
+    "nom": "Prairie de plaine (sol frais)",
+    "especes": [
+      "Arrhenatherum elatius",
+      "Dactylis glomerata",
+      "Lolium perenne",
+      "Poa pratensis",
+      "Festuca rubra",
+      "Trifolium pratense",
+      "Trifolium repens",
+      "Plantago lanceolata",
+      "Taraxacum sect. Ruderalia",
+      "Achillea millefolium",
+      "Ranunculus acris",
+      "Leucanthemum vulgare"
+    ]
+  },
+  {
+    "fichier": "coteau_sec.json",
+    "environnement": "coteau_sec",
+    "nom": "Coteau sec (colline, pelouse, haies, bois)",
+    "especes": [
+      "Bromus erectus",
+      "Brachypodium pinnatum",
+      "Thymus pulegioides",
+      "Sanguisorba minor",
+      "Lotus corniculatus",
+      "Salvia pratensis",
+      "Origanum vulgare",
+      "Crataegus monogyna",
+      "Prunus spinosa",
+      "Rosa canina",
+      "Quercus robur",
+      "Carpinus betulus"
+    ]
+  }
+]

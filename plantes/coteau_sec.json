@@ -1,0 +1,834 @@
+{
+  "environnement": "coteau_sec",
+  "nom": "Coteau sec (colline, pelouse, haies, bois)",
+  "description": "Pentes et sommets des collines, sol mince et drainant : pelouses sèches, fourrés épineux et chênaie.",
+  "conditions_terrain": {
+    "water": 0,
+    "humidity": [
+      0.0,
+      0.4
+    ],
+    "slope_deg": [
+      2,
+      30
+    ]
+  },
+  "facteurs_cles": [
+    "sécheresse estivale",
+    "sol pauvre",
+    "exposition au soleil",
+    "embroussaillement sans pâturage"
+  ],
+  "nombre_especes": 12,
+  "especes": [
+    {
+      "nom_commun": "Brome dressé",
+      "nom_scientifique": "Bromus erectus",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.4,
+        1.0
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 5,
+        "K_continentalite": 2,
+        "F_humidite": 3,
+        "R_ph": 8,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.37
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -25,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        6.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "lente",
+        "production": "2-4 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "juil"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "gravité, animaux",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "transitoire",
+      "multiplication_vegetative": "touffes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "moutons",
+          "chevaux",
+          "lapin"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "graminée dominante des pelouses calcaires",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Brachypode penné",
+      "nom_scientifique": "Brachypodium pinnatum",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte / géophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 50+",
+      "hauteur_m": [
+        0.3,
+        1.0
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": 5,
+        "K_continentalite": 5,
+        "F_humidite": 4,
+        "R_ph": 7,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.48
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        6.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "3-5 t MS/ha/an"
+      },
+      "floraison": [
+        "juin",
+        "juil"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "gravité",
+      "graines_par_plante_an": "faible",
+      "banque_graines": "transitoire",
+      "multiplication_vegetative": "rhizomes très étendus",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "moutons (jeune)"
+        ],
+        "valeur": "faible, feuilles dures"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "envahit la pelouse quand le pâturage cesse et étouffe les autres espèces",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Thym faux-pouliot",
+      "nom_scientifique": "Thymus pulegioides",
+      "famille": "Lamiaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte",
+      "cycle": "vivace (sous-arbrisseau)",
+      "longevite_ans": "5-10",
+      "hauteur_m": [
+        0.05,
+        0.25
+      ],
+      "profondeur_racines_m": 0.4,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": null,
+        "K_continentalite": 3,
+        "F_humidite": 4,
+        "R_ph": null,
+        "N_azote": 1
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.48
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 6,
+        "optimum": [
+          18,
+          28
+        ],
+        "maximum_supporte": 40
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "sep"
+      ],
+      "pollinisation": "abeilles, bourdons",
+      "dispersion_graines": "gravité, fourmis",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "tiges qui s'enracinent",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "moutons (peu)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "huiles essentielles (thymol)",
+      "role_ecologique": "plante hôte des papillons Azurés (Phengaris), ressource majeure pour abeilles",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Petite pimprenelle",
+      "nom_scientifique": "Sanguisorba minor",
+      "famille": "Rosaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5-10",
+      "hauteur_m": [
+        0.2,
+        0.6
+      ],
+      "profondeur_racines_m": 0.8,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 6,
+        "K_continentalite": 3,
+        "F_humidite": 3,
+        "R_ph": 8,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.37
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        6.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "août"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "gravité, animaux",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "faible",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "moutons",
+          "lapin",
+          "chevreuil"
+        ],
+        "valeur": "très bonne, verte même en été sec"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Lotier corniculé",
+      "nom_scientifique": "Lotus corniculatus",
+      "famille": "Fabaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5-10",
+      "hauteur_m": [
+        0.1,
+        0.4
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": null,
+        "K_continentalite": 3,
+        "F_humidite": 4,
+        "R_ph": 7,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.48
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        5.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "sep"
+      ],
+      "pollinisation": "bourdons, abeilles",
+      "dispersion_graines": "projection (gousses qui éclatent)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "longue",
+      "multiplication_vegetative": "faible",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "moutons",
+          "bovins",
+          "lapin"
+        ],
+        "valeur": "très bonne, tanins (pas de météorisation)"
+      },
+      "toxicite": "glycosides cyanogènes (faible)",
+      "role_ecologique": "fixe l'azote, plante hôte de nombreux Azurés",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Sauge des prés",
+      "nom_scientifique": "Salvia pratensis",
+      "famille": "Lamiaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.3,
+        0.6
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 6,
+        "K_continentalite": 4,
+        "F_humidite": 3,
+        "R_ph": 8,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.37
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -25,
+        "seuil_croissance": 6,
+        "optimum": [
+          18,
+          28
+        ],
+        "maximum_supporte": 40
+      },
+      "ph_sol": [
+        6.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "août"
+      ],
+      "pollinisation": "bourdons (mécanisme à bascule)",
+      "dispersion_graines": "gravité",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "faible",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "moutons (peu)"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "huiles essentielles",
+      "role_ecologique": "",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Origan",
+      "nom_scientifique": "Origanum vulgare",
+      "famille": "Lamiaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.3,
+        0.7
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 6,
+        "K_continentalite": 3,
+        "F_humidite": 3,
+        "R_ph": 8,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.07,
+        0.22,
+        0.37
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 6,
+        "optimum": [
+          18,
+          28
+        ],
+        "maximum_supporte": 40
+      },
+      "ph_sol": [
+        6.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "juil",
+        "sep"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "gravité, vent",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "évité (aromatique)"
+      },
+      "toxicite": "faible (carvacrol)",
+      "role_ecologique": "très visité par papillons et abeilles",
+      "notes": "Lisières sèches."
+    },
+    {
+      "nom_commun": "Aubépine monogyne",
+      "nom_scientifique": "Crataegus monogyna",
+      "famille": "Rosaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "100-500",
+      "hauteur_m": [
+        2,
+        10
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 4,
+        "R_ph": 8,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.48
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          24
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        5.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "lente : 20-40 cm/an",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "oiseaux (cenelles)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "moyenne (2 ans de dormance)",
+      "multiplication_vegetative": "rejets",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "grives, merles (fruits)",
+          "chevreuil"
+        ],
+        "valeur": "fruits en hiver"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "haie épineuse : nids et abri, protège les jeunes arbres du broutage",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Prunellier",
+      "nom_scientifique": "Prunus spinosa",
+      "famille": "Rosaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "30-50",
+      "hauteur_m": [
+        1,
+        4
+      ],
+      "profondeur_racines_m": 1.5,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 5,
+        "K_continentalite": 5,
+        "F_humidite": 4,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.48
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          24
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        5.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "mar",
+        "avr"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "oiseaux, mammifères",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "drageons très actifs",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "oiseaux (prunelles)",
+          "chenilles"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "noyaux cyanogènes (amygdaline)",
+      "role_ecologique": "colonise les pelouses abandonnées en fourrés denses",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Églantier",
+      "nom_scientifique": "Rosa canina",
+      "famille": "Rosaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "20-50",
+      "hauteur_m": [
+        1,
+        3
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 4,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.48
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          24
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        5.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "juin"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "oiseaux et mammifères (cynorrhodons)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "rejets",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "oiseaux",
+          "chevreuil",
+          "moutons"
+        ],
+        "valeur": "fruits très riches en vitamine C"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "haies et lisières",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Chêne pédonculé",
+      "nom_scientifique": "Quercus robur",
+      "famille": "Fagaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "500-1000",
+      "hauteur_m": [
+        25,
+        40
+      ],
+      "profondeur_racines_m": 4.0,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 6,
+        "K_continentalite": 6,
+        "F_humidite": null,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 6,
+        "optimum": [
+          16,
+          24
+        ],
+        "maximum_supporte": 40
+      },
+      "ph_sol": [
+        4.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "lente : 30-50 cm/an jeune",
+        "production": "4-7 t MS/ha/an"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "vent (monoïque)",
+      "dispersion_graines": "geai des chênes, écureuil, gravité (glands)",
+      "graines_par_plante_an": "milliers les bonnes années (glandées irrégulières)",
+      "banque_graines": "aucune (gland vivant moins d'un an)",
+      "multiplication_vegetative": "rejets de souche",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "sanglier",
+          "chevreuil",
+          "geai",
+          "écureuil",
+          "300+ espèces d'insectes"
+        ],
+        "valeur": "glands très énergétiques"
+      },
+      "toxicite": "tanins : toxiques pour bovins et chevaux en grande quantité",
+      "role_ecologique": "arbre clé : abrite plus d'espèces que tout autre arbre européen",
+      "notes": "Pousse aussi en plaine humide ; sur la colline, il forme le bois avec le charme."
+    },
+    {
+      "nom_commun": "Charme",
+      "nom_scientifique": "Carpinus betulus",
+      "famille": "Betulaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "150",
+      "hauteur_m": [
+        15,
+        25
+      ],
+      "profondeur_racines_m": 1.5,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 4,
+        "T_temperature": 6,
+        "K_continentalite": 4,
+        "F_humidite": null,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 6,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 35
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "moyenne",
+        "production": "4-6 t MS/ha/an"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (akènes ailés)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rejets de souche vigoureux",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chevreuil",
+          "rongeurs (graines)"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "supporte l'ombre : forme le sous-étage de la chênaie",
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,839 @@
+{
+  "environnement": "prairie_mesophile",
+  "nom": "Prairie de plaine (sol frais)",
+  "description": "Prairies de fauche et pâtures sur sol ni sec ni engorgé : l'essentiel de la plaine.",
+  "conditions_terrain": {
+    "water": 0,
+    "humidity": [
+      0.35,
+      0.65
+    ]
+  },
+  "facteurs_cles": [
+    "fauche ou pâturage",
+    "azote",
+    "concurrence pour la lumière"
+  ],
+  "nombre_especes": 12,
+  "especes": [
+    {
+      "nom_commun": "Fromental",
+      "nom_scientifique": "Arrhenatherum elatius",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5-10",
+      "hauteur_m": [
+        0.6,
+        1.5
+      ],
+      "profondeur_racines_m": 0.8,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 5,
+        "R_ph": 7,
+        "N_azote": 7
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.59
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -25,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        5.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "rapide",
+        "production": "6-10 t MS/ha/an"
+      },
+      "floraison": [
+        "juin",
+        "juil"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent, animaux (arêtes)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "transitoire",
+      "multiplication_vegetative": "touffes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins",
+          "chevaux",
+          "lièvre"
+        ],
+        "valeur": "bonne en foin"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "espèce typique des prairies de fauche",
+      "notes": "Régresse sous pâturage intensif."
+    },
+    {
+      "nom_commun": "Dactyle aggloméré",
+      "nom_scientifique": "Dactylis glomerata",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5-10",
+      "hauteur_m": [
+        0.4,
+        1.2
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": null,
+        "K_continentalite": 3,
+        "F_humidite": 5,
+        "R_ph": null,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.59
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -25,
+        "seuil_croissance": 4,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        5.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "nov"
+        ],
+        "vitesse": "rapide",
+        "production": "8-12 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "juil"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent, gravité",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "transitoire",
+      "multiplication_vegetative": "touffes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins",
+          "moutons",
+          "chevaux",
+          "lapin"
+        ],
+        "valeur": "bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "résiste bien à la sécheresse grâce à ses racines profondes",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Ray-grass anglais",
+      "nom_scientifique": "Lolium perenne",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "3-8",
+      "hauteur_m": [
+        0.1,
+        0.6
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 6,
+        "K_continentalite": 3,
+        "F_humidite": 5,
+        "R_ph": 7,
+        "N_azote": 7
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.59
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -15,
+        "seuil_croissance": 5,
+        "optimum": [
+          18,
+          22
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "nov"
+        ],
+        "vitesse": "très rapide, repousse après pâturage",
+        "production": "8-14 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "août"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "gravité, animaux",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "transitoire",
+      "multiplication_vegetative": "talles",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins",
+          "moutons",
+          "chevaux",
+          "lapin",
+          "oies"
+        ],
+        "valeur": "excellente (forte digestibilité)"
+      },
+      "toxicite": "alcaloïdes de champignons endophytes possibles",
+      "role_ecologique": "domine les pâtures intensives et piétinées",
+      "notes": "Sensible au gel et à la sécheresse."
+    },
+    {
+      "nom_commun": "Pâturin des prés",
+      "nom_scientifique": "Poa pratensis",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.1,
+        0.8
+      ],
+      "profondeur_racines_m": 0.4,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": null,
+        "K_continentalite": null,
+        "F_humidite": 5,
+        "R_ph": null,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.59
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 4,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "5-8 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "juil"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent, gravité",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "transitoire",
+      "multiplication_vegetative": "rhizomes (gazon dense)",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins",
+          "moutons",
+          "lapin"
+        ],
+        "valeur": "bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Fétuque rouge",
+      "nom_scientifique": "Festuca rubra",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.2,
+        0.8
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": null,
+        "T_temperature": null,
+        "K_continentalite": null,
+        "F_humidite": 5,
+        "R_ph": 6,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.59
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 4,
+        "optimum": [
+          12,
+          20
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        4.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "lente",
+        "production": "3-6 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "juil"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "gravité, vent",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "transitoire",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "moutons",
+          "lapin"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "",
+      "notes": "Large tolérance : prairies, pelouses, berges."
+    },
+    {
+      "nom_commun": "Trèfle des prés",
+      "nom_scientifique": "Trifolium pratense",
+      "famille": "Fabaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "2-5",
+      "hauteur_m": [
+        0.15,
+        0.6
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": null,
+        "K_continentalite": 3,
+        "F_humidite": null,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -25,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        6.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "sep"
+      ],
+      "pollinisation": "bourdons (langue longue)",
+      "dispersion_graines": "gravité, animaux",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "longue (10+ ans)",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins",
+          "lapin",
+          "lièvre",
+          "chevreuil"
+        ],
+        "valeur": "excellente (protéines 18-25 %)"
+      },
+      "toxicite": "phyto-œstrogènes ; météorisation si consommé en excès",
+      "role_ecologique": "fixe l'azote (Rhizobium, 100-300 kg N/ha/an)",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Trèfle rampant",
+      "nom_scientifique": "Trifolium repens",
+      "famille": "Fabaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte / hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 10+",
+      "hauteur_m": [
+        0.05,
+        0.3
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": null,
+        "K_continentalite": null,
+        "F_humidite": 5,
+        "R_ph": 6,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.59
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 6,
+        "optimum": [
+          18,
+          25
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        5.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "rapide (stolons)",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "oct"
+      ],
+      "pollinisation": "abeilles",
+      "dispersion_graines": "gravité, animaux (passe le tube digestif)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "longue",
+      "multiplication_vegetative": "stolons",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins",
+          "moutons",
+          "lapin",
+          "oies"
+        ],
+        "valeur": "excellente"
+      },
+      "toxicite": "glycosides cyanogènes (selon variétés)",
+      "role_ecologique": "fixe l'azote, favorisé par le pâturage ras",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Plantain lancéolé",
+      "nom_scientifique": "Plantago lanceolata",
+      "famille": "Plantaginaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5-12",
+      "hauteur_m": [
+        0.1,
+        0.5
+      ],
+      "profondeur_racines_m": 0.6,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": null,
+        "K_continentalite": 3,
+        "F_humidite": null,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 35
+      },
+      "ph_sol": [
+        5.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "oct"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "gravité, animaux (mucilage collant)",
+      "graines_par_plante_an": "jusqu'à 10 000",
+      "banque_graines": "longue",
+      "multiplication_vegetative": "faible",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "moutons",
+          "bovins",
+          "lapin",
+          "chenilles du Damier"
+        ],
+        "valeur": "bonne (minéraux)"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Pissenlit",
+      "nom_scientifique": "Taraxacum sect. Ruderalia",
+      "famille": "Asteraceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5-10",
+      "hauteur_m": [
+        0.05,
+        0.4
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": null,
+        "K_continentalite": null,
+        "F_humidite": 5,
+        "R_ph": null,
+        "N_azote": 8
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.59
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 3,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "fév",
+          "nov"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": [
+        "mar",
+        "mai"
+      ],
+      "pollinisation": "insectes (souvent apomixie : graines sans fécondation)",
+      "dispersion_graines": "vent (aigrettes, jusqu'à plusieurs km)",
+      "graines_par_plante_an": "2000-12 000",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "repousse depuis un fragment de racine pivot",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "lapin",
+          "lièvre",
+          "bovins",
+          "chevreuil"
+        ],
+        "valeur": "très bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "nectar et pollen tôt au printemps",
+      "notes": "Favorisé par la fumure azotée."
+    },
+    {
+      "nom_commun": "Achillée millefeuille",
+      "nom_scientifique": "Achillea millefolium",
+      "famille": "Asteraceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 10+",
+      "hauteur_m": [
+        0.2,
+        0.7
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": null,
+        "K_continentalite": null,
+        "F_humidite": 4,
+        "R_ph": null,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.48
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -40,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 35
+      },
+      "ph_sol": [
+        4.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "oct"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "gravité, vent",
+      "graines_par_plante_an": "jusqu'à 3000",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "moutons",
+          "lapin"
+        ],
+        "valeur": "bonne (minéraux)"
+      },
+      "toxicite": "faible (thuyone)",
+      "role_ecologique": "",
+      "notes": "Supporte bien la sécheresse."
+    },
+    {
+      "nom_commun": "Renoncule âcre",
+      "nom_scientifique": "Ranunculus acris",
+      "famille": "Ranunculaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5-10",
+      "hauteur_m": [
+        0.3,
+        1.0
+      ],
+      "profondeur_racines_m": 0.4,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": null,
+        "K_continentalite": 3,
+        "F_humidite": 6,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.71
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 4,
+        "optimum": [
+          12,
+          22
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "sep"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "gravité, animaux",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "faible",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "évitée fraîche, sans danger une fois sèche dans le foin"
+      },
+      "toxicite": "toxique fraîche (protoanémonine)",
+      "role_ecologique": "s'étend dans les pâtures, car refusée par le bétail",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Marguerite commune",
+      "nom_scientifique": "Leucanthemum vulgare",
+      "famille": "Asteraceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "3-5",
+      "hauteur_m": [
+        0.3,
+        0.8
+      ],
+      "profondeur_racines_m": 0.6,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": null,
+        "K_continentalite": 3,
+        "F_humidite": 4,
+        "R_ph": null,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.48
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        5.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "sep"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "gravité",
+      "graines_par_plante_an": "jusqu'à 26 000",
+      "banque_graines": "longue",
+      "multiplication_vegetative": "rhizomes courts",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "moutons"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "faible",
+      "role_ecologique": "indique une prairie peu fertilisée",
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "environnement": "berge",
+  "nom": "Berge et roselière (sol gorgé d'eau)",
+  "description": "Bande de quelques mètres au bord de l'eau, sol saturé ou inondé une partie de l'année : hélophytes.",
+  "conditions_terrain": {
+    "water": 0,
+    "distWater_m": [
+      0,
+      10
+    ],
+    "humidity": [
+      0.8,
+      1.0
+    ]
+  },
+  "facteurs_cles": [
+    "durée d'inondation",
+    "anoxie du sol",
+    "érosion des crues"
+  ],
+  "nombre_especes": 8,
+  "especes": [
+    {
+      "nom_commun": "Roseau commun",
+      "nom_scientifique": "Phragmites australis",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hélophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone > 100 ans",
+      "hauteur_m": [
+        1.5,
+        4.0
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 5,
+        "K_continentalite": null,
+        "F_humidite": 10,
+        "R_ph": 7,
+        "N_azote": 7
+      },
+      "humidite_sol_simulation": [
+        0.85,
+        1.0,
+        1.0
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 8,
+        "optimum": [
+          20,
+          30
+        ],
+        "maximum_supporte": 40
+      },
+      "ph_sol": [
+        5.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "jusqu'à 4 cm/jour au printemps",
+        "production": "1-3 kg MS/m²/an (parmi les plus productives)"
+      },
+      "floraison": [
+        "juil",
+        "sep"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (graines à poils)",
+      "graines_par_plante_an": "jusqu'à 2000 par panicule, faible germination",
+      "banque_graines": "transitoire",
+      "multiplication_vegetative": "rhizomes jusqu'à 1 m/an et stolons",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins (jeunes pousses)",
+          "oie cendrée",
+          "ragondin"
+        ],
+        "valeur": "bonne au printemps, nulle ensuite"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "roselière : nid de nombreux passereaux, filtre l'eau, fixe la berge",
+      "notes": "Supporte jusqu'à 1,5 m d'eau ; forme des peuplements monospécifiques."
+    },
+    {
+      "nom_commun": "Baldingère",
+      "nom_scientifique": "Phalaris arundinacea",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hélophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.6,
+        2.0
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 5,
+        "K_continentalite": null,
+        "F_humidite": 9,
+        "R_ph": 7,
+        "N_azote": 7
+      },
+      "humidite_sol_simulation": [
+        0.74,
+        0.89,
+        1.0
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 35
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "rapide",
+        "production": "0,6-1,2 kg MS/m²/an"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "eau, vent",
+      "graines_par_plante_an": "600 par panicule",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins",
+          "chevaux",
+          "oies"
+        ],
+        "valeur": "bonne jeune"
+      },
+      "toxicite": "alcaloïdes indoliques (gramine) à forte dose",
+      "role_ecologique": "fixe les berges contre l'érosion",
+      "notes": "Tolère des crues de plusieurs semaines et des dépôts de sédiments."
+    },
+    {
+      "nom_commun": "Massette à larges feuilles",
+      "nom_scientifique": "Typha latifolia",
+      "famille": "Typhaceae",
+      "forme_de_vie_raunkiaer": "hélophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 10+",
+      "hauteur_m": [
+        1.5,
+        2.5
+      ],
+      "profondeur_racines_m": 0.7,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 6,
+        "K_continentalite": null,
+        "F_humidite": 10,
+        "R_ph": 8,
+        "N_azote": 8
+      },
+      "humidite_sol_simulation": [
+        0.85,
+        1.0,
+        1.0
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 10,
+        "optimum": [
+          20,
+          30
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        5.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "très rapide",
+        "production": "1-2,5 kg MS/m²/an"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (graines à aigrettes)",
+      "graines_par_plante_an": "200 000+ par épi",
+      "banque_graines": "longue (graines viables des années dans la vase)",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "rat musqué",
+          "ragondin",
+          "oies"
+        ],
+        "valeur": "rhizome riche en amidon"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "colonise vite les vases nues, filtre les nutriments",
+      "notes": "Eau stagnante 0 à 1 m ; pionnière."
+    },
+    {
+      "nom_commun": "Iris des marais",
+      "nom_scientifique": "Iris pseudacorus",
+      "famille": "Iridaceae",
+      "forme_de_vie_raunkiaer": "hélophyte / géophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.5,
+        1.5
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 6,
+        "K_continentalite": 3,
+        "F_humidite": 10,
+        "R_ph": null,
+        "N_azote": 7
+      },
+      "humidite_sol_simulation": [
+        0.85,
+        1.0,
+        1.0
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -25,
+        "seuil_croissance": 7,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "moyenne",
+        "production": "forte biomasse de rhizomes"
+      },
+      "floraison": [
+        "mai",
+        "juil"
+      ],
+      "pollinisation": "insectes (bourdons)",
+      "dispersion_graines": "eau (graines flottantes)",
+      "graines_par_plante_an": "100-400",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "rhizomes épais",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "évité par le bétail"
+      },
+      "toxicite": "toxique (irisine, glycosides) pour herbivores",
+      "role_ecologique": "fixe les berges, nectar pour bourdons",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Laîche des marais",
+      "nom_scientifique": "Carex acutiformis",
+      "famille": "Cyperaceae",
+      "forme_de_vie_raunkiaer": "hélophyte / géophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 10+",
+      "hauteur_m": [
+        0.6,
+        1.2
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 9,
+        "R_ph": 7,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.74,
+        0.89,
+        1.0
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        5.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "0,5-1 kg MS/m²/an"
+      },
+      "floraison": [
+        "mai",
+        "juin"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "eau, gravité",
+      "graines_par_plante_an": "100-300",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "longs rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins (litière)",
+          "campagnols"
+        ],
+        "valeur": "faible, feuilles coupantes"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "forme des cariçaies, abri pour campagnol amphibie",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Salicaire commune",
+      "nom_scientifique": "Lythrum salicaria",
+      "famille": "Lythraceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10-20",
+      "hauteur_m": [
+        0.5,
+        1.5
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 5,
+        "K_continentalite": 5,
+        "F_humidite": 8,
+        "R_ph": 6,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": [
+        0.63,
+        0.78,
+        0.93
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 8,
+        "optimum": [
+          18,
+          26
+        ],
+        "maximum_supporte": 35
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "sep"
+      ],
+      "pollinisation": "insectes (abeilles, papillons)",
+      "dispersion_graines": "eau, vent",
+      "graines_par_plante_an": "jusqu'à 2 700 000 par plante",
+      "banque_graines": "longue (plusieurs années)",
+      "multiplication_vegetative": "faible (souche)",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chevreuil",
+          "chenilles"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "grande ressource en nectar en été",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Menthe aquatique",
+      "nom_scientifique": "Mentha aquatica",
+      "famille": "Lamiaceae",
+      "forme_de_vie_raunkiaer": "hélophyte / hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5+",
+      "hauteur_m": [
+        0.15,
+        0.9
+      ],
+      "profondeur_racines_m": 0.2,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 9,
+        "R_ph": 7,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.74,
+        0.89,
+        1.0
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -25,
+        "seuil_croissance": 6,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        5.5,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": [
+        "juil",
+        "oct"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "eau, gravité",
+      "graines_par_plante_an": "quelques centaines",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "stolons et fragments",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "évitée (huiles essentielles)"
+      },
+      "toxicite": "huile essentielle (pulégone) à forte dose",
+      "role_ecologique": "nectar en fin d'été",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Glycérie aquatique",
+      "nom_scientifique": "Glyceria maxima",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hélophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 10+",
+      "hauteur_m": [
+        1.0,
+        2.5
+      ],
+      "profondeur_racines_m": 0.6,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 5,
+        "K_continentalite": 5,
+        "F_humidite": 10,
+        "R_ph": 8,
+        "N_azote": 9
+      },
+      "humidite_sol_simulation": [
+        0.85,
+        1.0,
+        1.0
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          25
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        6.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "rapide",
+        "production": "1-2 kg MS/m²/an"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "eau",
+      "graines_par_plante_an": "faible germination",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins",
+          "chevaux"
+        ],
+        "valeur": "bonne"
+      },
+      "toxicite": "glycosides cyanogènes possibles chez les jeunes pousses",
+      "role_ecologique": "roselière des eaux riches en azote",
+      "notes": ""
+    }
+  ]
+}

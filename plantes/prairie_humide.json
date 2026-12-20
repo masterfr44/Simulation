@@ -1,0 +1,561 @@
+{
+  "environnement": "prairie_humide",
+  "nom": "Prairie humide",
+  "description": "Prairies basses de la plaine inondable, nappe à moins de 50 cm une grande partie de l'année.",
+  "conditions_terrain": {
+    "water": 0,
+    "humidity": [
+      0.6,
+      0.85
+    ],
+    "slope_deg": [
+      0,
+      2
+    ]
+  },
+  "facteurs_cles": [
+    "engorgement hivernal",
+    "fauche ou pâturage",
+    "nutriments"
+  ],
+  "nombre_especes": 8,
+  "especes": [
+    {
+      "nom_commun": "Reine-des-prés",
+      "nom_scientifique": "Filipendula ulmaria",
+      "famille": "Rosaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.5,
+        1.5
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 5,
+        "K_continentalite": null,
+        "F_humidite": 8,
+        "R_ph": null,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.63,
+        0.78,
+        0.93
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "insectes (pollen)",
+      "dispersion_graines": "eau, vent",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins (peu)",
+          "chenilles"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "salicylates (faible)",
+      "role_ecologique": "mégaphorbiaie lorsque la prairie n'est plus fauchée",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Jonc diffus",
+      "nom_scientifique": "Juncus effusus",
+      "famille": "Juncaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.3,
+        1.2
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 7,
+        "R_ph": 3,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.82
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 5,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        4.0,
+        7.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "eau, animaux (graines collantes)",
+      "graines_par_plante_an": "jusqu'à 8000 par tige",
+      "banque_graines": "très longue (60+ ans)",
+      "multiplication_vegetative": "souche en touradon",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "refusé par le bétail"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "indique un sol tassé et engorgé, souvent surpâturé",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Canche cespiteuse",
+      "nom_scientifique": "Deschampsia cespitosa",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.3,
+        1.2
+      ],
+      "profondeur_racines_m": 0.6,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": null,
+        "K_continentalite": null,
+        "F_humidite": 7,
+        "R_ph": null,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.82
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -40,
+        "seuil_croissance": 4,
+        "optimum": [
+          12,
+          20
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        4.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "touffes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins (jeune)"
+        ],
+        "valeur": "faible, feuilles rugueuses"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "abri pour insectes",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Lychnis fleur-de-coucou",
+      "nom_scientifique": "Lychnis flos-cuculi",
+      "famille": "Caryophyllaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "3-5",
+      "hauteur_m": [
+        0.3,
+        0.8
+      ],
+      "profondeur_racines_m": 0.2,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 7,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.82
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -30,
+        "seuil_croissance": 5,
+        "optimum": [
+          14,
+          22
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        5.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "juil"
+      ],
+      "pollinisation": "papillons, bourdons",
+      "dispersion_graines": "gravité (capsule)",
+      "graines_par_plante_an": "1000-5000",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "faible",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "saponines (faible)",
+      "role_ecologique": "nectar pour papillons",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Populage des marais",
+      "nom_scientifique": "Caltha palustris",
+      "famille": "Ranunculaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.15,
+        0.5
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": null,
+        "K_continentalite": null,
+        "F_humidite": 9,
+        "R_ph": 6,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": [
+        0.74,
+        0.89,
+        1.0
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -40,
+        "seuil_croissance": 3,
+        "optimum": [
+          10,
+          20
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "fév",
+          "juil"
+        ],
+        "vitesse": "rapide au printemps",
+        "production": "-"
+      },
+      "floraison": [
+        "mar",
+        "mai"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "eau (graines flottantes)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "faible",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "évité"
+      },
+      "toxicite": "toxique (protoanémonine)",
+      "role_ecologique": "fleurs précoces pour pollinisateurs",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Cardamine des prés",
+      "nom_scientifique": "Cardamine pratensis",
+      "famille": "Brassicaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "3-5",
+      "hauteur_m": [
+        0.15,
+        0.5
+      ],
+      "profondeur_racines_m": 0.15,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 4,
+        "T_temperature": null,
+        "K_continentalite": null,
+        "F_humidite": 6,
+        "R_ph": null,
+        "N_azote": null
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.71
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 4,
+        "optimum": [
+          10,
+          20
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        5.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "juil"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "juin"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "projection (siliques explosives, 2 m)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "bourgeons sur les feuilles qui s'enracinent",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins",
+          "lapins"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "glucosinolates (faible)",
+      "role_ecologique": "plante hôte de l'Aurore (Anthocharis cardamines)",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Vulpin des prés",
+      "nom_scientifique": "Alopecurus pratensis",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5-10",
+      "hauteur_m": [
+        0.5,
+        1.2
+      ],
+      "profondeur_racines_m": 0.6,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": 5,
+        "K_continentalite": null,
+        "F_humidite": 6,
+        "R_ph": 6,
+        "N_azote": 7
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.71
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -35,
+        "seuil_croissance": 3,
+        "optimum": [
+          12,
+          20
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "démarre tôt au printemps",
+        "production": "6-10 t MS/ha/an"
+      },
+      "floraison": [
+        "avr",
+        "juin"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent, gravité",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "courts rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins",
+          "chevaux",
+          "lièvre"
+        ],
+        "valeur": "très bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "graminée dominante des prairies de fauche inondables",
+      "notes": ""
+    },
+    {
+      "nom_commun": "Houlque laineuse",
+      "nom_scientifique": "Holcus lanatus",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "3-5",
+      "hauteur_m": [
+        0.3,
+        1.0
+      ],
+      "profondeur_racines_m": 0.4,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 5,
+        "K_continentalite": 3,
+        "F_humidite": 6,
+        "R_ph": null,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.71
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -25,
+        "seuil_croissance": 4,
+        "optimum": [
+          12,
+          22
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        4.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "rapide",
+        "production": "5-8 t MS/ha/an"
+      },
+      "floraison": [
+        "mai",
+        "août"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent",
+      "graines_par_plante_an": "jusqu'à 240 000",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "faible",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bovins",
+          "moutons"
+        ],
+        "valeur": "moyenne (feuilles velues)"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "",
+      "notes": ""
+    }
+  ]
+}
