@@ -247,7 +247,7 @@ function draw() {
     ctx.strokeStyle = 'rgba(40,110,220,.9)'; ctx.lineCap = 'round';
     const q = D.clim.discharge, dn = D.down;
     for (let k = 0; k < N; k++) {
-      if (D.planet.ocean[k] || q[k] < 300 || D.clim.basin[k] < 150000) continue;
+      if (D.planet.ocean[k] || !Biomes.fleuveVisible(D.clim, k)) continue;
       const d = dn[k]; if (d < 0) continue;
       const i0 = k % W, j0 = (k / W) | 0, i1 = d % W, j1 = (d / W) | 0;
       if (Math.abs(i1 - i0) > 1) continue;

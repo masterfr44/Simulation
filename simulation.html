@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation locale sur la planète</title>
+<meta name="claude:search" content="Simulation d'un territoire de 2 km placé sur une planète générée : on clique un lieu sur la carte du monde, la carte locale reprend son relief, son fleuve et son climat, puis le temps avance jour par jour ou mois par mois. Calques de température, eau du sol, neige, lumière, ruissellement, rivière et crues, avec météo tirée au hasard et graphique de l'année. Ressemble à une carte topographique animée avec un globe miniature.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#17140f);--ink:light-dark(#1d1a14,#efe9dc);--mut:light-dark(#6b6253,#a99f8c);--pan:light-dark(#e7e0d1,#221e17);--line:light-dark(#d4cab6,#3a3328);--acc:#1f78b4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,section{padding-left:max(3vw,16px);padding-right:max(3vw,16px);max-width:1500px;margin:0 auto}
+header{padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+h1{font:700 clamp(28px,3.6vw,42px)/1.05 Archivo,Inter,sans-serif;margin:0}
+h2{font:700 19px/1.2 Archivo,Inter,sans-serif;margin:0 0 8px}
+header p{margin:0;color:var(--mut)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;padding-top:14px;padding-bottom:20px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#wrap{position:relative;aspect-ratio:1;width:min(100%,max(320px,calc(100vh - 120px)));margin-inline:auto;background:#000;border-radius:6px;overflow:hidden;touch-action:none;cursor:grab}
+#wrap.drag{cursor:grabbing}
+#map{width:100%;height:100%;display:block}
+#busy{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,16,10,.6);color:#fff;font-weight:600;text-align:center;padding:20px}
+#busy[hidden]{display:none}
+#tip{position:absolute;pointer-events:none;background:rgba(20,16,10,.88);color:#fff;font-size:13px;padding:6px 9px;border-radius:5px;white-space:nowrap;line-height:1.45}
+#tip[hidden]{display:none}
+#date{position:absolute;left:10px;top:10px;background:rgba(20,16,10,.78);color:#fff;padding:4px 10px;border-radius:5px;font-weight:600;font-size:15px}
+#scale{position:absolute;left:10px;bottom:10px;color:#fff;font-size:13px;background:rgba(20,16,10,.7);padding:3px 8px 6px;border-radius:5px}
+#scale i{display:block;height:6px;border:2px solid #fff;border-top:0;margin-top:2px}
+aside{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--pan);border-radius:6px;padding:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mut);margin-top:8px}
+select,input[type=number]{font:15px Inter,sans-serif;width:100%;min-height:40px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
+#world{width:100%;aspect-ratio:2;display:block;border-radius:4px;cursor:crosshair;background:#0b1a2a}
+.leg{height:12px;border-radius:3px;margin-top:10px}
+.legl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:14px}dt{color:var(--mut)}dd{margin:0;font-weight:600;text-align:right}
+small,.cinfo{color:var(--mut);font-size:13px}
+#chart{width:100%;height:190px;display:block}
+.sci{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 28px;padding-bottom:40px;border-top:1px solid var(--line);padding-top:18px}
+.sci p{margin:0;max-width:70ch}
+.sci h3{font:700 17px Archivo,Inter,sans-serif;margin:0 0 4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Simulation locale sur la planète</h1>
+  <p id="sub">Clique un lieu sur la carte du monde : la carte de 2 km reprend son relief, son fleuve et son climat</p>
+</header>
+<main>
+  <div>
+    <div id="wrap">
+      <canvas id="map" aria-label="Carte locale"></canvas>
+      <div id="date">…</div>
+      <div id="scale"><span id="scl">200 m</span><i id="sbar"></i></div>
+      <div id="tip" hidden></div>
+      <div id="busy">Calcul de la planète…</div>
+    </div>
+    <div class="box" style="margin-top:14px">
+      <h2>Les 365 derniers pas</h2>
+      <canvas id="chart" aria-label="Graphique de la température, de la pluie et du niveau de la rivière"></canvas>
+      <small>Barres bleues : pluie et neige du pas. Trait rouge : température de l'air. Trait vert : eau du sol (%). Trait bleu foncé : niveau de la rivière.</small>
+    </div>
+  </div>
+  <aside>
+    <div class="box">
+      <h2>Lieu sur la planète</h2>
+      <canvas id="world" aria-label="Carte du monde : clique pour choisir le lieu"></canvas>
+      <p id="place" class="cinfo" style="margin:8px 0 0">…</p>
+      <div class="row"><button id="pick" title="Un autre lieu au hasard">Lieu au hasard</button><select id="climf" aria-label="Climat voulu pour le lieu au hasard"><option value="">tout climat</option><option value="C">tempéré (C)</option><option value="D">continental (D)</option><option value="B">sec (B)</option><option value="A">tropical (A)</option><option value="E">polaire (E)</option><option value="fleuve">avec un fleuve</option></select></div>
+    </div>
+    <div class="box">
+      <h2>Le temps</h2>
+      <div class="row" style="margin-top:0"><button id="play" class="main">▶ Lecture</button><button id="step1">+1 pas</button><button id="step30">+1 mois</button></div>
+      <label for="mode">Pas de temps</label>
+      <select id="mode"><option value="quotidien">Jour par jour, météo aléatoire</option><option value="mensuel">Mois par mois, climat moyen</option></select>
+      <label for="cell">Précision du calcul</label>
+      <select id="cell"><option value="10">Cases de 10 m (rapide)</option><option value="5" selected>Cases de 5 m</option><option value="1">Exact, case de 1 m (lent)</option></select>
+      <label for="speed">Vitesse de lecture</label>
+      <select id="speed"><option value="1">1 pas à la fois</option><option value="5" selected>5 pas à la fois</option><option value="15">15 pas à la fois</option></select>
+    </div>
+    <div class="box">
+      <h2>Calque</h2>
+      <div class="tabs" id="layers"></div>
+      <div class="leg" id="leg"></div>
+      <div class="legl"><span id="l0"></span><span id="l1"></span></div>
+    </div>
+    <div class="box">
+      <h2 id="wtitle">Météo</h2>
+      <dl id="wx"></dl>
+    </div>
+  </aside>
+</main>
+<section class="sci">
+  <div><h3>La carte suit la planète</h3><p>Le centre de la carte a l'altitude de la planète au point cliqué. La pente générale, la force du relief et la direction de l'eau viennent des cases voisines. Il n'y a une rivière que si la carte du monde dessine un fleuve à cet endroit : sa largeur et sa profondeur viennent de son débit (largeur ≈ 4·Q^0,5, profondeur ≈ 0,3·Q^0,4, Leopold et Maddock 1953).</p></div>
+  <div><h3>La météo est tirée autour du climat</h3><p>En mode jour par jour, chaque jour est sec ou pluvieux selon une chaîne de Markov (la pluie appelle la pluie), la quantité suit une loi gamma et la température garde ses écarts quelques jours (générateur de type WGEN, Richardson 1981). Sur plusieurs années, les moyennes retombent sur le climat calculé pour la planète. En mode mois par mois, on prend directement les moyennes.</p></div>
+  <div><h3>Chaque case a sa température et sa lumière</h3><p>La température perd 6,5 °C par km d'altitude. Une pente tournée vers le Soleil de midi gagne jusqu'à 2 à 3 °C par temps clair. La lumière reçue vient de la position du Soleil ce jour-là, des nuages et de l'angle entre la pente et les rayons.</p></div>
+  <div><h3>L'eau du sol est un réservoir</h3><p>Chaque case garde l'eau dans une réserve de 20 à 220 mm (sols minces sur les pentes, épais dans les fonds humides). Elle reçoit la pluie et la fonte des neiges, perd l'évapotranspiration de Hargreaves (calculée avec la lumière de la pente) et est réalimentée par la nappe près de la rivière. Le trop-plein ruisselle vers la case voisine la plus basse et s'infiltre en partie plus bas.</p></div>
+  <div><h3>La rivière monte et déborde</h3><p>Le débit de chaque mois vient du calcul planétaire, décalé dans le temps comme dans un grand bassin. Les jours de forte pluie le font monter, puis il redescend en quelques jours. La hauteur d'eau suit Q^0,4 : au-delà des berges, l'eau se répand dans les cases basses reliées à la rivière.</p></div>
+  <div><h3>La suite</h3><p>Sur ces mêmes cases viendront le sol (pH, azote), puis la végétation qui pousse selon l'eau, la chaleur et la lumière, et qui se fait manger. Le catalogue de plantes est en cours d'enrichissement pour couvrir tous les biomes.</p></div>
+</section>
+<script src="biomes.js"></script>
+<script>
+'use strict';
+{
+const $ = id => document.getElementById(id);
+const cv = $('map'), ctx = cv.getContext('2d'), wc = $('world'), wctx = wc.getContext('2d');
+let P = null, lieu = null, T = null, G = null, F = null, W = null, hist = [];
+let layer = 'eau', view = { x: 0, y: 0, z: 1 }, playing = false, waiting = false;
+let relief = null, dyn = null, worldImg = null;
+const planetWorker = new Worker('climat-worker.js');
+let localWorker = null;
+
+function ramp(stops, t) {
+  t = Math.max(0, Math.min(1, t)); const n = stops.length - 1, i = Math.min(n - 1, Math.floor(t * n)), f = t * n - i;
+  const a = stops[i], b = stops[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+}
+const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const R_TEMP = [[49, 54, 149], [69, 117, 180], [116, 173, 209], [171, 217, 233], [255, 255, 191], [253, 174, 97], [244, 109, 67], [215, 48, 39], [130, 0, 38]];
+const R_SOIL = [[140, 81, 10], [216, 179, 101], [246, 232, 195], [199, 234, 229], [90, 180, 172], [1, 102, 94]];
+const R_SNOW = [[200, 200, 200], [180, 200, 230], [255, 255, 255]];
+const R_LIGHT = [[30, 30, 50], [120, 90, 140], [230, 140, 80], [255, 230, 120]];
+const R_RUN = [[235, 240, 245], [120, 180, 230], [20, 70, 160]];
+const R_SOILC = [[110, 150, 85], [160, 165, 100], [200, 180, 130], [175, 140, 105], [150, 130, 120]];
+
+const LAYERS = {
+  eau: { nom: 'Relief et eau' },
+  temp: { nom: 'Température', unit: '°C', ramp: R_TEMP, range: () => { let lo = 1e9, hi = -1e9; for (const v of F.temp) { if (v < lo) lo = v; if (v > hi) hi = v; } const m = (lo + hi) / 2, h = Math.max(1.5, (hi - lo) / 2); return [m - h, m + h]; }, val: k => F.temp[k] },
+  sol: { nom: 'Eau du sol', unit: '%', ramp: R_SOIL, range: () => [0, 100], val: k => 100 * F.soil[k] },
+  neige: { nom: 'Neige', unit: 'mm d\'eau', ramp: R_SNOW, range: () => [0, 200], val: k => F.snow[k], alpha: k => Math.min(1, F.snow[k] / 5) },
+  lumiere: { nom: 'Lumière', unit: 'MJ/m²/j', ramp: R_LIGHT, range: () => { let hi = 0; for (const v of F.light) if (v > hi) hi = v; return [0, Math.max(1, Math.ceil(hi))]; }, val: k => F.light[k] },
+  ruis: { nom: 'Ruissellement', unit: 'mm', ramp: R_RUN, range: () => [0, 200], val: k => F.runoff[k], sqrt: true },
+};
+const tabs = $('layers');
+for (const [id, L] of Object.entries(LAYERS)) {
+  const b = document.createElement('button'); b.dataset.l = id; b.textContent = L.nom; b.setAttribute('aria-pressed', id === layer);
+  b.addEventListener('click', () => { layer = id; tabs.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); paintDyn(); });
+  tabs.appendChild(b);
+}
+
+// ---------------- planète ----------------
+function startPlanet(seed) {
+  $('busy').hidden = false; $('busy').textContent = 'Calcul du climat de la planète…';
+  planetWorker.postMessage({ planet: { seed, W: 180, H: 90 }, climat: {} });
+}
+planetWorker.onmessage = e => {
+  if (e.data.progress != null) { $('busy').textContent = 'Climat de la planète : ' + e.data.msg + ' (' + Math.round(100 * e.data.progress) + ' %)'; return; }
+  const d = e.data;
+  P = { planet: d.planet, clim: d.clim, cls: d.cls, W: d.planet.W, H: d.planet.H, N: d.planet.W * d.planet.H };
+  P.planet.params = d.planet.params;
+  paintWorld();
+  pickRandom();
+};
+function paintWorld() {
+  const { W, H, N } = P, off = new OffscreenCanvas(W, H), oc = off.getContext('2d'), id = oc.createImageData(W, H);
+  for (let k = 0; k < N; k++) {
+    const v = P.cls.whittaker[k], c = v === 255 ? [26, 45, 70] : hex(Biomes.WHITTAKER[v][1]);
+    id.data.set([c[0], c[1], c[2], 255], 4 * k);
+  }
+  oc.putImageData(id, 0, 0); worldImg = off; drawWorld();
+}
+function drawWorld() {
+  const r = wc.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  wc.width = Math.round(r.width * dpr); wc.height = Math.round(r.height * dpr);
+  if (!worldImg) return;
+  wctx.imageSmoothingEnabled = false; wctx.drawImage(worldImg, 0, 0, wc.width, wc.height);
+  const sx = wc.width / P.W, sy = wc.height / P.H;
+  wctx.strokeStyle = 'rgba(30,90,200,.95)'; wctx.lineWidth = Math.max(1, sx / 3);
+  for (let k = 0; k < P.N; k++) {
+    if (P.planet.ocean[k] || !Biomes.fleuveVisible(P.clim, k)) continue;
+    const d = P.clim.downstream[k]; if (d < 0) continue;
+    const i0 = k % P.W, j0 = (k / P.W) | 0, i1 = d % P.W, j1 = (d / P.W) | 0; if (Math.abs(i1 - i0) > 1) continue;
+    wctx.beginPath(); wctx.moveTo((i0 + .5) * sx, (j0 + .5) * sy); wctx.lineTo((i1 + .5) * sx, (j1 + .5) * sy); wctx.stroke();
+  }
+  if (lieu) {
+    const x = (lieu.lon + 180) / 360 * wc.width, y = (90 - lieu.lat) / 180 * wc.height;
+    wctx.strokeStyle = '#fff'; wctx.lineWidth = 2 * dpr; wctx.beginPath(); wctx.arc(x, y, 6 * dpr, 0, 7); wctx.stroke();
+    wctx.strokeStyle = '#000'; wctx.lineWidth = 1 * dpr; wctx.beginPath(); wctx.arc(x, y, 8 * dpr, 0, 7); wctx.stroke();
+  }
+}
+wc.addEventListener('click', e => {
+  if (!P) return;
+  const r = wc.getBoundingClientRect();
+  const lon = (e.clientX - r.left) / r.width * 360 - 180, lat = 90 - (e.clientY - r.top) / r.height * 180;
+  place(lat, lon);
+});
+function pickRandom() {
+  const f = $('climf').value, cand = [];
+  for (let k = 0; k < P.N; k++) {
+    if (P.planet.ocean[k] || P.clim.annual.Thot[k] < 0) continue;
+    if (f === 'fleuve') { if (!Biomes.fleuveVisible(P.clim, k)) continue; }
+    else if (f && Biomes.KOPPEN_CODES[P.cls.koppen[k]][0] !== f) continue;
+    cand.push(k);
+  }
+  if (!cand.length) { $('place').textContent = 'Aucun lieu de ce climat sur cette planète.'; return; }
+  const k = cand[Math.floor(Math.random() * cand.length)];
+  const j = (k / P.W) | 0, i = k % P.W, cs = 360 / P.W;
+  place(P.planet.lat[j] + (Math.random() - .5) * cs * .8, P.planet.lon[i] + (Math.random() - .5) * cs * .8);
+}
+$('pick').addEventListener('click', () => P && pickRandom());
+
+const fmtLat = l => Math.abs(l).toFixed(2) + '° ' + (l >= 0 ? 'N' : 'S'), fmtLon = l => Math.abs(l).toFixed(2) + '° ' + (l >= 0 ? 'E' : 'O');
+function place(lat, lon) {
+  const L = Biomes.lieuLocal(P.planet, P.clim, lat, lon);
+  if (!L) { $('place').textContent = 'C\'est la mer : choisis un lieu sur la terre ferme.'; return; }
+  lieu = L; drawWorld(); setPlaying(false);
+  const k = L.k, kc = Biomes.KOPPEN_CODES[P.cls.koppen[k]];
+  $('place').textContent = fmtLat(lat) + ', ' + fmtLon(lon) + ' · ' + Math.round(L.elev) + ' m · ' + kc + ' ' + Biomes.KOPPEN[kc][0].toLowerCase() + ' · ' + Biomes.WHITTAKER[P.cls.whittaker[k]][0].toLowerCase()
+    + ' · ' + Math.round(L.climat.MAT) + ' °C, ' + Math.round(L.climat.MAP) + ' mm/an · '
+    + (L.river ? 'fleuve de ' + Math.round(L.river.Q).toLocaleString('fr') + ' m³/s, ' + Math.round(L.river.width) + ' m de large' : 'pas de fleuve sur la carte du monde');
+  $('busy').hidden = false; $('busy').textContent = 'Création de la carte locale (relief au mètre)…';
+  if (localWorker) localWorker.terminate();
+  localWorker = new Worker('local-worker.js');
+  localWorker.onmessage = onLocal;
+  localWorker.onerror = e => { $('busy').textContent = 'Erreur : ' + e.message; };
+  waiting = true;
+  localWorker.postMessage({ type: 'init', lieu: JSON.parse(JSON.stringify(L)), opts: opts() });
+}
+const opts = () => ({ mode: $('mode').value, cell: +$('cell').value, seed: Math.floor(Math.random() * 1e9) });
+
+// ---------------- carte locale ----------------
+function onLocal(e) {
+  const d = e.data;
+  if (d.type === 'terrain') { T = d; G = { n: d.n, cell: d.cell, smax: d.smax, river: d.river }; buildRelief(); fit(); return; }
+  if (d.type === 'grid') { G = d; return; }
+  if (d.type === 'state') {
+    F = d.fields; W = d.weather; hist = d.history; waiting = false;
+    $('busy').hidden = true;
+    paintDyn(); weather(); chart();
+    if (playing) requestStep();
+  }
+}
+function requestStep(count) { if (!localWorker || waiting) return; waiting = true; localWorker.postMessage({ type: 'step', count: count || +$('speed').value }); }
+function setPlaying(p) { playing = p; $('play').textContent = p ? '❚❚ Pause' : '▶ Lecture'; if (p) requestStep(); }
+$('play').addEventListener('click', () => setPlaying(!playing));
+$('step1').addEventListener('click', () => requestStep(1));
+$('step30').addEventListener('click', () => requestStep($('mode').value === 'mensuel' ? 1 : 30));
+for (const id of ['mode', 'cell']) $(id).addEventListener('change', () => {
+  if (!localWorker) return; setPlaying(false); waiting = true;
+  $('busy').hidden = false; $('busy').textContent = +$('cell').value === 1 ? 'Calcul exact au mètre : 4 millions de cases, chaque pas prend plusieurs secondes…' : 'Nouveau réglage…';
+  localWorker.postMessage({ type: 'options', opts: opts() });
+});
+
+// ombrage du relief au mètre, calculé une fois
+function buildRelief() {
+  const S = T.size, off = new OffscreenCanvas(S, S), oc = off.getContext('2d'), id = oc.createImageData(S, S), px = id.data;
+  const lo = T.minAlt, hi = T.maxAlt, a = T.alt;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const i = y * S + x, xm = Math.max(0, x - 1), ym = Math.max(0, y - 1);
+    const sh = Math.max(0.55, Math.min(1.35, 1 + ((a[y * S + xm] - a[i]) + (a[ym * S + x] - a[i])) * 0.6));
+    let c;
+    if (T.water[i]) c = [70, 120, 170];
+    else c = ramp(R_SOILC, (a[i] - lo) / Math.max(1, hi - lo)).map((v, n) => v * (0.85 + 0.25 * T.humidity[i] * (n === 1 ? 1 : 0.4)));
+    px[4 * i] = c[0] * sh; px[4 * i + 1] = c[1] * sh; px[4 * i + 2] = c[2] * sh; px[4 * i + 3] = 255;
+  }
+  oc.putImageData(id, 0, 0); relief = off;
+}
+function paintDyn() {
+  if (!F || !G) return;
+  const n = G.n, L = LAYERS[layer], off = dyn && dyn.width === n ? dyn : (dyn = new OffscreenCanvas(n, n));
+  const oc = off.getContext('2d'), id = oc.createImageData(n, n), px = id.data;
+  if (layer === 'eau') {
+    // eau libre (rivière et crue) en bleu, ruissellement en filets bleu clair
+    for (let k = 0; k < n * n; k++) {
+      const wd = F.water[k], ro = F.runoff[k];
+      if (wd > 0.01) { const t = Math.min(1, wd / 6); px.set([40 - 30 * t, 110 - 60 * t, 200 - 60 * t, 150 + 105 * Math.min(1, wd / 0.5)], 4 * k); }
+      else if (ro > 2) px.set([60, 150, 235, Math.min(220, 40 + 30 * Math.log2(ro))], 4 * k);
+      else if (F.snow[k] > 3) px.set([250, 252, 255, Math.min(230, 60 + F.snow[k])], 4 * k);
+    }
+    $('leg').style.background = 'linear-gradient(90deg,rgb(60,150,235),rgb(40,110,200),rgb(10,50,140))';
+    $('l0').textContent = 'ruissellement'; $('l1').textContent = 'eau profonde';
+  } else {
+    const [lo, hi] = L.range();
+    for (let k = 0; k < n * n; k++) {
+      let t = (L.val(k) - lo) / (hi - lo); if (L.sqrt) t = Math.sqrt(Math.max(0, t));
+      const c = ramp(L.ramp, t), al = L.alpha ? L.alpha(k) * 230 : 200;
+      px.set([c[0], c[1], c[2], al], 4 * k);
+    }
+    $('leg').style.background = 'linear-gradient(90deg,' + L.ramp.map(c => `rgb(${c})`).join(',') + ')';
+    $('l0').textContent = lo.toFixed(layer === 'temp' ? 1 : 0) + ' ' + L.unit; $('l1').textContent = hi.toFixed(layer === 'temp' ? 1 : 0) + ' ' + L.unit;
+  }
+  oc.putImageData(id, 0, 0);
+  draw();
+}
+
+function size() { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); clamp(); draw(); drawWorld(); chart(); }
+function fit() { view = { x: 0, y: 0, z: cv.width / (T ? T.size : 2000) }; clamp(); }
+function clamp() { if (!T) return; const S = T.size, minZ = cv.width / S; view.z = Math.max(minZ, Math.min(40, view.z)); const vw = cv.width / view.z; view.x = Math.max(0, Math.min(S - vw, view.x)); view.y = Math.max(0, Math.min(S - vw, view.y)); }
+function draw() {
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+  if (!relief) return;
+  const vw = cv.width / view.z;
+  ctx.imageSmoothingEnabled = view.z < 1;
+  ctx.drawImage(relief, view.x, view.y, vw, vw, 0, 0, cv.width, cv.height);
+  if (dyn) {
+    const s = G.n / T.size;
+    ctx.imageSmoothingEnabled = G.cell > 1 && view.z * G.cell < 6;
+    ctx.drawImage(dyn, view.x * s, view.y * s, vw * s, vw * s, 0, 0, cv.width, cv.height);
+  }
+  // échelle
+  const r = cv.getBoundingClientRect(), mPerCss = vw / r.width;
+  const nice = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(v => v / mPerCss > 60) || 1000;
+  $('sbar').style.width = (nice / mPerCss) + 'px'; $('scl').textContent = nice + ' m';
+  if (W) $('date').textContent = W.label;
+}
+// déplacement et zoom
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; $('wrap').classList.add('drag'); cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointerup', () => { drag = null; $('wrap').classList.remove('drag'); });
+cv.addEventListener('pointermove', e => {
+  const r = cv.getBoundingClientRect(), dpr = cv.width / r.width;
+  if (drag) { view.x = drag.vx - (e.clientX - drag.x) * dpr / view.z; view.y = drag.vy - (e.clientY - drag.y) * dpr / view.z; clamp(); draw(); return; }
+  tip(e);
+});
+cv.addEventListener('wheel', e => {
+  e.preventDefault(); const r = cv.getBoundingClientRect(), dpr = cv.width / r.width;
+  const cx = (e.clientX - r.left) * dpr, cy = (e.clientY - r.top) * dpr, wx = view.x + cx / view.z, wy = view.y + cy / view.z;
+  view.z *= e.deltaY < 0 ? 1.25 : 0.8; clamp(); view.x = wx - cx / view.z; view.y = wy - cy / view.z; clamp(); draw();
+}, { passive: false });
+cv.addEventListener('mouseleave', () => $('tip').hidden = true);
+
+function tip(e) {
+  if (!T || !F) return;
+  const r = cv.getBoundingClientRect(), dpr = cv.width / r.width;
+  const x = view.x + (e.clientX - r.left) * dpr / view.z, y = view.y + (e.clientY - r.top) * dpr / view.z;
+  if (x < 0 || y < 0 || x >= T.size || y >= T.size) return;
+  const i = Math.floor(y) * T.size + Math.floor(x), k = Math.floor(y / G.cell) * G.n + Math.floor(x / G.cell);
+  const lines = [Math.floor(x) + ' m, ' + Math.floor(y) + ' m · altitude ' + T.alt[i].toFixed(1) + ' m',
+    'Température ' + F.temp[k].toFixed(1) + ' °C · lumière ' + F.light[k].toFixed(1) + ' MJ/m²',
+    F.water[k] > 0.01 ? 'Eau libre : ' + F.water[k].toFixed(2) + ' m' : 'Eau du sol ' + Math.round(100 * F.soil[k]) + ' % de ' + Math.round(G.smax[k]) + ' mm',
+  ];
+  if (F.snow[k] > 0.5) lines.push('Neige : ' + Math.round(F.snow[k]) + ' mm d\'eau');
+  if (F.runoff[k] > 0.5) lines.push('Ruissellement : ' + Math.round(F.runoff[k]) + ' mm');
+  const t = $('tip'); t.textContent = ''; lines.forEach((l, n) => { if (n) t.appendChild(document.createElement('br')); t.appendChild(document.createTextNode(l)); });
+  t.hidden = false;
+  const w = $('wrap').getBoundingClientRect(); let tx = e.clientX - w.left + 14, ty = e.clientY - w.top + 14;
+  if (tx > w.width - 270) tx -= 290; if (ty > w.height - 90) ty -= 100;
+  t.style.left = tx + 'px'; t.style.top = ty + 'px';
+}
+
+function weather() {
+  if (!W) return;
+  $('wtitle').textContent = W.label[0].toUpperCase() + W.label.slice(1);
+  const dl = $('wx'); dl.textContent = '';
+  const add = (a, b) => { const t = document.createElement('dt'); t.textContent = a; const d = document.createElement('dd'); d.textContent = b; dl.append(t, d); };
+  const unit = $('mode').value === 'mensuel' ? ' sur le mois' : '';
+  add('Température de l\'air', W.Tair.toFixed(1) + ' °C');
+  add('Pluie et neige' + unit, W.P.toFixed(1) + ' mm' + (W.snowfall > 0.1 ? ' (neige ' + W.snowfall.toFixed(1) + ')' : ''));
+  add('Eau du sol (moyenne)', Math.round(100 * W.soil) + ' %');
+  add('Évapotranspiration' + unit, W.aet.toFixed(1) + ' mm');
+  add('Neige au sol (moyenne)', Math.round(W.snow) + ' mm d\'eau');
+  add('Durée du jour', W.dayLength.toFixed(1) + ' h');
+  add('Lumière (sol plat)', W.light.toFixed(1) + ' MJ/m²/jour');
+  if (lieu && lieu.river) {
+    add('Débit de la rivière', Math.round(W.Q).toLocaleString('fr') + ' m³/s');
+    add('Niveau / moyenne', (W.dh >= 0 ? '+' : '') + W.dh.toFixed(2) + ' m');
+    add('Surface inondée', W.floodedArea > 0 ? (W.floodedArea / 1e4).toFixed(1) + ' ha' : 'aucune');
+  } else add('Rivière', 'aucune ici');
+}
+
+function chart() {
+  const g = $('chart'), r = g.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  g.width = Math.round(r.width * dpr); g.height = Math.round(r.height * dpr);
+  const c = g.getContext('2d'); c.scale(dpr, dpr); const w = r.width, h = r.height, pad = 30;
+  if (!hist.length) return;
+  const n = hist.length, bw = (w - 2 * pad) / Math.max(n, 30);
+  const ink = getComputedStyle(document.body).color;
+  const pmax = Math.max(10, ...hist.map(d => d.P));
+  c.fillStyle = 'rgba(31,120,180,.7)';
+  hist.forEach((d, i) => { const bh = d.P / pmax * (h - 2 * pad) * 0.6; c.fillRect(pad + i * bw, h - pad - bh, Math.max(1, bw - 0.5), bh); });
+  const tmin = Math.min(...hist.map(d => d.Tair)), tmax = Math.max(...hist.map(d => d.Tair)), tr = Math.max(5, tmax - tmin);
+  const line = (vals, col, lo, rg) => { c.strokeStyle = col; c.lineWidth = 1.6; c.beginPath(); vals.forEach((v, i) => { const x = pad + (i + 0.5) * bw, y = h - pad - (v - lo) / rg * (h - 2 * pad); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); };
+  line(hist.map(d => d.Tair), '#d7301f', tmin, tr);
+  line(hist.map(d => d.soil), '#2c9c5a', 0, 1);
+  if (lieu && lieu.river) { const dh = hist.map(d => d.dh), lo = Math.min(...dh), hi = Math.max(...dh); line(dh, '#08306b', lo, Math.max(0.5, hi - lo)); }
+  c.fillStyle = ink; c.font = '11px Inter,sans-serif';
+  c.fillText(tmax.toFixed(0) + ' °C', 0, pad - 8); c.fillText(tmin.toFixed(0) + ' °C', 0, h - 8);
+  c.textAlign = 'right'; c.fillText('pluie max ' + pmax.toFixed(0) + ' mm', w, pad - 8);
+}
+
+new ResizeObserver(size).observe(cv);
+new ResizeObserver(drawWorld).observe(wc);
+startPlanet(3);
+}
+</script>
+</body>
+</html>

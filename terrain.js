@@ -81,6 +81,10 @@ const DEFAULTS = {
   riverWidth: 22,      // largeur moyenne de la rivière (m)
   riverDepth: 2.5,     // profondeur maximale (m)
   meander: 1,          // force des méandres (0 = droite, 2 = très sinueuse)
+  river: true,         // false : pas de cours d'eau permanent (la carte du monde n'en montre pas ici)
+  flowAngle: 0,        // direction de l'écoulement (radians) : 0 = vers l'est, π/2 = vers le bas de la carte
+  waterTable: 3,       // sans rivière : profondeur de la nappe sous le fond de vallée (m)
+  roughness: 0,        // relief irrégulier en plus des collines (m) : 0 en plaine, plusieurs dizaines en montagne
   gridCell: 1,         // côté d'une case de la grille numérotée (m) : 1 case = 1 m²
 };
 
@@ -98,6 +102,10 @@ class Terrain {
     const alt = this.alt = new Float32Array(N);
     const water = this.water = new Uint8Array(N);
     const depth = this.depth = new Float32Array(N);
+    // Repère tourné : x' suit l'écoulement (vers l'aval), y' lui est perpendiculaire.
+    const c0 = S / 2, ca = Math.cos(pr.flowAngle), sa = Math.sin(pr.flowAngle);
+    const along = (xx, yy) => (xx - c0) * ca + (yy - c0) * sa + c0;
+    this.along = along;
 
     // 1) Tracé de la rivière : courbe « engendrée par un sinus » (Langbein & Leopold, 1966),
     //    le modèle classique des méandres : la direction θ varie le long du cours
@@ -106,16 +114,19 @@ class Terrain {
     const lambda = pr.riverWidth * (11 + 4 * rand()) * 2;
     const omega = 1.25 * pr.meander;                      // angle maximal (rad)
     const drift = (rand() - 0.5) * 0.5, ph = rand() * 6.283;
-    let x = -60, y = S * (0.35 + 0.3 * rand()), sAcc = 0;
-    while (x < S + 60 && pts.length < 40000) {
+    const ext = c0 * Math.SQRT2 + 80;                     // le tracé couvre la carte quelle que soit sa direction
+    let x = c0 - ext, y = S * (0.35 + 0.3 * rand()), sAcc = 0;
+    while (pr.river && x < c0 + ext && pts.length < 60000) {
       const w = pr.riverWidth * (0.85 + 0.3 * (0.5 + 0.5 * fbm(sAcc / 300, 3.3, 2)));
       pts.push([x, y, w]);
       const om = omega * (0.55 + 0.9 * (0.5 + 0.5 * fbm(sAcc / 700, 7.1, 2)));
       const pull = -((y - S / 2) / S) * 1.6;              // reste dans la carte
       const th = drift + pull + om * Math.sin(2 * Math.PI * sAcc / lambda + ph + 5 * fbm(sAcc / 1100, 1.7, 2)) + 0.3 * fbm(sAcc / 250, 9.9, 3);
       x += Math.cos(th) * 2; y += Math.sin(th) * 2; sAcc += 2;
-      if (x < -80) x = -80;
+      if (x < c0 - ext) x = c0 - ext;
     }
+    // du repère de l'écoulement au repère de la carte
+    for (const p of pts) { const u = p[0] - c0, v = p[1] - c0; p[0] = c0 + u * ca - v * sa; p[1] = c0 + u * sa + v * ca; }
     this.river = pts;
     let s = 0;
     for (let k = 1; k < pts.length; k++) s += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
@@ -133,6 +144,7 @@ class Terrain {
       }
     }
     const dOut = this.distWater = distanceTransform(water, S, S);         // distance à l'eau
+    for (let i = 0; i < N; i++) if (dOut[i] > 1e5) dOut[i] = 1e5;           // pas d'eau : 100 km
     const inv = new Uint8Array(N); for (let i = 0; i < N; i++) inv[i] = water[i] ? 0 : 1;
     const dIn = distanceTransform(inv, S, S);                              // distance à la berge (dans l'eau)
 
@@ -152,10 +164,12 @@ class Terrain {
       for (let xx = 0; xx < S; xx++) {
         const i = yy * S + xx;
         // niveau de l'eau local : il suit la pente générale de la vallée (ouest → est)
-        const level = pr.baseAlt - 3 - pr.plainSlope * xx;
+        const ax = along(xx, yy);
+        const level = pr.baseAlt - 3 - pr.plainSlope * ax;
         // plaine : pente vers l'aval + ondulations de quelques dizaines de centimètres à ~1 m
-        let g = pr.baseAlt - pr.plainSlope * xx
-          + 1.2 * fbm(xx / 420, yy / 420, 3) + 0.25 * fbm(xx / 60, yy / 60, 3) + 0.05 * fbm(xx / 8, yy / 8, 2);
+        let g = pr.baseAlt - pr.plainSlope * ax
+          + 1.2 * fbm(xx / 420, yy / 420, 3) + 0.25 * fbm(xx / 60, yy / 60, 3) + 0.05 * fbm(xx / 8, yy / 8, 2)
+          + pr.roughness * fbm(xx / 350 + 7.7, yy / 350 - 3.1, 5);
         for (const hl of hills) {
           // colline allongée (ellipse orientée), bords déformés par un bruit à grande échelle
           const dx = xx - hl.x, dy = yy - hl.y, ca = Math.cos(hl.a), sa = Math.sin(hl.a);
@@ -237,7 +251,7 @@ class Terrain {
         const tanb = Math.max(Math.tan(slope[i] * Math.PI / 180), 0.002);
         const twi = Math.log(flow[i] / tanb);
         const fTwi = Math.min(1, Math.max(0, (twi - 4) / 10));
-        const hand = Math.max(0, alt[i] - (pr.baseAlt - 3 - pr.plainSlope * xx));
+        const hand = Math.max(0, alt[i] - (pr.baseAlt - 3 - pr.plainSlope * along(xx, yy)) + (pr.river ? 0 : pr.waterTable));
         const fHand = Math.exp(-hand / 6);
         const fNear = Math.exp(-dOut[i] / 40);
         let h = 0.3 * fTwi + 0.5 * fHand + 0.25 * fNear + 0.1 * fbm(xx / 90 + 50, yy / 90, 3);

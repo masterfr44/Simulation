@@ -27,6 +27,9 @@ Une carte de 2 000 × 2 000 m, à 1 pixel par mètre :
 | `biomes.js` | Classifications de Köppen, Holdridge et Whittaker ; descente d'échelle vers la carte locale ; plantes possibles en un lieu. |
 | `climat-worker.js` | Calcule le climat en arrière-plan. |
 | `climat.html` | Carte du monde : calques (température, pluie, pression et vents, eau du sol, neige, biomes…), mois par mois, climogramme au clic. |
+| `environnement.js` | Conditions de la carte locale jour par jour ou mois par mois : météo, température, lumière, neige, eau du sol, ruissellement, rivière et crues. |
+| `local-worker.js` | Crée la carte locale d'un lieu et fait avancer le temps en arrière-plan. |
+| `simulation.html` | La simulation : on choisit un lieu sur la carte du monde, la carte de 2 km reprend son relief, son fleuve et son climat, et le temps avance. |
 | `CLIMAT.md` | Les équations, les sources, les limites. |
 
 ## Lancer la carte
@@ -37,7 +40,7 @@ Le navigateur refuse les Web Workers ouverts en `file://`. Lance un petit serveu
 python -m http.server 8000
 ```
 
-puis ouvre http://localhost:8000 (carte locale) ou http://localhost:8000/climat.html (planète).
+puis ouvre http://localhost:8000/simulation.html (simulation complète), http://localhost:8000/climat.html (planète seule) ou http://localhost:8000 (carte locale seule).
 
 ## Utiliser le terrain dans du code
 

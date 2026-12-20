@@ -53,6 +53,30 @@ Le calcul tourne 3 années de mise en route des saisons, puis 3 années où tout
 
 `Biomes.especesPossibles(catalogue, conditions)` note chaque plante du dossier `plantes/` de 0 à 1 : humidité dans son intervalle, chaleur proche de son indice T d'Ellenberg, hiver moins froid que sa résistance au gel, assez de mois au-dessus de son seuil de croissance.
 
+## La carte locale placée sur la planète (`simulation.html`)
+
+On clique un lieu sur la carte du monde. `Biomes.lieuLocal` en tire les réglages de `terrain.js` :
+
+| Élément | Règle |
+|---|---|
+| Altitude | celle de la planète au point cliqué, au centre de la carte |
+| Pente générale | gradient de l'altitude de la planète (le long du fleuve s'il y en a un), entre 0,02 % et 3 % |
+| Relief | collines et irrégularités proportionnelles à la rugosité de la planète autour du point |
+| Rivière | **seulement si la carte du monde dessine un fleuve dans cette case** (bassin ≥ 150 000 km², débit ≥ 300 m³/s). Direction : vers la case aval. Largeur ≈ 4·Q^0,5, profondeur ≈ 0,3·Q^0,4 (Leopold & Maddock 1953) |
+| Nappe | sans rivière, plus profonde en climat sec |
+| Climat | 12 mois de température, pluie et ETP interpolés entre les cases de terre voisines |
+
+Puis `environnement.js` fait avancer le temps sur des cases de 5 ou 10 m (ou 1 m en calcul exact, environ 0,4 s par jour simulé) :
+
+1. **Météo** : en mode quotidien, générateur de type WGEN (Richardson 1981) : jour de pluie par chaîne de Markov (persistance 0,3), quantité en loi gamma (forme 0,75), écart de température autorégressif (φ = 0,7). En mode mensuel, les moyennes du climat.
+2. **Température** de chaque case : −6,5 °C/km, plus l'exposition (rapport cos(incidence)/cos(zénith) au soleil de midi du jour), atténuée par les nuages.
+3. **Lumière** : rayonnement du jour au sommet de l'atmosphère, transmis selon la nébulosité, corrigé par la pente.
+4. **Neige** : part de neige entre +2 °C et −1 °C ; fonte degrés-jours (3 mm/°C/jour) renforcée par le soleil.
+5. **Eau du sol** : réserve de 20 à 220 mm selon la pente et l'humidité topographique ; ruissellement quand la pluie dépasse l'infiltration ou que le sol est plein ; ETP de Hargreaves (1985) avec le rayonnement de la pente ; remontée de la nappe près de la rivière ; drainage lent ; l'eau qui ruisselle suit la pente (D8) et s'infiltre en partie plus bas ; un peu d'écoulement latéral dans le sol.
+6. **Rivière** : débit du mois venu de la planète (décalé sur 3 mois, débit de base ≥ 15 % de la moyenne), qui monte après les jours de forte pluie et redescend en quelques jours ; niveau ∝ Q^0,4 ; au-dessus des berges, l'eau se répand dans les cases basses reliées à la rivière.
+
+Encore à faire sur ces cases : sol (pH, azote), végétation qui pousse et se fait manger.
+
 ## Réglages de la planète
 
 Tous les réglages agissent sur les équations : rayon (transport de chaleur et largeur des cellules de Hadley), durée du jour (Coriolis, Hadley), inclinaison de l'axe et excentricité (saisons), lumière de l'étoile, CO2, pression (transport de chaleur, évaporation, vents). Une petite planète a un climat plus uniforme, car la chaleur traverse plus vite une sphère plus petite.

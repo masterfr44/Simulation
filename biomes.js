@@ -160,11 +160,74 @@ function climatAuPoint(planet, clim, latDeg, lonDeg) {
   const sw = land.reduce((s, [, w]) => s + w, 0) || 1;
   const avg = arr => land.reduce((s, [k, w]) => s + arr[k] * w, 0) / sw;
   const out = { lat: latDeg, lon: lonDeg, elevRef: land.reduce((s, [k, w]) => s + Math.max(0, planet.elev[k]) * w, 0) / sw, T: [], P: [], PET: [] };
-  for (let m = 0; m < 12; m++) { out.T.push(avg(clim.monthly.T[m])); out.P.push(avg(clim.monthly.P[m])); out.PET.push(avg(clim.monthly.PET[m])); }
+  // les mois sont soit 12 tableaux (Node), soit un seul tableau aplati de 12 × N valeurs (envoyé par le worker)
+  const month = (arr, m) => arr.length === 12 ? arr[m] : arr.subarray(m * clim.N, (m + 1) * clim.N);
+  for (let m = 0; m < 12; m++) { out.T.push(avg(month(clim.monthly.T, m))); out.P.push(avg(month(clim.monthly.P, m))); out.PET.push(avg(month(clim.monthly.PET, m))); }
+  out.cells = land;
   out.MAT = out.T.reduce((a, b) => a + b) / 12; out.MAP = out.P.reduce((a, b) => a + b);
   out.Thot = Math.max(...out.T); out.Tcold = Math.min(...out.T);
   out.AET = avg(clim.annual.AET); out.PETann = avg(clim.annual.PET);
   return out;
+}
+
+// Un fleuve est-il dessiné sur la carte du monde dans la case k ? (même règle partout)
+// Bassin versant d'au moins 150 000 km² et débit d'au moins 300 m³/s.
+const fleuveVisible = (clim, k) => clim.discharge[k] >= 300 && clim.basin[k] >= 150000;
+
+// ---------------------------------------------------------------------------
+// Placer la carte locale sur la planète
+// ---------------------------------------------------------------------------
+// Renvoie les réglages de terrain.js déduits de la case planétaire, et le climat du lieu.
+// Règles :
+//  - altitude du centre de la carte = altitude de la planète au point cliqué ;
+//  - pente générale = pente de la planète (le long du fleuve s'il y en a un) ;
+//  - relief local (collines, irrégularités) ∝ rugosité de la planète autour du point ;
+//  - rivière seulement si la carte du monde en dessine une dans cette case (règle stricte) :
+//    sens d'écoulement vers la case aval, largeur et profondeur tirées du débit par la
+//    géométrie hydraulique (Leopold & Maddock 1953) : largeur ≈ 4·Q^0,5, profondeur ≈ 0,3·Q^0,4.
+function lieuLocal(planet, clim, latDeg, lonDeg, size = 2000) {
+  const W = clim.W, H = clim.H, N = W * H, R = planet.radius || 6.371e6;
+  const k = planet.index ? planet.index(latDeg, lonDeg) : (Math.min(H - 1, Math.max(0, Math.floor((90 - latDeg) / 180 * H))) * W + ((Math.floor((lonDeg + 180) / 360 * W) % W) + W) % W);
+  if (planet.ocean[k]) return null;
+  const i = k % W, j = (k / W) | 0;
+  const c = climatAuPoint(planet, clim, latDeg, lonDeg);
+  const dx = R * Math.cos(planet.lat[j] * Math.PI / 180) * 2 * Math.PI / W, dy = R * Math.PI / H;   // taille d'une case (m)
+  const z = n => Math.max(0, planet.elev[n]);
+  const nb = (di, dj) => { const jj = Math.max(0, Math.min(H - 1, j + dj)); return jj * W + ((i + di) % W + W) % W; };
+  // rugosité : écart type de l'altitude des 9 cases autour
+  let s1 = 0, s2 = 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const e = z(nb(a, b)); s1 += e; s2 += e * e; }
+  const rough = Math.sqrt(Math.max(0, s2 / 9 - (s1 / 9) ** 2));
+  const elev = c.elevRef;
+  // pente régionale (gradient de l'altitude de la planète)
+  const gx = (z(nb(1, 0)) - z(nb(-1, 0))) / (2 * dx), gy = (z(nb(0, 1)) - z(nb(0, -1))) / (2 * dy);  // gy : vers le sud
+  const month = (arr, m) => arr.length === 12 ? arr[m] : arr.subarray(m * N, (m + 1) * N);
+  let river = null, flowAngle = Math.atan2(-gy, -gx), slope = Math.hypot(gx, gy);
+  if (fleuveVisible(clim, k)) {
+    const d = clim.downstream[k], di0 = (d % W) - i, di = di0 > W / 2 ? di0 - W : di0 < -W / 2 ? di0 + W : di0, dj = ((d / W) | 0) - j;
+    flowAngle = Math.atan2(dj * dy, di * dx);
+    slope = Math.max(0, (z(k) - z(d)) / Math.hypot(di * dx, dj * dy));
+    const Q = clim.discharge[k], raw = [];
+    for (let m = 0; m < 12; m++) raw.push(clim.dischargeMonthly ? month(clim.dischargeMonthly, m)[k] : month(clim.monthly.discharge, m)[k]);
+    // l'eau met des semaines à descendre un grand bassin et la nappe soutient l'étiage :
+    // décalage (réservoir linéaire sur 3 mois) et débit de base d'au moins 15 % de la moyenne
+    let Qm = raw.map((_, m) => 0.5 * raw[m] + 0.3 * raw[(m + 11) % 12] + 0.2 * raw[(m + 10) % 12]);
+    Qm = Qm.map(q => 0.15 * Q + 0.85 * q);
+    const mean = Qm.reduce((a, b) => a + b, 0) / 12 || 1; Qm = Qm.map(q => q * Q / mean);
+    river = { Q, Qm, basin: clim.basin[k], width: Math.min(600, Math.max(4, 4 * Math.sqrt(Q))), depth: Math.min(12, Math.max(0.5, 0.3 * Math.pow(Q, 0.4))) };
+  }
+  slope = Math.min(0.03, Math.max(0.0002, slope));
+  const terrain = {
+    size, seed: (Math.round((latDeg + 90) * 1000) * 7919 + Math.round((lonDeg + 180) * 1000) + (planet.params ? planet.params.seed : 0) * 104729) >>> 0,
+    baseAlt: elev + slope * size / 2 + 3,
+    plainSlope: slope, flowAngle,
+    river: !!river, riverWidth: river ? river.width : 10, riverDepth: river ? river.depth : 1,
+    meander: slope < 0.002 ? 1.2 : slope < 0.01 ? 0.7 : 0.3,
+    hills: rough < 40 ? 1 : 2,
+    hillHeight: Math.min(350, Math.max(8, 10 + 0.1 * rough + 0.03 * elev)),
+    roughness: Math.min(120, 0.04 * rough + 0.01 * elev),
+    waterTable: Math.min(30, 3 + 10 * Math.max(0, 1 - c.MAP / Math.max(1, c.PETann))),   // nappe plus profonde en climat sec
+  };
+  return { lat: latDeg, lon: lonDeg, k, elev, rough, slope, river, terrain, climat: c };
 }
 
 // Conditions en un point de la carte locale.
@@ -227,7 +290,7 @@ function especesPossibles(catalogue, cond, seuil = 0.25) {
   return out.sort((a, b) => b.score - a.score);
 }
 
-const Biomes = { KOPPEN, KOPPEN_CODES, koppen, HOLDRIDGE_BELTS, HOLDRIDGE_LIST, PROVINCES, holdridge, WHITTAKER, whittaker, classify, climatAuPoint, conditionsLocales, aptitude, especesPossibles };
+const Biomes = { fleuveVisible, lieuLocal, KOPPEN, KOPPEN_CODES, koppen, HOLDRIDGE_BELTS, HOLDRIDGE_LIST, PROVINCES, holdridge, WHITTAKER, whittaker, classify, climatAuPoint, conditionsLocales, aptitude, especesPossibles };
 root.Biomes = Biomes;
 if (typeof module !== 'undefined') module.exports = Biomes;
 })(typeof self !== 'undefined' ? self : globalThis);
