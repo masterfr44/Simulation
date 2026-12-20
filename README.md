@@ -1,6 +1,8 @@
 # Simulation
 
-Simulation scientifique d'un territoire et, plus tard, de populations animales, visualisée en 2D dans le navigateur.
+Simulation scientifique d'une planète et, plus tard, de populations animales, visualisée en 2D dans le navigateur.
+
+Deux échelles : la **planète entière** (climat et biomes calculés par des équations physiques, `climat.html`) et une **carte locale** de 2 km à 1 m par pixel (`index.html`), qui reçoit le climat de la planète. Voir [CLIMAT.md](CLIMAT.md) pour les équations et les sources.
 
 ## Ce qui existe aujourd'hui
 
@@ -19,7 +21,13 @@ Une carte de 2 000 × 2 000 m, à 1 pixel par mètre :
 | `terrain.js` | Modèle de données du terrain : altitude, eau, pente, distance à l'eau, écoulement, humidité, grille. Aucun affichage. |
 | `worker.js` | Génère le terrain en arrière-plan pour ne pas figer la page. |
 | `plantes/` | Catalogue de 54 espèces de plantes triées par environnement (données scientifiques en JSON, voir `plantes/README.md`). |
-| `index.html` | Visualisation : calques, zoom, survol, résumé d'une case, réglages de génération. |
+| `index.html` | Visualisation de la carte locale : calques, zoom, survol, résumé d'une case, réglages de génération. |
+| `planete.js` | La planète entière : grille latitude-longitude (1° ou 2°), continents, montagnes et fonds marins. |
+| `climat.js` | Moteur climatique : ensoleillement, température avec saisons, pression et vents, évaporation, pluie et neige, bilan hydrique du sol, fleuves, productivité. |
+| `biomes.js` | Classifications de Köppen, Holdridge et Whittaker ; descente d'échelle vers la carte locale ; plantes possibles en un lieu. |
+| `climat-worker.js` | Calcule le climat en arrière-plan. |
+| `climat.html` | Carte du monde : calques (température, pluie, pression et vents, eau du sol, neige, biomes…), mois par mois, climogramme au clic. |
+| `CLIMAT.md` | Les équations, les sources, les limites. |
 
 ## Lancer la carte
 
@@ -29,7 +37,7 @@ Le navigateur refuse les Web Workers ouverts en `file://`. Lance un petit serveu
 python -m http.server 8000
 ```
 
-puis ouvre http://localhost:8000.
+puis ouvre http://localhost:8000 (carte locale) ou http://localhost:8000/climat.html (planète).
 
 ## Utiliser le terrain dans du code
 
