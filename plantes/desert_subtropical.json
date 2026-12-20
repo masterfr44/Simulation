@@ -1,0 +1,821 @@
+{
+  "environnement": "desert_subtropical",
+  "nom": "Désert chaud",
+  "description": "Moins de 250 mm de pluie par an et des étés brûlants (Sahara, Arabie, Sonora, Namib, Australie centrale) : plantes grasses, arbustes à longues racines, annuelles qui germent après la pluie.",
+  "conditions_terrain": {
+    "water": 0,
+    "humidity": [
+      0.0,
+      0.25
+    ]
+  },
+  "facteurs_cles": [
+    "manque d'eau",
+    "chaleur extrême",
+    "rayonnement",
+    "pluies rares et irrégulières"
+  ],
+  "biomes": {
+    "whittaker": [
+      "Désert subtropical"
+    ],
+    "koppen": [
+      "BWh",
+      "BSh"
+    ]
+  },
+  "nombre_especes": 10,
+  "especes": [
+    {
+      "nom_commun": "Saguaro",
+      "nom_scientifique": "Carnegiea gigantea",
+      "famille": "Cactaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte (plante grasse)",
+      "cycle": "vivace",
+      "longevite_ans": "150-200",
+      "hauteur_m": [
+        5,
+        15
+      ],
+      "profondeur_racines_m": 0.15,
+      "photosynthese": "CAM",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 8,
+        "F_humidite": 1,
+        "R_ph": 7,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.0,
+        0.3
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -7,
+        "seuil_croissance": 15,
+        "optimum": [
+          25,
+          38
+        ],
+        "maximum_supporte": 50
+      },
+      "ph_sol": [
+        6.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "juin",
+          "sep"
+        ],
+        "vitesse": "2-4 cm/an les 10 premières années",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "juin"
+      ],
+      "pollinisation": "chauves-souris (Leptonycteris), abeilles, oiseaux",
+      "dispersion_graines": "oiseaux, chauves-souris, coyotes (fruits)",
+      "graines_par_plante_an": "jusqu'à 40 millions sur sa vie",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "pic de Gila (nids)",
+          "colombe à ailes blanches",
+          "chauves-souris (nectar)"
+        ],
+        "valeur": "fruits et nectar"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "stocke jusqu'à 3 000 L d'eau ; racines superficielles en étoile sur 10 m",
+      "notes": "Photosynthèse CAM : stomates ouverts la nuit. Les jeunes ont besoin de l'ombre d'un arbuste (plante nourrice).",
+      "biomes": {
+        "whittaker": [
+          "Désert subtropical"
+        ],
+        "koppen": [
+          "BWh",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Créosotier",
+      "nom_scientifique": "Larrea tridentata",
+      "famille": "Zygophyllaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "clone jusqu'à 11 000",
+      "hauteur_m": [
+        1,
+        3
+      ],
+      "profondeur_racines_m": 4.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 7,
+        "F_humidite": 1,
+        "R_ph": 7,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.0,
+        0.3
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -15,
+        "seuil_croissance": 10,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 50
+      },
+      "ph_sol": [
+        7.0,
+        9.0
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "pousse après chaque pluie",
+        "production": "-"
+      },
+      "floraison": [
+        "mar",
+        "mai"
+      ],
+      "pollinisation": "abeilles (une centaine d'espèces)",
+      "dispersion_graines": "vent, rongeurs",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "clone qui s'étend en anneau",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "rongeurs (graines)",
+          "insectes"
+        ],
+        "valeur": "évitée par les herbivores"
+      },
+      "toxicite": "résine (NDGA) qui repousse les herbivores",
+      "role_ecologique": "arbuste dominant des déserts d'Amérique ; espacement régulier par concurrence des racines",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Désert subtropical"
+        ],
+        "koppen": [
+          "BWh",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Figuier de Barbarie d'Engelmann",
+      "nom_scientifique": "Opuntia engelmannii",
+      "famille": "Cactaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte (plante grasse)",
+      "cycle": "vivace",
+      "longevite_ans": "30+",
+      "hauteur_m": [
+        1,
+        3
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "CAM",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 7,
+        "F_humidite": 1,
+        "R_ph": 7,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.0,
+        0.3
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -12,
+        "seuil_croissance": 12,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 50
+      },
+      "ph_sol": [
+        6.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "sep"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "juin"
+      ],
+      "pollinisation": "abeilles",
+      "dispersion_graines": "mammifères, oiseaux (figues)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "raquettes tombées qui s'enracinent",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "pécari",
+          "tortue du désert",
+          "coyote",
+          "cerf"
+        ],
+        "valeur": "raquettes riches en eau"
+      },
+      "toxicite": "épines et glochides",
+      "role_ecologique": "réserve d'eau pour la faune",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Désert subtropical",
+          "Savane"
+        ],
+        "koppen": [
+          "BWh",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Fouquiéria",
+      "nom_scientifique": "Fouquieria splendens",
+      "famille": "Fouquieriaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "60-100",
+      "hauteur_m": [
+        2,
+        6
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 7,
+        "F_humidite": 1,
+        "R_ph": 7,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.0,
+        0.3
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -12,
+        "seuil_croissance": 12,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 50
+      },
+      "ph_sol": [
+        7.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "feuilles en 48 h après la pluie, perdues dès que le sol sèche",
+        "production": "-"
+      },
+      "floraison": [
+        "mar",
+        "juin"
+      ],
+      "pollinisation": "colibris, abeilles",
+      "dispersion_graines": "vent",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "colibris (nectar)"
+        ],
+        "valeur": "nectar"
+      },
+      "toxicite": "épines",
+      "role_ecologique": "peut faire 5-6 cycles de feuilles par an",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Désert subtropical"
+        ],
+        "koppen": [
+          "BWh",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Prosopis glanduleux",
+      "nom_scientifique": "Prosopis glandulosa",
+      "famille": "Fabaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "100-200",
+      "hauteur_m": [
+        3,
+        9
+      ],
+      "profondeur_racines_m": 50.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 7,
+        "F_humidite": 2,
+        "R_ph": 7,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -18,
+        "seuil_croissance": 12,
+        "optimum": [
+          25,
+          35
+        ],
+        "maximum_supporte": 48
+      },
+      "ph_sol": [
+        6.5,
+        9.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "juin"
+      ],
+      "pollinisation": "abeilles",
+      "dispersion_graines": "mammifères (gousses sucrées : bovins, coyotes)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "longue (10+ ans)",
+      "multiplication_vegetative": "rejets de souche",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "coyote",
+          "lapins",
+          "bovins",
+          "rongeurs"
+        ],
+        "valeur": "gousses sucrées très nutritives"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "fixe l'azote ; racines record (plus de 50 m) jusqu'à la nappe",
+      "notes": "Envahit les prairies quand le feu est supprimé.",
+      "biomes": {
+        "whittaker": [
+          "Désert subtropical",
+          "Savane",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "BWh",
+          "BSh",
+          "Cfa"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Welwitschia",
+      "nom_scientifique": "Welwitschia mirabilis",
+      "famille": "Welwitschiaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte",
+      "cycle": "vivace",
+      "longevite_ans": "1000-2000",
+      "hauteur_m": [
+        0.3,
+        1.5
+      ],
+      "profondeur_racines_m": 3.0,
+      "photosynthese": "C3/CAM",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 6,
+        "F_humidite": 1,
+        "R_ph": 7,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.0,
+        0.3
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -2,
+        "seuil_croissance": 15,
+        "optimum": [
+          20,
+          35
+        ],
+        "maximum_supporte": 50
+      },
+      "ph_sol": [
+        7.0,
+        9.0
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "feuilles 8-15 cm/an",
+        "production": "-"
+      },
+      "floraison": "variable (après les pluies)",
+      "pollinisation": "insectes (punaises)",
+      "dispersion_graines": "vent (graines ailées)",
+      "graines_par_plante_an": "milliers, peu viables",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "zèbre de montagne",
+          "oryx",
+          "rhinocéros noir"
+        ],
+        "valeur": "faible, ressource de survie"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "boit le brouillard du Namib par ses deux uniques feuilles qui poussent sans fin",
+      "notes": "Désert du Namib uniquement.",
+      "biomes": {
+        "whittaker": [
+          "Désert subtropical"
+        ],
+        "koppen": [
+          "BWh",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Palmier dattier",
+      "nom_scientifique": "Phoenix dactylifera",
+      "famille": "Arecaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux (palmier)",
+      "longevite_ans": "100-150",
+      "hauteur_m": [
+        15,
+        25
+      ],
+      "profondeur_racines_m": 6.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 7,
+        "F_humidite": 7,
+        "R_ph": 8,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.87
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -9,
+        "seuil_croissance": 18,
+        "optimum": [
+          30,
+          40
+        ],
+        "maximum_supporte": 50
+      },
+      "ph_sol": [
+        7.0,
+        9.0
+      ],
+      "croissance": {
+        "saison": [
+          "mar",
+          "oct"
+        ],
+        "vitesse": "0,3-0,6 m/an de tronc",
+        "production": "-"
+      },
+      "floraison": [
+        "fév",
+        "avr"
+      ],
+      "pollinisation": "vent (dioïque)",
+      "dispersion_graines": "animaux et humains (dattes)",
+      "graines_par_plante_an": "milliers de dattes",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "rejets à la base",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chameaux",
+          "oiseaux",
+          "chauves-souris"
+        ],
+        "valeur": "dattes très sucrées"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "« pieds dans l'eau, tête au soleil » : oasis où la nappe est proche",
+      "notes": "Désert mais sol humide : F élevé, ne pousse qu'au-dessus d'une nappe.",
+      "biomes": {
+        "whittaker": [
+          "Désert subtropical"
+        ],
+        "koppen": [
+          "BWh",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Drinn",
+      "nom_scientifique": "Stipagrostis pungens",
+      "famille": "Poaceae",
+      "forme_de_vie_raunkiaer": "géophyte",
+      "cycle": "vivace",
+      "longevite_ans": "20+",
+      "hauteur_m": [
+        0.5,
+        1.5
+      ],
+      "profondeur_racines_m": 20.0,
+      "photosynthese": "C4",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 7,
+        "F_humidite": 1,
+        "R_ph": 7,
+        "N_azote": 1
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.0,
+        0.3
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -3,
+        "seuil_croissance": 15,
+        "optimum": [
+          28,
+          40
+        ],
+        "maximum_supporte": 50
+      },
+      "ph_sol": [
+        6.5,
+        9.0
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "pousse après la pluie, survit enterrée",
+        "production": "-"
+      },
+      "floraison": [
+        "mar",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (arêtes plumeuses)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes qui remontent quand le sable l'ensevelit",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "dromadaires",
+          "gazelles",
+          "gerboises"
+        ],
+        "valeur": "bonne pour les chameaux"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "fixe les dunes du Sahara ; manchon de sable autour des racines",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Désert subtropical"
+        ],
+        "koppen": [
+          "BWh",
+          "BSh"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Acacia faux-gommier",
+      "nom_scientifique": "Vachellia tortilis",
+      "famille": "Fabaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "100-200",
+      "hauteur_m": [
+        4,
+        15
+      ],
+      "profondeur_racines_m": 35.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 6,
+        "F_humidite": 2,
+        "R_ph": 7,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -5,
+        "seuil_croissance": 15,
+        "optimum": [
+          25,
+          38
+        ],
+        "maximum_supporte": 50
+      },
+      "ph_sol": [
+        6.0,
+        9.0
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": "variable, souvent avant la saison des pluies",
+      "pollinisation": "abeilles",
+      "dispersion_graines": "grands herbivores (gousses mangées, graines germent mieux après digestion)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "longue",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "girafe",
+          "dromadaire",
+          "chèvres",
+          "éléphant",
+          "antilopes (gousses)"
+        ],
+        "valeur": "très bonne (gousses riches en protéines)"
+      },
+      "toxicite": "épines ; tanins augmentés quand il est brouté",
+      "role_ecologique": "parasol emblématique de la savane sèche ; fixe l'azote",
+      "notes": "Avertit les acacias voisins par l'éthylène quand il est brouté.",
+      "biomes": {
+        "whittaker": [
+          "Désert subtropical",
+          "Savane"
+        ],
+        "koppen": [
+          "BWh",
+          "BSh",
+          "Aw"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Pommier de Sodome",
+      "nom_scientifique": "Calotropis procera",
+      "famille": "Apocynaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "10-20",
+      "hauteur_m": [
+        1,
+        5
+      ],
+      "profondeur_racines_m": 3.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 6,
+        "F_humidite": 2,
+        "R_ph": 7,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.0,
+        0.11,
+        0.41
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 0,
+        "seuil_croissance": 15,
+        "optimum": [
+          25,
+          40
+        ],
+        "maximum_supporte": 50
+      },
+      "ph_sol": [
+        5.5,
+        9.0
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": [
+        "jan",
+        "déc"
+      ],
+      "pollinisation": "abeilles charpentières",
+      "dispersion_graines": "vent (soies)",
+      "graines_par_plante_an": "centaines par fruit",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rejets de racine",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chenilles du Monarque africain"
+        ],
+        "valeur": "évité par le bétail"
+      },
+      "toxicite": "latex très toxique (glycosides cardiotoniques)",
+      "role_ecologique": "colonise les sols dégradés et surpâturés",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Désert subtropical",
+          "Savane"
+        ],
+        "koppen": [
+          "BWh",
+          "BSh",
+          "Aw"
+        ]
+      }
+    }
+  ]
+}

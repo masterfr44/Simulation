@@ -14,6 +14,17 @@
     "azote",
     "concurrence pour la lumière"
   ],
+  "biomes": {
+    "whittaker": [
+      "Forêt tempérée décidue",
+      "Prairie et steppe tempérées"
+    ],
+    "koppen": [
+      "Cfb",
+      "Cfa",
+      "Dfb"
+    ]
+  },
   "nombre_especes": 12,
   "especes": [
     {
@@ -29,6 +40,7 @@
       ],
       "profondeur_racines_m": 0.8,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 8,
         "T_temperature": 5,
@@ -40,7 +52,7 @@
       "humidite_sol_simulation": [
         0.29,
         0.44,
-        0.59
+        0.64
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -83,7 +95,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "espèce typique des prairies de fauche",
-      "notes": "Régresse sous pâturage intensif."
+      "notes": "Régresse sous pâturage intensif.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Dactyle aggloméré",
@@ -98,6 +121,7 @@
       ],
       "profondeur_racines_m": 1.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": null,
@@ -109,7 +133,7 @@
       "humidite_sol_simulation": [
         0.29,
         0.44,
-        0.59
+        0.64
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -153,7 +177,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "résiste bien à la sécheresse grâce à ses racines profondes",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Ray-grass anglais",
@@ -168,6 +203,7 @@
       ],
       "profondeur_racines_m": 0.3,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 8,
         "T_temperature": 6,
@@ -179,7 +215,7 @@
       "humidite_sol_simulation": [
         0.29,
         0.44,
-        0.59
+        0.64
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -224,7 +260,18 @@
       },
       "toxicite": "alcaloïdes de champignons endophytes possibles",
       "role_ecologique": "domine les pâtures intensives et piétinées",
-      "notes": "Sensible au gel et à la sécheresse."
+      "notes": "Sensible au gel et à la sécheresse.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Pâturin des prés",
@@ -239,6 +286,7 @@
       ],
       "profondeur_racines_m": 0.4,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 6,
         "T_temperature": null,
@@ -250,7 +298,7 @@
       "humidite_sol_simulation": [
         0.29,
         0.44,
-        0.59
+        0.64
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -293,7 +341,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Fétuque rouge",
@@ -308,6 +367,7 @@
       ],
       "profondeur_racines_m": 0.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": null,
         "T_temperature": null,
@@ -319,7 +379,7 @@
       "humidite_sol_simulation": [
         0.29,
         0.44,
-        0.59
+        0.64
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -361,7 +421,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "",
-      "notes": "Large tolérance : prairies, pelouses, berges."
+      "notes": "Large tolérance : prairies, pelouses, berges.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Trèfle des prés",
@@ -376,6 +447,7 @@
       ],
       "profondeur_racines_m": 1.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": null,
@@ -427,7 +499,18 @@
       },
       "toxicite": "phyto-œstrogènes ; météorisation si consommé en excès",
       "role_ecologique": "fixe l'azote (Rhizobium, 100-300 kg N/ha/an)",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Trèfle rampant",
@@ -442,6 +525,7 @@
       ],
       "profondeur_racines_m": 0.3,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 8,
         "T_temperature": null,
@@ -453,7 +537,7 @@
       "humidite_sol_simulation": [
         0.29,
         0.44,
-        0.59
+        0.64
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -497,7 +581,18 @@
       },
       "toxicite": "glycosides cyanogènes (selon variétés)",
       "role_ecologique": "fixe l'azote, favorisé par le pâturage ras",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Plantain lancéolé",
@@ -512,6 +607,7 @@
       ],
       "profondeur_racines_m": 0.6,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 6,
         "T_temperature": null,
@@ -563,7 +659,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Pissenlit",
@@ -578,6 +685,7 @@
       ],
       "profondeur_racines_m": 1.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": null,
@@ -589,7 +697,7 @@
       "humidite_sol_simulation": [
         0.29,
         0.44,
-        0.59
+        0.64
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -633,7 +741,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "nectar et pollen tôt au printemps",
-      "notes": "Favorisé par la fumure azotée."
+      "notes": "Favorisé par la fumure azotée.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Achillée millefeuille",
@@ -648,6 +767,7 @@
       ],
       "profondeur_racines_m": 0.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 8,
         "T_temperature": null,
@@ -659,7 +779,7 @@
       "humidite_sol_simulation": [
         0.18,
         0.33,
-        0.48
+        0.53
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -701,7 +821,18 @@
       },
       "toxicite": "faible (thuyone)",
       "role_ecologique": "",
-      "notes": "Supporte bien la sécheresse."
+      "notes": "Supporte bien la sécheresse.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Renoncule âcre",
@@ -716,6 +847,7 @@
       ],
       "profondeur_racines_m": 0.4,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": null,
@@ -727,7 +859,7 @@
       "humidite_sol_simulation": [
         0.41,
         0.56,
-        0.71
+        0.76
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -766,7 +898,18 @@
       },
       "toxicite": "toxique fraîche (protoanémonine)",
       "role_ecologique": "s'étend dans les pâtures, car refusée par le bétail",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Marguerite commune",
@@ -781,6 +924,7 @@
       ],
       "profondeur_racines_m": 0.6,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": null,
@@ -792,7 +936,7 @@
       "humidite_sol_simulation": [
         0.18,
         0.33,
-        0.48
+        0.53
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -833,7 +977,18 @@
       },
       "toxicite": "faible",
       "role_ecologique": "indique une prairie peu fertilisée",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     }
   ]
 }

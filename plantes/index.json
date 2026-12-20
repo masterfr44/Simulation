@@ -3,6 +3,17 @@
     "fichier": "eau_courante.json",
     "environnement": "eau_courante",
     "nom": "Rivière (eau courante et zones calmes)",
+    "biomes": {
+      "whittaker": [
+        "Forêt tempérée décidue",
+        "Prairie et steppe tempérées"
+      ],
+      "koppen": [
+        "Cfb",
+        "Cfa",
+        "Dfb"
+      ]
+    },
     "especes": [
       "Ranunculus fluitans",
       "Potamogeton nodosus",
@@ -15,6 +26,17 @@
     "fichier": "berge.json",
     "environnement": "berge",
     "nom": "Berge et roselière (sol gorgé d'eau)",
+    "biomes": {
+      "whittaker": [
+        "Forêt tempérée décidue",
+        "Prairie et steppe tempérées"
+      ],
+      "koppen": [
+        "Cfb",
+        "Cfa",
+        "Dfb"
+      ]
+    },
     "especes": [
       "Phragmites australis",
       "Phalaris arundinacea",
@@ -30,6 +52,17 @@
     "fichier": "ripisylve.json",
     "environnement": "ripisylve",
     "nom": "Ripisylve (forêt alluviale)",
+    "biomes": {
+      "whittaker": [
+        "Forêt tempérée décidue",
+        "Prairie et steppe tempérées"
+      ],
+      "koppen": [
+        "Cfb",
+        "Cfa",
+        "Dfb"
+      ]
+    },
     "especes": [
       "Salix alba",
       "Populus nigra",
@@ -46,6 +79,17 @@
     "fichier": "prairie_humide.json",
     "environnement": "prairie_humide",
     "nom": "Prairie humide",
+    "biomes": {
+      "whittaker": [
+        "Forêt tempérée décidue",
+        "Prairie et steppe tempérées"
+      ],
+      "koppen": [
+        "Cfb",
+        "Cfa",
+        "Dfb"
+      ]
+    },
     "especes": [
       "Filipendula ulmaria",
       "Juncus effusus",
@@ -61,6 +105,17 @@
     "fichier": "prairie_mesophile.json",
     "environnement": "prairie_mesophile",
     "nom": "Prairie de plaine (sol frais)",
+    "biomes": {
+      "whittaker": [
+        "Forêt tempérée décidue",
+        "Prairie et steppe tempérées"
+      ],
+      "koppen": [
+        "Cfb",
+        "Cfa",
+        "Dfb"
+      ]
+    },
     "especes": [
       "Arrhenatherum elatius",
       "Dactylis glomerata",
@@ -80,6 +135,18 @@
     "fichier": "coteau_sec.json",
     "environnement": "coteau_sec",
     "nom": "Coteau sec (colline, pelouse, haies, bois)",
+    "biomes": {
+      "whittaker": [
+        "Forêt tempérée décidue",
+        "Prairie et steppe tempérées"
+      ],
+      "koppen": [
+        "Cfb",
+        "Cfa",
+        "Dfb",
+        "Csb"
+      ]
+    },
     "especes": [
       "Bromus erectus",
       "Brachypodium pinnatum",
@@ -93,6 +160,315 @@
       "Rosa canina",
       "Quercus robur",
       "Carpinus betulus"
+    ]
+  },
+  {
+    "fichier": "toundra.json",
+    "environnement": "toundra",
+    "nom": "Toundra arctique et alpine",
+    "biomes": {
+      "whittaker": [
+        "Toundra"
+      ],
+      "koppen": [
+        "ET",
+        "Dfd",
+        "Dwd"
+      ]
+    },
+    "especes": [
+      "Dryas octopetala",
+      "Salix herbacea",
+      "Betula nana",
+      "Eriophorum vaginatum",
+      "Carex bigelowii",
+      "Vaccinium vitis-idaea",
+      "Empetrum nigrum",
+      "Saxifraga oppositifolia",
+      "Oxyria digyna",
+      "Bistorta vivipara",
+      "Cladonia rangiferina"
+    ]
+  },
+  {
+    "fichier": "taiga.json",
+    "environnement": "taiga",
+    "nom": "Forêt boréale (taïga)",
+    "biomes": {
+      "whittaker": [
+        "Forêt boréale (taïga)"
+      ],
+      "koppen": [
+        "Dfc",
+        "Dfd",
+        "Dwc",
+        "Dwd",
+        "Dsc"
+      ]
+    },
+    "especes": [
+      "Picea abies",
+      "Picea mariana",
+      "Pinus sylvestris",
+      "Larix sibirica",
+      "Abies sibirica",
+      "Betula pubescens",
+      "Populus tremula",
+      "Vaccinium myrtillus",
+      "Linnaea borealis",
+      "Rhododendron tomentosum",
+      "Chamaenerion angustifolium",
+      "Pleurozium schreberi"
+    ]
+  },
+  {
+    "fichier": "steppe_froide.json",
+    "environnement": "steppe_froide",
+    "nom": "Désert froid et steppe aride",
+    "biomes": {
+      "whittaker": [
+        "Désert froid / steppe"
+      ],
+      "koppen": [
+        "BWk",
+        "BSk"
+      ]
+    },
+    "especes": [
+      "Artemisia tridentata",
+      "Stipa capillata",
+      "Festuca valesiaca",
+      "Krascheninnikovia ceratoides",
+      "Haloxylon ammodendron",
+      "Ephedra sinica",
+      "Atriplex confertifolia",
+      "Agropyron cristatum",
+      "Bromus tectorum",
+      "Bassia prostrata"
+    ]
+  },
+  {
+    "fichier": "prairie_temperee.json",
+    "environnement": "prairie_temperee",
+    "nom": "Prairie et steppe tempérées",
+    "biomes": {
+      "whittaker": [
+        "Prairie et steppe tempérées"
+      ],
+      "koppen": [
+        "BSk",
+        "Dfa",
+        "Dfb",
+        "Cfa",
+        "Dwa"
+      ]
+    },
+    "especes": [
+      "Andropogon gerardii",
+      "Panicum virgatum",
+      "Schizachyrium scoparium",
+      "Bouteloua gracilis",
+      "Pascopyrum smithii",
+      "Stipa pennata",
+      "Echinacea angustifolia",
+      "Amorpha canescens",
+      "Adonis vernalis",
+      "Medicago falcata"
+    ]
+  },
+  {
+    "fichier": "garrigue.json",
+    "environnement": "garrigue",
+    "nom": "Bois et garrigue méditerranéens",
+    "biomes": {
+      "whittaker": [
+        "Bois et garrigue"
+      ],
+      "koppen": [
+        "Csa",
+        "Csb",
+        "BSk",
+        "BSh"
+      ]
+    },
+    "especes": [
+      "Quercus ilex",
+      "Quercus coccifera",
+      "Pistacia lentiscus",
+      "Salvia rosmarinus",
+      "Thymus vulgaris",
+      "Cistus monspeliensis",
+      "Lavandula stoechas",
+      "Juniperus oxycedrus",
+      "Arbutus unedo",
+      "Olea europaea var. sylvestris",
+      "Pinus halepensis",
+      "Adenostoma fasciculatum"
+    ]
+  },
+  {
+    "fichier": "foret_decidue.json",
+    "environnement": "foret_decidue",
+    "nom": "Forêt tempérée décidue (intérieur de la forêt)",
+    "biomes": {
+      "whittaker": [
+        "Forêt tempérée décidue"
+      ],
+      "koppen": [
+        "Cfb",
+        "Cfa",
+        "Dfb",
+        "Dfa"
+      ]
+    },
+    "especes": [
+      "Fagus sylvatica",
+      "Quercus petraea",
+      "Acer pseudoplatanus",
+      "Acer saccharum",
+      "Tilia cordata",
+      "Corylus avellana",
+      "Hedera helix",
+      "Anemone nemorosa",
+      "Allium ursinum",
+      "Hyacinthoides non-scripta",
+      "Galium odoratum",
+      "Dryopteris filix-mas"
+    ]
+  },
+  {
+    "fichier": "foret_pluviale_temperee.json",
+    "environnement": "foret_pluviale_temperee",
+    "nom": "Forêt pluviale tempérée",
+    "biomes": {
+      "whittaker": [
+        "Forêt pluviale tempérée"
+      ],
+      "koppen": [
+        "Cfb",
+        "Cfc",
+        "Csb"
+      ]
+    },
+    "especes": [
+      "Pseudotsuga menziesii",
+      "Tsuga heterophylla",
+      "Thuja plicata",
+      "Picea sitchensis",
+      "Sequoia sempervirens",
+      "Polystichum munitum",
+      "Gaultheria shallon",
+      "Acer macrophyllum",
+      "Nothofagus menziesii",
+      "Dicksonia antarctica"
+    ]
+  },
+  {
+    "fichier": "desert_subtropical.json",
+    "environnement": "desert_subtropical",
+    "nom": "Désert chaud",
+    "biomes": {
+      "whittaker": [
+        "Désert subtropical"
+      ],
+      "koppen": [
+        "BWh",
+        "BSh"
+      ]
+    },
+    "especes": [
+      "Carnegiea gigantea",
+      "Larrea tridentata",
+      "Opuntia engelmannii",
+      "Fouquieria splendens",
+      "Prosopis glandulosa",
+      "Welwitschia mirabilis",
+      "Phoenix dactylifera",
+      "Stipagrostis pungens",
+      "Vachellia tortilis",
+      "Calotropis procera"
+    ]
+  },
+  {
+    "fichier": "savane.json",
+    "environnement": "savane",
+    "nom": "Savane",
+    "biomes": {
+      "whittaker": [
+        "Savane"
+      ],
+      "koppen": [
+        "Aw",
+        "BSh",
+        "Cwa"
+      ]
+    },
+    "especes": [
+      "Adansonia digitata",
+      "Senegalia senegal",
+      "Colophospermum mopane",
+      "Vitellaria paradoxa",
+      "Balanites aegyptiaca",
+      "Themeda triandra",
+      "Hyparrhenia rufa",
+      "Megathyrsus maximus",
+      "Heteropogon contortus",
+      "Caryocar brasiliense",
+      "Sclerocarya birrea"
+    ]
+  },
+  {
+    "fichier": "foret_tropicale_saisonniere.json",
+    "environnement": "foret_tropicale_saisonniere",
+    "nom": "Forêt tropicale saisonnière (sèche ou de mousson)",
+    "biomes": {
+      "whittaker": [
+        "Forêt tropicale saisonnière"
+      ],
+      "koppen": [
+        "Aw",
+        "Am",
+        "Cwa"
+      ]
+    },
+    "especes": [
+      "Tectona grandis",
+      "Shorea robusta",
+      "Dendrocalamus strictus",
+      "Handroanthus impetiginosus",
+      "Bursera simaruba",
+      "Swietenia macrophylla",
+      "Terminalia elliptica",
+      "Enterolobium cyclocarpum",
+      "Guazuma ulmifolia",
+      "Dalbergia latifolia"
+    ]
+  },
+  {
+    "fichier": "foret_tropicale_humide.json",
+    "environnement": "foret_tropicale_humide",
+    "nom": "Forêt tropicale humide",
+    "biomes": {
+      "whittaker": [
+        "Forêt tropicale humide"
+      ],
+      "koppen": [
+        "Af",
+        "Am"
+      ]
+    },
+    "especes": [
+      "Ceiba pentandra",
+      "Bertholletia excelsa",
+      "Hevea brasiliensis",
+      "Shorea leprosula",
+      "Cecropia peltata",
+      "Ficus insipida",
+      "Theobroma cacao",
+      "Euterpe oleracea",
+      "Heliconia rostrata",
+      "Guzmania lingulata",
+      "Rafflesia arnoldii"
     ]
   }
 ]

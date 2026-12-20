@@ -20,7 +20,7 @@ Une carte de 2 000 × 2 000 m, à 1 pixel par mètre :
 |---|---|
 | `terrain.js` | Modèle de données du terrain : altitude, eau, pente, distance à l'eau, écoulement, humidité, grille. Aucun affichage. |
 | `worker.js` | Génère le terrain en arrière-plan pour ne pas figer la page. |
-| `plantes/` | Catalogue de 54 espèces de plantes triées par environnement (données scientifiques en JSON, voir `plantes/README.md`). |
+| `plantes/` | Catalogue de 173 espèces de plantes, des 6 milieux de la carte locale aux 11 biomes de Whittaker, (données scientifiques en JSON, voir `plantes/README.md`). |
 | `index.html` | Visualisation de la carte locale : calques, zoom, survol, résumé d'une case, réglages de génération. |
 | `planete.js` | La planète entière : grille latitude-longitude (1° ou 2°), continents, montagnes et fonds marins. |
 | `climat.js` | Moteur climatique : ensoleillement, température avec saisons, pression et vents, évaporation, pluie et neige, bilan hydrique du sol, fleuves, productivité. |

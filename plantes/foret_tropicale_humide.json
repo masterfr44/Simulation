@@ -1,0 +1,879 @@
+{
+  "environnement": "foret_tropicale_humide",
+  "nom": "Forêt tropicale humide",
+  "description": "Plus de 2 000 mm de pluie et plus de 18 °C toute l'année (Amazonie, bassin du Congo, Asie du Sud-Est) : plusieurs étages de végétation, épiphytes, lianes, et la plus grande diversité d'espèces sur Terre.",
+  "conditions_terrain": {
+    "water": 0,
+    "humidity": [
+      0.45,
+      0.9
+    ]
+  },
+  "facteurs_cles": [
+    "lumière (sous-bois très sombre)",
+    "sols lessivés pauvres",
+    "chablis",
+    "aucun gel ni saison sèche"
+  ],
+  "biomes": {
+    "whittaker": [
+      "Forêt tropicale humide"
+    ],
+    "koppen": [
+      "Af",
+      "Am"
+    ]
+  },
+  "nombre_especes": 11,
+  "especes": [
+    {
+      "nom_commun": "Fromager (kapokier)",
+      "nom_scientifique": "Ceiba pentandra",
+      "famille": "Malvaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux semi-caduc",
+      "longevite_ans": "200-300",
+      "hauteur_m": [
+        40,
+        70
+      ],
+      "profondeur_racines_m": 3.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 6,
+        "R_ph": 6,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 5,
+        "seuil_croissance": 18,
+        "optimum": [
+          25,
+          32
+        ],
+        "maximum_supporte": 42
+      },
+      "ph_sol": [
+        5.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "très rapide : 2-4 m/an jeune",
+        "production": "-"
+      },
+      "floraison": "saison moins pluvieuse, sans feuilles",
+      "pollinisation": "chauves-souris",
+      "dispersion_graines": "vent (graines dans le kapok)",
+      "graines_par_plante_an": "centaines de milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "chauves-souris (nectar)",
+          "singes (fleurs)"
+        ],
+        "valeur": "nectar abondant"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "arbre émergent à contreforts ; ses couronnes portent des milliers d'épiphytes",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale humide",
+          "Forêt tropicale saisonnière"
+        ],
+        "koppen": [
+          "Af",
+          "Am",
+          "Aw"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Noyer du Brésil",
+      "nom_scientifique": "Bertholletia excelsa",
+      "famille": "Lecythidaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "500-1000",
+      "hauteur_m": [
+        30,
+        50
+      ],
+      "profondeur_racines_m": 3.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 6,
+        "R_ph": 3,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 10,
+        "seuil_croissance": 20,
+        "optimum": [
+          25,
+          32
+        ],
+        "maximum_supporte": 40
+      },
+      "ph_sol": [
+        4.0,
+        6.0
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "oct",
+        "déc"
+      ],
+      "pollinisation": "grosses abeilles (euglossines)",
+      "dispersion_graines": "agoutis (enterrent les graines)",
+      "graines_par_plante_an": "centaines de noix",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "agouti",
+          "aras",
+          "singes capucins"
+        ],
+        "valeur": "noix très riches en lipides et sélénium"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "dépend des abeilles euglossines qui dépendent des orchidées : ne fruite pas en plantation",
+      "notes": "Amazonie.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale humide"
+        ],
+        "koppen": [
+          "Af",
+          "Am"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Hévéa",
+      "nom_scientifique": "Hevea brasiliensis",
+      "famille": "Euphorbiaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "100",
+      "hauteur_m": [
+        20,
+        40
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 7,
+        "R_ph": 4,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.87
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 10,
+        "seuil_croissance": 20,
+        "optimum": [
+          25,
+          30
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        4.0,
+        6.5
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": [
+        "août",
+        "oct"
+      ],
+      "pollinisation": "insectes",
+      "dispersion_graines": "projection (capsules explosives) et poissons (crues)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "poissons (graines)",
+          "rongeurs"
+        ],
+        "valeur": "graines riches en huile"
+      },
+      "toxicite": "latex",
+      "role_ecologique": "",
+      "notes": "Amazonie.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale humide"
+        ],
+        "koppen": [
+          "Af",
+          "Am"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Méranti rouge clair",
+      "nom_scientifique": "Shorea leprosula",
+      "famille": "Dipterocarpaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "200+",
+      "hauteur_m": [
+        40,
+        60
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 9,
+        "K_continentalite": 2,
+        "F_humidite": 6,
+        "R_ph": 4,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 12,
+        "seuil_croissance": 20,
+        "optimum": [
+          25,
+          32
+        ],
+        "maximum_supporte": 40
+      },
+      "ph_sol": [
+        4.0,
+        6.0
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "rapide en trouée",
+        "production": "-"
+      },
+      "floraison": "tous les 2-10 ans, en masse (floraison générale)",
+      "pollinisation": "thrips",
+      "dispersion_graines": "vent (fruits à 2 ailes)",
+      "graines_par_plante_an": "milliers en année de floraison",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "sangliers barbus",
+          "rongeurs (graines)"
+        ],
+        "valeur": "graines riches en lipides"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "les floraisons générales synchrones saturent les prédateurs de graines",
+      "notes": "Asie du Sud-Est (Bornéo, Malaisie).",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale humide"
+        ],
+        "koppen": [
+          "Af",
+          "Am"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Bois-canon",
+      "nom_scientifique": "Cecropia peltata",
+      "famille": "Urticaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "30-40",
+      "hauteur_m": [
+        10,
+        20
+      ],
+      "profondeur_racines_m": 1.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 6,
+        "R_ph": 5,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 10,
+        "seuil_croissance": 20,
+        "optimum": [
+          25,
+          32
+        ],
+        "maximum_supporte": 40
+      },
+      "ph_sol": [
+        4.5,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "très rapide : 2-3 m/an",
+        "production": "-"
+      },
+      "floraison": [
+        "jan",
+        "déc"
+      ],
+      "pollinisation": "vent (dioïque)",
+      "dispersion_graines": "chauves-souris, oiseaux",
+      "graines_par_plante_an": "centaines de milliers",
+      "banque_graines": "longue (banque de graines du sol)",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "paresseux",
+          "fourmis Azteca (logent dans les tiges)",
+          "chauves-souris"
+        ],
+        "valeur": "feuilles : base du régime du paresseux"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "pionnier des trouées ; protégé par des fourmis qu'il nourrit",
+      "notes": "Vit en symbiose avec les fourmis Azteca.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale humide"
+        ],
+        "koppen": [
+          "Af",
+          "Am"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Figuier sauvage",
+      "nom_scientifique": "Ficus insipida",
+      "famille": "Moraceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "100-200",
+      "hauteur_m": [
+        25,
+        40
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 7,
+        "R_ph": 6,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.87
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 10,
+        "seuil_croissance": 20,
+        "optimum": [
+          25,
+          32
+        ],
+        "maximum_supporte": 40
+      },
+      "ph_sol": [
+        5.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": "toute l'année, de façon décalée entre arbres",
+      "pollinisation": "guêpes des figues (une espèce de guêpe par espèce de figuier)",
+      "dispersion_graines": "chauves-souris, singes, oiseaux, poissons",
+      "graines_par_plante_an": "centaines de milliers",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "singes",
+          "chauves-souris",
+          "toucans",
+          "poissons (crues)"
+        ],
+        "valeur": "fruits disponibles quand rien d'autre ne fructifie"
+      },
+      "toxicite": "latex",
+      "role_ecologique": "espèce clé : nourrit la faune pendant les périodes de disette",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale humide"
+        ],
+        "koppen": [
+          "Af",
+          "Am"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Cacaoyer",
+      "nom_scientifique": "Theobroma cacao",
+      "famille": "Malvaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux sempervirent",
+      "longevite_ans": "50-100",
+      "hauteur_m": [
+        4,
+        8
+      ],
+      "profondeur_racines_m": 1.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 3,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 7,
+        "R_ph": 6,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.87
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 10,
+        "seuil_croissance": 20,
+        "optimum": [
+          24,
+          30
+        ],
+        "maximum_supporte": 35
+      },
+      "ph_sol": [
+        5.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "jan",
+        "déc"
+      ],
+      "pollinisation": "moucherons (Forcipomyia)",
+      "dispersion_graines": "singes, écureuils (cabosses)",
+      "graines_par_plante_an": "dizaines de cabosses",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "aucune",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "singes",
+          "écureuils",
+          "pics"
+        ],
+        "valeur": "pulpe sucrée"
+      },
+      "toxicite": "théobromine (toxique pour chiens, chats, oiseaux)",
+      "role_ecologique": "arbre du sous-bois ombragé ; fleurs sur le tronc (cauliflorie)",
+      "notes": "Amazonie.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale humide"
+        ],
+        "koppen": [
+          "Af",
+          "Am"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Palmier pinot (açaí)",
+      "nom_scientifique": "Euterpe oleracea",
+      "famille": "Arecaceae",
+      "forme_de_vie_raunkiaer": "phanérophyte",
+      "cycle": "ligneux (palmier)",
+      "longevite_ans": "50-100",
+      "hauteur_m": [
+        15,
+        25
+      ],
+      "profondeur_racines_m": 2.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 9,
+        "R_ph": 5,
+        "N_azote": 5
+      },
+      "humidite_sol_simulation": [
+        0.74,
+        0.89,
+        1.0
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 12,
+        "seuil_croissance": 20,
+        "optimum": [
+          25,
+          30
+        ],
+        "maximum_supporte": 38
+      },
+      "ph_sol": [
+        4.5,
+        6.5
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": [
+        "jan",
+        "déc"
+      ],
+      "pollinisation": "abeilles, coléoptères",
+      "dispersion_graines": "oiseaux, poissons, rongeurs",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rejets (touffes de 4-25 stipes)",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "toucans",
+          "aras",
+          "poissons",
+          "agoutis"
+        ],
+        "valeur": "fruits riches en lipides"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "forêts inondables de l'estuaire de l'Amazone",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale humide"
+        ],
+        "koppen": [
+          "Af",
+          "Am"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Héliconia rostrée",
+      "nom_scientifique": "Heliconia rostrata",
+      "famille": "Heliconiaceae",
+      "forme_de_vie_raunkiaer": "géophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 10+",
+      "hauteur_m": [
+        1,
+        3
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 5,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 7,
+        "R_ph": 6,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.87
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 10,
+        "seuil_croissance": 20,
+        "optimum": [
+          24,
+          30
+        ],
+        "maximum_supporte": 35
+      },
+      "ph_sol": [
+        5.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "rapide",
+        "production": "-"
+      },
+      "floraison": [
+        "jan",
+        "déc"
+      ],
+      "pollinisation": "colibris ermites",
+      "dispersion_graines": "oiseaux (baies bleues)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "colibris (nectar)",
+          "chauves-souris (abri sous les feuilles)"
+        ],
+        "valeur": "nectar"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "lisières et trouées ; bractées qui retiennent l'eau et abritent des insectes",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale humide"
+        ],
+        "koppen": [
+          "Af",
+          "Am"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Guzmania",
+      "nom_scientifique": "Guzmania lingulata",
+      "famille": "Bromeliaceae",
+      "forme_de_vie_raunkiaer": "épiphyte",
+      "cycle": "vivace",
+      "longevite_ans": "3-5 (meurt après floraison, rejets)",
+      "hauteur_m": [
+        0.3,
+        0.6
+      ],
+      "profondeur_racines_m": 0.0,
+      "photosynthese": "C3",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 4,
+        "T_temperature": 9,
+        "K_continentalite": 3,
+        "F_humidite": 9,
+        "R_ph": 5,
+        "N_azote": 4
+      },
+      "humidite_sol_simulation": [
+        0.74,
+        0.89,
+        1.0
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 10,
+        "seuil_croissance": 18,
+        "optimum": [
+          22,
+          30
+        ],
+        "maximum_supporte": 35
+      },
+      "ph_sol": [
+        4.5,
+        6.5
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "jan",
+        "déc"
+      ],
+      "pollinisation": "colibris",
+      "dispersion_graines": "vent (graines à aigrettes)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rejets",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "nulle"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "rosette en réservoir : petit étang suspendu où vivent têtards de grenouilles et larves",
+      "notes": "Épiphyte : pousse sur les branches, pas dans le sol.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale humide"
+        ],
+        "koppen": [
+          "Af",
+          "Am"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Rafflésie d'Arnold",
+      "nom_scientifique": "Rafflesia arnoldii",
+      "famille": "Rafflesiaceae",
+      "forme_de_vie_raunkiaer": "parasite",
+      "cycle": "vivace (parasite)",
+      "longevite_ans": "-",
+      "hauteur_m": [
+        0.3,
+        0.5
+      ],
+      "profondeur_racines_m": 0.0,
+      "photosynthese": "aucune (parasite sans chlorophylle)",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 2,
+        "T_temperature": 9,
+        "K_continentalite": 2,
+        "F_humidite": 7,
+        "R_ph": 5,
+        "N_azote": 7
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.87
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": 15,
+        "seuil_croissance": 20,
+        "optimum": [
+          24,
+          30
+        ],
+        "maximum_supporte": 34
+      },
+      "ph_sol": [
+        5.0,
+        7.0
+      ],
+      "croissance": {
+        "saison": [
+          "jan",
+          "déc"
+        ],
+        "vitesse": "bouton : 9-12 mois avant d'éclore",
+        "production": "-"
+      },
+      "floraison": "fleur de 1 m qui dure 5-7 jours",
+      "pollinisation": "mouches attirées par l'odeur de charogne",
+      "dispersion_graines": "petits mammifères (écureuils, musaraignes)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "inconnue",
+      "multiplication_vegetative": "vit dans les tissus de son hôte",
+      "valeur_alimentaire": {
+        "consommateurs": [],
+        "valeur": "nulle"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "parasite de lianes Tetrastigma ; plus grande fleur du monde",
+      "notes": "Sumatra et Bornéo ; ne pousse que là où vit sa liane hôte.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tropicale humide"
+        ],
+        "koppen": [
+          "Af",
+          "Am"
+        ]
+      }
+    }
+  ]
+}

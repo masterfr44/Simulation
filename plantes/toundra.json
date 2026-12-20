@@ -1,0 +1,907 @@
+{
+  "environnement": "toundra",
+  "nom": "Toundra arctique et alpine",
+  "description": "Au-delà de la limite des arbres : sol gelé en profondeur (pergélisol), été de 2 à 3 mois. Végétation rase de sous-arbrisseaux, laîches, mousses et lichens.",
+  "conditions_terrain": {
+    "water": 0,
+    "humidity": [
+      0.2,
+      0.9
+    ]
+  },
+  "facteurs_cles": [
+    "saison de croissance très courte",
+    "pergélisol",
+    "vent et abrasion par la neige",
+    "sol pauvre en azote"
+  ],
+  "biomes": {
+    "whittaker": [
+      "Toundra"
+    ],
+    "koppen": [
+      "ET",
+      "Dfd",
+      "Dwd"
+    ]
+  },
+  "nombre_especes": 11,
+  "especes": [
+    {
+      "nom_commun": "Dryade à huit pétales",
+      "nom_scientifique": "Dryas octopetala",
+      "famille": "Rosaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte",
+      "cycle": "vivace (sous-arbrisseau)",
+      "longevite_ans": "100+",
+      "hauteur_m": [
+        0.03,
+        0.1
+      ],
+      "profondeur_racines_m": 0.6,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 2,
+        "K_continentalite": 4,
+        "F_humidite": 4,
+        "R_ph": 8,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.53
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -50,
+        "seuil_croissance": 0,
+        "optimum": [
+          8,
+          15
+        ],
+        "maximum_supporte": 25
+      },
+      "ph_sol": [
+        6.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "juin",
+          "août"
+        ],
+        "vitesse": "très lente : 1-2 cm/an",
+        "production": "50-100 g MS/m²/an"
+      },
+      "floraison": [
+        "juin",
+        "juil"
+      ],
+      "pollinisation": "mouches, bourdons",
+      "dispersion_graines": "vent (akènes plumeux)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "tiges rampantes qui s'enracinent",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "renne / caribou",
+          "lagopède",
+          "bœuf musqué"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "fixe l'azote grâce à Frankia, colonise les moraines",
+      "notes": "Fleurs qui suivent le soleil pour se réchauffer.",
+      "biomes": {
+        "whittaker": [
+          "Toundra"
+        ],
+        "koppen": [
+          "ET",
+          "Dfd",
+          "Dwd"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Saule herbacé",
+      "nom_scientifique": "Salix herbacea",
+      "famille": "Salicaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte",
+      "cycle": "ligneux nain",
+      "longevite_ans": "50-100 (clone bien plus)",
+      "hauteur_m": [
+        0.01,
+        0.06
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 1,
+        "K_continentalite": 3,
+        "F_humidite": 7,
+        "R_ph": 4,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.87
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -50,
+        "seuil_croissance": 0,
+        "optimum": [
+          8,
+          15
+        ],
+        "maximum_supporte": 25
+      },
+      "ph_sol": [
+        4.5,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "juin",
+          "août"
+        ],
+        "vitesse": "1-2 mm de tige par an",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "juil"
+      ],
+      "pollinisation": "insectes et vent (dioïque)",
+      "dispersion_graines": "vent (graines à soies)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "tiges souterraines",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "lagopède",
+          "lièvre arctique",
+          "renne"
+        ],
+        "valeur": "bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "un des plus petits arbres du monde ; occupe les combes à neige",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Toundra"
+        ],
+        "koppen": [
+          "ET",
+          "Dfd",
+          "Dwd"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Bouleau nain",
+      "nom_scientifique": "Betula nana",
+      "famille": "Betulaceae",
+      "forme_de_vie_raunkiaer": "nanophanérophyte",
+      "cycle": "ligneux",
+      "longevite_ans": "50-100",
+      "hauteur_m": [
+        0.2,
+        1.0
+      ],
+      "profondeur_racines_m": 0.4,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 2,
+        "K_continentalite": 6,
+        "F_humidite": 8,
+        "R_ph": 2,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.63,
+        0.78,
+        0.98
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -55,
+        "seuil_croissance": 2,
+        "optimum": [
+          10,
+          18
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        3.5,
+        6.5
+      ],
+      "croissance": {
+        "saison": [
+          "juin",
+          "août"
+        ],
+        "vitesse": "lente : 1-5 cm/an",
+        "production": "100-300 g MS/m²/an"
+      },
+      "floraison": [
+        "mai",
+        "juin"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (akènes ailés)",
+      "graines_par_plante_an": "milliers",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "marcottage",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "renne",
+          "lagopède",
+          "lemmings"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "s'étend avec le réchauffement (verdissement de l'Arctique)",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Toundra"
+        ],
+        "koppen": [
+          "ET",
+          "Dfd",
+          "Dwd"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Linaigrette engainée",
+      "nom_scientifique": "Eriophorum vaginatum",
+      "famille": "Cyperaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "100+ (touradon)",
+      "hauteur_m": [
+        0.2,
+        0.5
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 2,
+        "K_continentalite": 5,
+        "F_humidite": 9,
+        "R_ph": 2,
+        "N_azote": 1
+      },
+      "humidite_sol_simulation": [
+        0.74,
+        0.89,
+        1.0
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -55,
+        "seuil_croissance": 0,
+        "optimum": [
+          8,
+          16
+        ],
+        "maximum_supporte": 25
+      },
+      "ph_sol": [
+        3.5,
+        5.5
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "août"
+        ],
+        "vitesse": "moyenne",
+        "production": "100-250 g MS/m²/an"
+      },
+      "floraison": [
+        "avr",
+        "mai"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (soies blanches)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "longue (100+ ans dans la tourbe)",
+      "multiplication_vegetative": "touradons",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "caribou (pousses de printemps)",
+          "oies"
+        ],
+        "valeur": "bonne au début de l'été"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "domine la toundra à touradons ; forme de la tourbe",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Toundra"
+        ],
+        "koppen": [
+          "ET",
+          "Dfd",
+          "Dwd"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Laîche de Bigelow",
+      "nom_scientifique": "Carex bigelowii",
+      "famille": "Cyperaceae",
+      "forme_de_vie_raunkiaer": "géophyte",
+      "cycle": "vivace",
+      "longevite_ans": "clone 100+",
+      "hauteur_m": [
+        0.05,
+        0.3
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 1,
+        "K_continentalite": 4,
+        "F_humidite": 6,
+        "R_ph": 2,
+        "N_azote": 1
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -55,
+        "seuil_croissance": 0,
+        "optimum": [
+          8,
+          15
+        ],
+        "maximum_supporte": 25
+      },
+      "ph_sol": [
+        3.5,
+        6.0
+      ],
+      "croissance": {
+        "saison": [
+          "juin",
+          "août"
+        ],
+        "vitesse": "lente",
+        "production": "50-150 g MS/m²/an"
+      },
+      "floraison": [
+        "juin",
+        "juil"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "gravité, vent",
+      "graines_par_plante_an": "dizaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "renne",
+          "bœuf musqué",
+          "lemmings"
+        ],
+        "valeur": "bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Toundra"
+        ],
+        "koppen": [
+          "ET",
+          "Dfd",
+          "Dwd"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Airelle rouge",
+      "nom_scientifique": "Vaccinium vitis-idaea",
+      "famille": "Ericaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte",
+      "cycle": "ligneux nain sempervirent",
+      "longevite_ans": "clone 100+",
+      "hauteur_m": [
+        0.05,
+        0.3
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 5,
+        "T_temperature": 3,
+        "K_continentalite": 5,
+        "F_humidite": 4,
+        "R_ph": 2,
+        "N_azote": 1
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.53
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -50,
+        "seuil_croissance": 2,
+        "optimum": [
+          12,
+          18
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        3.5,
+        5.5
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "août"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "juil"
+      ],
+      "pollinisation": "bourdons",
+      "dispersion_graines": "oiseaux, ours, renards (baies)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "ours",
+          "lagopède",
+          "renard",
+          "oies"
+        ],
+        "valeur": "baies tenant l'hiver"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "mycorhize éricoïde : puise l'azote organique des sols acides",
+      "notes": "Également en taïga.",
+      "biomes": {
+        "whittaker": [
+          "Toundra",
+          "Forêt boréale (taïga)"
+        ],
+        "koppen": [
+          "ET",
+          "Dfc",
+          "Dfd",
+          "Dwc"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Camarine noire",
+      "nom_scientifique": "Empetrum nigrum",
+      "famille": "Ericaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte",
+      "cycle": "ligneux nain sempervirent",
+      "longevite_ans": "clone 100+",
+      "hauteur_m": [
+        0.05,
+        0.25
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 6,
+        "T_temperature": 2,
+        "K_continentalite": 5,
+        "F_humidite": 6,
+        "R_ph": 1,
+        "N_azote": 1
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -55,
+        "seuil_croissance": 1,
+        "optimum": [
+          10,
+          16
+        ],
+        "maximum_supporte": 25
+      },
+      "ph_sol": [
+        3.0,
+        5.5
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "août"
+        ],
+        "vitesse": "lente",
+        "production": "-"
+      },
+      "floraison": [
+        "avr",
+        "juin"
+      ],
+      "pollinisation": "vent, insectes",
+      "dispersion_graines": "oiseaux (baies noires)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "longue",
+      "multiplication_vegetative": "tiges rampantes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "oies",
+          "lagopède",
+          "ours"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "feuilles qui inhibent la germination des voisines (allélopathie)",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Toundra"
+        ],
+        "koppen": [
+          "ET",
+          "Dfd",
+          "Dwd"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Saxifrage à feuilles opposées",
+      "nom_scientifique": "Saxifraga oppositifolia",
+      "famille": "Saxifragaceae",
+      "forme_de_vie_raunkiaer": "chaméphyte",
+      "cycle": "vivace en coussin",
+      "longevite_ans": "20-50",
+      "hauteur_m": [
+        0.01,
+        0.05
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 9,
+        "T_temperature": 1,
+        "K_continentalite": 4,
+        "F_humidite": 6,
+        "R_ph": 8,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.41,
+        0.56,
+        0.76
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -60,
+        "seuil_croissance": 0,
+        "optimum": [
+          5,
+          12
+        ],
+        "maximum_supporte": 20
+      },
+      "ph_sol": [
+        6.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "juin",
+          "août"
+        ],
+        "vitesse": "très lente",
+        "production": "-"
+      },
+      "floraison": [
+        "mai",
+        "juil"
+      ],
+      "pollinisation": "mouches, bourdons",
+      "dispersion_graines": "vent, gravité",
+      "graines_par_plante_an": "dizaines",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "coussin qui s'étend",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "bœuf musqué",
+          "lièvre arctique"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "première fleur de l'Arctique, pousse jusqu'à 83° N",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Toundra"
+        ],
+        "koppen": [
+          "ET",
+          "Dfd",
+          "Dwd"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Oxyrie à deux stigmates",
+      "nom_scientifique": "Oxyria digyna",
+      "famille": "Polygonaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.05,
+        0.3
+      ],
+      "profondeur_racines_m": 0.4,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 1,
+        "K_continentalite": 4,
+        "F_humidite": 7,
+        "R_ph": 4,
+        "N_azote": 3
+      },
+      "humidite_sol_simulation": [
+        0.52,
+        0.67,
+        0.87
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -55,
+        "seuil_croissance": 0,
+        "optimum": [
+          8,
+          15
+        ],
+        "maximum_supporte": 25
+      },
+      "ph_sol": [
+        5.0,
+        7.5
+      ],
+      "croissance": {
+        "saison": [
+          "juin",
+          "août"
+        ],
+        "vitesse": "rapide pour la toundra",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "vent (fruits ailés)",
+      "graines_par_plante_an": "centaines",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "faible",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "lagopède",
+          "oies",
+          "lièvre"
+        ],
+        "valeur": "très bonne (vitamine C)"
+      },
+      "toxicite": "oxalates à forte dose",
+      "role_ecologique": "pionnière des éboulis humides",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Toundra"
+        ],
+        "koppen": [
+          "ET",
+          "Dfd",
+          "Dwd"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Renouée vivipare",
+      "nom_scientifique": "Bistorta vivipara",
+      "famille": "Polygonaceae",
+      "forme_de_vie_raunkiaer": "hémicryptophyte",
+      "cycle": "vivace",
+      "longevite_ans": "10+",
+      "hauteur_m": [
+        0.05,
+        0.25
+      ],
+      "profondeur_racines_m": 0.2,
+      "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 2,
+        "K_continentalite": 4,
+        "F_humidite": 5,
+        "R_ph": 5,
+        "N_azote": 2
+      },
+      "humidite_sol_simulation": [
+        0.29,
+        0.44,
+        0.64
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -55,
+        "seuil_croissance": 0,
+        "optimum": [
+          8,
+          15
+        ],
+        "maximum_supporte": 25
+      },
+      "ph_sol": [
+        5.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "juin",
+          "août"
+        ],
+        "vitesse": "moyenne",
+        "production": "-"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "insectes (peu)",
+      "dispersion_graines": "bulbilles qui tombent ou sont mangées",
+      "graines_par_plante_an": "rares graines",
+      "banque_graines": "aucune",
+      "multiplication_vegetative": "bulbilles (petits bulbes sur l'épi) : clones",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "lagopède (bulbilles)",
+          "renne"
+        ],
+        "valeur": "bonne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "",
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Toundra"
+        ],
+        "koppen": [
+          "ET",
+          "Dfd",
+          "Dwd"
+        ]
+      }
+    },
+    {
+      "nom_commun": "Lichen des rennes",
+      "nom_scientifique": "Cladonia rangiferina",
+      "famille": "Cladoniaceae (lichen, pas une plante)",
+      "forme_de_vie_raunkiaer": "lichen",
+      "cycle": "vivace",
+      "longevite_ans": "100+",
+      "hauteur_m": [
+        0.03,
+        0.1
+      ],
+      "profondeur_racines_m": 0.0,
+      "photosynthese": "C3 (algue symbiotique)",
+      "ellenberg_source": "équivalent estimé (espèce hors d'Europe centrale)",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 2,
+        "K_continentalite": 5,
+        "F_humidite": 4,
+        "R_ph": 1,
+        "N_azote": 1
+      },
+      "humidite_sol_simulation": [
+        0.18,
+        0.33,
+        0.53
+      ],
+      "eau_libre": false,
+      "temperature_C": {
+        "resistance_gel": -60,
+        "seuil_croissance": -5,
+        "optimum": [
+          5,
+          15
+        ],
+        "maximum_supporte": 25
+      },
+      "ph_sol": [
+        3.0,
+        5.0
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "sep"
+        ],
+        "vitesse": "3-5 mm/an",
+        "production": "-"
+      },
+      "floraison": "aucune",
+      "pollinisation": "aucune",
+      "dispersion_graines": "spores et fragments",
+      "graines_par_plante_an": "-",
+      "banque_graines": "-",
+      "multiplication_vegetative": "fragments dispersés par le vent et les sabots",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "renne / caribou (60-70 % du régime d'hiver)"
+        ],
+        "valeur": "énergie, pauvre en protéines"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "aliment d'hiver clé des rennes ; met 30 à 50 ans à repousser après surpâturage",
+      "notes": "Inclus car indispensable aux herbivores de la toundra, bien que ce soit un champignon associé à une algue.",
+      "biomes": {
+        "whittaker": [
+          "Toundra",
+          "Forêt boréale (taïga)"
+        ],
+        "koppen": [
+          "ET",
+          "Dfc",
+          "Dfd"
+        ]
+      }
+    }
+  ]
+}

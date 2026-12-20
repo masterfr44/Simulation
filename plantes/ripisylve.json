@@ -23,6 +23,17 @@
     "ombre du couvert",
     "sol riche en azote"
   ],
+  "biomes": {
+    "whittaker": [
+      "Forêt tempérée décidue",
+      "Prairie et steppe tempérées"
+    ],
+    "koppen": [
+      "Cfb",
+      "Cfa",
+      "Dfb"
+    ]
+  },
   "nombre_especes": 9,
   "especes": [
     {
@@ -38,6 +49,7 @@
       ],
       "profondeur_racines_m": 3.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 5,
         "T_temperature": 6,
@@ -49,7 +61,7 @@
       "humidite_sol_simulation": [
         0.63,
         0.78,
-        0.93
+        0.98
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -92,7 +104,18 @@
       },
       "toxicite": "salicine (faible)",
       "role_ecologique": "fixe les berges, nectar précoce pour abeilles",
-      "notes": "Supporte plusieurs semaines d'inondation ; germe seulement sur sédiments nus et humides."
+      "notes": "Supporte plusieurs semaines d'inondation ; germe seulement sur sédiments nus et humides.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Peuplier noir",
@@ -107,6 +130,7 @@
       ],
       "profondeur_racines_m": 3.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 5,
         "T_temperature": 6,
@@ -118,7 +142,7 @@
       "humidite_sol_simulation": [
         0.63,
         0.78,
-        0.93
+        0.98
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -160,7 +184,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "pionnier des bancs de graviers, arbre à cavités pour oiseaux",
-      "notes": "Racines suivant la nappe jusqu'à 3-5 m."
+      "notes": "Racines suivant la nappe jusqu'à 3-5 m.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Aulne glutineux",
@@ -175,6 +210,7 @@
       ],
       "profondeur_racines_m": 2.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 5,
         "T_temperature": 5,
@@ -229,7 +265,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "fixe l'azote (bactérie Frankia, 40-150 kg N/ha/an), racines qui tiennent la berge",
-      "notes": "Supporte un sol inondé longtemps grâce à des lenticelles."
+      "notes": "Supporte un sol inondé longtemps grâce à des lenticelles.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Frêne élevé",
@@ -244,6 +291,7 @@
       ],
       "profondeur_racines_m": 2.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 4,
         "T_temperature": 5,
@@ -293,7 +341,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "bois dur des terrasses alluviales",
-      "notes": "Sensible à la chalarose (champignon Hymenoscyphus fraxineus)."
+      "notes": "Sensible à la chalarose (champignon Hymenoscyphus fraxineus).",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Saule pourpre",
@@ -308,6 +367,7 @@
       ],
       "profondeur_racines_m": 1.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 8,
         "T_temperature": 5,
@@ -357,7 +417,18 @@
       },
       "toxicite": "salicine",
       "role_ecologique": "saulaie arbustive des bords de cours d'eau, résiste aux crues violentes",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Sureau noir",
@@ -372,6 +443,7 @@
       ],
       "profondeur_racines_m": 1.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 5,
@@ -383,7 +455,7 @@
       "humidite_sol_simulation": [
         0.29,
         0.44,
-        0.59
+        0.64
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -425,7 +497,18 @@
       },
       "toxicite": "feuilles, écorce et baies crues : glycosides cyanogènes (sambunigrine)",
       "role_ecologique": "indique un sol riche en azote",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Ortie dioïque",
@@ -440,6 +523,7 @@
       ],
       "profondeur_racines_m": 0.6,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": null,
         "T_temperature": null,
@@ -451,7 +535,7 @@
       "humidite_sol_simulation": [
         0.41,
         0.56,
-        0.71
+        0.76
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -493,7 +577,18 @@
       },
       "toxicite": "poils urticants (acide formique, histamine)",
       "role_ecologique": "plante hôte de la Petite Tortue, du Paon-du-jour",
-      "notes": "Indique un sol saturé en azote et phosphore."
+      "notes": "Indique un sol saturé en azote et phosphore.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Houblon",
@@ -508,6 +603,7 @@
       ],
       "profondeur_racines_m": 1.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 6,
@@ -519,7 +615,7 @@
       "humidite_sol_simulation": [
         0.63,
         0.78,
-        0.93
+        0.98
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -560,7 +656,18 @@
       },
       "toxicite": "faible",
       "role_ecologique": "liane des lisières humides",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Ronce bleuâtre",
@@ -575,6 +682,7 @@
       ],
       "profondeur_racines_m": 0.8,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 6,
         "T_temperature": 5,
@@ -586,7 +694,7 @@
       "humidite_sol_simulation": [
         0.52,
         0.67,
-        0.82
+        0.87
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -628,7 +736,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "fourrés protecteurs pour petits animaux",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     }
   ]
 }

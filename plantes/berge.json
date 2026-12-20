@@ -18,6 +18,17 @@
     "anoxie du sol",
     "érosion des crues"
   ],
+  "biomes": {
+    "whittaker": [
+      "Forêt tempérée décidue",
+      "Prairie et steppe tempérées"
+    ],
+    "koppen": [
+      "Cfb",
+      "Cfa",
+      "Dfb"
+    ]
+  },
   "nombre_especes": 8,
   "especes": [
     {
@@ -33,6 +44,7 @@
       ],
       "profondeur_racines_m": 2.0,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 5,
@@ -87,7 +99,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "roselière : nid de nombreux passereaux, filtre l'eau, fixe la berge",
-      "notes": "Supporte jusqu'à 1,5 m d'eau ; forme des peuplements monospécifiques."
+      "notes": "Supporte jusqu'à 1,5 m d'eau ; forme des peuplements monospécifiques.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Baldingère",
@@ -102,6 +125,7 @@
       ],
       "profondeur_racines_m": 0.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 5,
@@ -156,7 +180,18 @@
       },
       "toxicite": "alcaloïdes indoliques (gramine) à forte dose",
       "role_ecologique": "fixe les berges contre l'érosion",
-      "notes": "Tolère des crues de plusieurs semaines et des dépôts de sédiments."
+      "notes": "Tolère des crues de plusieurs semaines et des dépôts de sédiments.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Massette à larges feuilles",
@@ -171,6 +206,7 @@
       ],
       "profondeur_racines_m": 0.7,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 8,
         "T_temperature": 6,
@@ -225,7 +261,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "colonise vite les vases nues, filtre les nutriments",
-      "notes": "Eau stagnante 0 à 1 m ; pionnière."
+      "notes": "Eau stagnante 0 à 1 m ; pionnière.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Iris des marais",
@@ -240,6 +287,7 @@
       ],
       "profondeur_racines_m": 0.3,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 6,
@@ -290,7 +338,18 @@
       },
       "toxicite": "toxique (irisine, glycosides) pour herbivores",
       "role_ecologique": "fixe les berges, nectar pour bourdons",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Laîche des marais",
@@ -305,6 +364,7 @@
       ],
       "profondeur_racines_m": 0.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 5,
@@ -358,7 +418,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "forme des cariçaies, abri pour campagnol amphibie",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Salicaire commune",
@@ -373,6 +444,7 @@
       ],
       "profondeur_racines_m": 0.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 5,
@@ -384,7 +456,7 @@
       "humidite_sol_simulation": [
         0.63,
         0.78,
-        0.93
+        0.98
       ],
       "eau_libre": false,
       "temperature_C": {
@@ -426,7 +498,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "grande ressource en nectar en été",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Menthe aquatique",
@@ -441,6 +524,7 @@
       ],
       "profondeur_racines_m": 0.2,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 5,
@@ -491,7 +575,18 @@
       },
       "toxicite": "huile essentielle (pulégone) à forte dose",
       "role_ecologique": "nectar en fin d'été",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Glycérie aquatique",
@@ -506,6 +601,7 @@
       ],
       "profondeur_racines_m": 0.6,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 9,
         "T_temperature": 5,
@@ -559,7 +655,18 @@
       },
       "toxicite": "glycosides cyanogènes possibles chez les jeunes pousses",
       "role_ecologique": "roselière des eaux riches en azote",
-      "notes": ""
+      "notes": "",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     }
   ]
 }

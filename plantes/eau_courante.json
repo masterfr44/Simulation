@@ -15,6 +15,17 @@
     "turbidité (lumière)",
     "nutriments dissous"
   ],
+  "biomes": {
+    "whittaker": [
+      "Forêt tempérée décidue",
+      "Prairie et steppe tempérées"
+    ],
+    "koppen": [
+      "Cfb",
+      "Cfa",
+      "Dfb"
+    ]
+  },
   "nombre_especes": 5,
   "especes": [
     {
@@ -30,6 +41,7 @@
       ],
       "profondeur_racines_m": 0.3,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 6,
@@ -80,7 +92,18 @@
       },
       "toxicite": "protoanémonine (faible dans l'eau)",
       "role_ecologique": "abri et frayère pour poissons et invertébrés, ralentit le courant",
-      "notes": "Exige un courant de 0,3 à 1 m/s et une eau claire ; régresse si l'eau devient trouble."
+      "notes": "Exige un courant de 0,3 à 1 m/s et une eau claire ; régresse si l'eau devient trouble.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Potamot noueux",
@@ -95,6 +118,7 @@
       ],
       "profondeur_racines_m": 0.3,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 7,
@@ -145,7 +169,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "feuilles flottantes : ombre et abri pour alevins",
-      "notes": "Profondeur 0,5 à 2 m, courant faible à moyen."
+      "notes": "Profondeur 0,5 à 2 m, courant faible à moyen.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Myriophylle en épi",
@@ -160,6 +195,7 @@
       ],
       "profondeur_racines_m": 0.2,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 5,
         "T_temperature": 6,
@@ -209,7 +245,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "oxygène l'eau le jour, peut l'appauvrir la nuit si très dense",
-      "notes": "Profite des eaux riches en nutriments et calmes."
+      "notes": "Profite des eaux riches en nutriments et calmes.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Nénuphar jaune",
@@ -224,6 +271,7 @@
       ],
       "profondeur_racines_m": 0.5,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 8,
         "T_temperature": 6,
@@ -274,7 +322,18 @@
       },
       "toxicite": "alcaloïdes (nupharine), faible",
       "role_ecologique": "couvre la surface : ombre, abri pour poissons",
-      "notes": "Zones calmes de 0,5 à 3 m de profondeur ; supporte mal le courant fort."
+      "notes": "Zones calmes de 0,5 à 3 m de profondeur ; supporte mal le courant fort.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     },
     {
       "nom_commun": "Rubanier simple",
@@ -289,6 +348,7 @@
       ],
       "profondeur_racines_m": 0.4,
       "photosynthese": "C3",
+      "ellenberg_source": "Ellenberg et al. 1991",
       "ellenberg": {
         "L_lumiere": 7,
         "T_temperature": 6,
@@ -338,7 +398,18 @@
       },
       "toxicite": "aucune",
       "role_ecologique": "stabilise les fonds, abri",
-      "notes": "Feuilles rubanées flottant dans le courant ou dressées en eau basse."
+      "notes": "Feuilles rubanées flottant dans le courant ou dressées en eau basse.",
+      "biomes": {
+        "whittaker": [
+          "Forêt tempérée décidue",
+          "Prairie et steppe tempérées"
+        ],
+        "koppen": [
+          "Cfb",
+          "Cfa",
+          "Dfb"
+        ]
+      }
     }
   ]
 }
