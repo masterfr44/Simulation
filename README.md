@@ -18,6 +18,7 @@ Une carte de 2 000 × 2 000 m, à 1 pixel par mètre :
 |---|---|
 | `terrain.js` | Modèle de données du terrain : altitude, eau, pente, distance à l'eau, écoulement, humidité, grille. Aucun affichage. |
 | `worker.js` | Génère le terrain en arrière-plan pour ne pas figer la page. |
+| `plantes/` | Catalogue de 54 espèces de plantes triées par environnement (données scientifiques en JSON, voir `plantes/README.md`). |
 | `index.html` | Visualisation : calques, zoom, survol, résumé d'une case, réglages de génération. |
 
 ## Lancer la carte

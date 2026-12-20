@@ -1,0 +1,344 @@
+{
+  "environnement": "eau_courante",
+  "nom": "Rivière (eau courante et zones calmes)",
+  "description": "Lit mineur de la rivière : plantes enracinées sous l'eau ou à feuilles flottantes.",
+  "conditions_terrain": {
+    "water": 1,
+    "depth_m": [
+      0.2,
+      3.0
+    ]
+  },
+  "facteurs_cles": [
+    "courant",
+    "profondeur",
+    "turbidité (lumière)",
+    "nutriments dissous"
+  ],
+  "nombre_especes": 5,
+  "especes": [
+    {
+      "nom_commun": "Renoncule flottante",
+      "nom_scientifique": "Ranunculus fluitans",
+      "famille": "Ranunculaceae",
+      "forme_de_vie_raunkiaer": "hydrophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5-10 (clones)",
+      "hauteur_m": [
+        0.0,
+        0.0
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 6,
+        "K_continentalite": 3,
+        "F_humidite": 12,
+        "R_ph": 8,
+        "N_azote": 7
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": true,
+      "temperature_C": {
+        "resistance_gel": -5,
+        "seuil_croissance": 6,
+        "optimum": [
+          15,
+          22
+        ],
+        "maximum_supporte": 28
+      },
+      "ph_sol": [
+        7.0,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "tiges jusqu'à 6 m de long",
+        "production": "150-400 g MS/m² (herbier dense)"
+      },
+      "floraison": [
+        "mai",
+        "août"
+      ],
+      "pollinisation": "insectes (fleurs émergées)",
+      "dispersion_graines": "eau (hydrochorie)",
+      "graines_par_plante_an": "faible, quelques centaines",
+      "banque_graines": "transitoire",
+      "multiplication_vegetative": "fragments de tiges qui s'enracinent en aval (mode principal)",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "cygne",
+          "foulque",
+          "invertébrés aquatiques"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "protoanémonine (faible dans l'eau)",
+      "role_ecologique": "abri et frayère pour poissons et invertébrés, ralentit le courant",
+      "notes": "Exige un courant de 0,3 à 1 m/s et une eau claire ; régresse si l'eau devient trouble."
+    },
+    {
+      "nom_commun": "Potamot noueux",
+      "nom_scientifique": "Potamogeton nodosus",
+      "famille": "Potamogetonaceae",
+      "forme_de_vie_raunkiaer": "hydrophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5+ (rhizomes)",
+      "hauteur_m": [
+        0.0,
+        0.0
+      ],
+      "profondeur_racines_m": 0.3,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 7,
+        "K_continentalite": 4,
+        "F_humidite": 12,
+        "R_ph": 7,
+        "N_azote": 7
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": true,
+      "temperature_C": {
+        "resistance_gel": -5,
+        "seuil_croissance": 8,
+        "optimum": [
+          18,
+          25
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        6.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "oct"
+        ],
+        "vitesse": "tiges 1-2 m",
+        "production": "100-300 g MS/m²"
+      },
+      "floraison": [
+        "juin",
+        "sep"
+      ],
+      "pollinisation": "vent au ras de l'eau",
+      "dispersion_graines": "eau, oiseaux d'eau",
+      "graines_par_plante_an": "100-500 akènes",
+      "banque_graines": "courte (1-3 ans)",
+      "multiplication_vegetative": "rhizomes et turions",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "canards",
+          "foulque",
+          "ragondin"
+        ],
+        "valeur": "bonne (graines riches)"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "feuilles flottantes : ombre et abri pour alevins",
+      "notes": "Profondeur 0,5 à 2 m, courant faible à moyen."
+    },
+    {
+      "nom_commun": "Myriophylle en épi",
+      "nom_scientifique": "Myriophyllum spicatum",
+      "famille": "Haloragaceae",
+      "forme_de_vie_raunkiaer": "hydrophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5+",
+      "hauteur_m": [
+        0.0,
+        0.0
+      ],
+      "profondeur_racines_m": 0.2,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 5,
+        "T_temperature": 6,
+        "K_continentalite": 5,
+        "F_humidite": 12,
+        "R_ph": 9,
+        "N_azote": 7
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": true,
+      "temperature_C": {
+        "resistance_gel": -5,
+        "seuil_croissance": 10,
+        "optimum": [
+          20,
+          28
+        ],
+        "maximum_supporte": 32
+      },
+      "ph_sol": [
+        7.0,
+        9.0
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "jusqu'à 5 cm/jour en été",
+        "production": "200-700 g MS/m²"
+      },
+      "floraison": [
+        "juin",
+        "sep"
+      ],
+      "pollinisation": "vent (épis émergés)",
+      "dispersion_graines": "eau",
+      "graines_par_plante_an": "peu viables",
+      "banque_graines": "courte",
+      "multiplication_vegetative": "fragmentation très efficace",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "foulque",
+          "invertébrés"
+        ],
+        "valeur": "faible"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "oxygène l'eau le jour, peut l'appauvrir la nuit si très dense",
+      "notes": "Profite des eaux riches en nutriments et calmes."
+    },
+    {
+      "nom_commun": "Nénuphar jaune",
+      "nom_scientifique": "Nuphar lutea",
+      "famille": "Nymphaeaceae",
+      "forme_de_vie_raunkiaer": "hydrophyte",
+      "cycle": "vivace",
+      "longevite_ans": "20-50+ (rhizome)",
+      "hauteur_m": [
+        0.0,
+        0.0
+      ],
+      "profondeur_racines_m": 0.5,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 8,
+        "T_temperature": 6,
+        "K_continentalite": 3,
+        "F_humidite": 11,
+        "R_ph": 7,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": true,
+      "temperature_C": {
+        "resistance_gel": -15,
+        "seuil_croissance": 10,
+        "optimum": [
+          18,
+          25
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        6.0,
+        8.0
+      ],
+      "croissance": {
+        "saison": [
+          "mai",
+          "oct"
+        ],
+        "vitesse": "lente",
+        "production": "rhizomes jusqu'à 10 cm de diamètre"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "insectes (coléoptères, mouches)",
+      "dispersion_graines": "eau (fruits flottants)",
+      "graines_par_plante_an": "500-2000",
+      "banque_graines": "longue (5+ ans)",
+      "multiplication_vegetative": "rhizomes rampants",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "ragondin",
+          "rat musqué",
+          "castor"
+        ],
+        "valeur": "rhizome riche en amidon"
+      },
+      "toxicite": "alcaloïdes (nupharine), faible",
+      "role_ecologique": "couvre la surface : ombre, abri pour poissons",
+      "notes": "Zones calmes de 0,5 à 3 m de profondeur ; supporte mal le courant fort."
+    },
+    {
+      "nom_commun": "Rubanier simple",
+      "nom_scientifique": "Sparganium emersum",
+      "famille": "Typhaceae",
+      "forme_de_vie_raunkiaer": "hydrophyte / hélophyte",
+      "cycle": "vivace",
+      "longevite_ans": "5+",
+      "hauteur_m": [
+        0.3,
+        0.8
+      ],
+      "profondeur_racines_m": 0.4,
+      "photosynthese": "C3",
+      "ellenberg": {
+        "L_lumiere": 7,
+        "T_temperature": 6,
+        "K_continentalite": 5,
+        "F_humidite": 11,
+        "R_ph": 7,
+        "N_azote": 6
+      },
+      "humidite_sol_simulation": null,
+      "eau_libre": true,
+      "temperature_C": {
+        "resistance_gel": -20,
+        "seuil_croissance": 7,
+        "optimum": [
+          16,
+          24
+        ],
+        "maximum_supporte": 30
+      },
+      "ph_sol": [
+        6.5,
+        8.5
+      ],
+      "croissance": {
+        "saison": [
+          "avr",
+          "oct"
+        ],
+        "vitesse": "moyenne",
+        "production": "150-400 g MS/m²"
+      },
+      "floraison": [
+        "juin",
+        "août"
+      ],
+      "pollinisation": "vent",
+      "dispersion_graines": "eau, oiseaux",
+      "graines_par_plante_an": "100-400",
+      "banque_graines": "moyenne",
+      "multiplication_vegetative": "rhizomes",
+      "valeur_alimentaire": {
+        "consommateurs": [
+          "canards",
+          "ragondin"
+        ],
+        "valeur": "moyenne"
+      },
+      "toxicite": "aucune",
+      "role_ecologique": "stabilise les fonds, abri",
+      "notes": "Feuilles rubanées flottant dans le courant ou dressées en eau basse."
+    }
+  ]
+}
