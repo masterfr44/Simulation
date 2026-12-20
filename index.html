@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plaine et rivière</title>
+<meta name="claude:search" content="Carte de terrain générée de 2 km sur 2 km, à 1 mètre par pixel : une plaine en légère pente traversée par une rivière à méandres, avec une ou deux collines. On zoome, on se déplace, on lit au survol l'altitude, la pente, l'humidité du sol de 0 à 1 et la distance à l'eau. Une grille numérotée découpe la carte en cases dont on voit le résumé, et on régénère une nouvelle carte. Ressemble à une carte topographique ombrée avec courbes de niveau, base d'une future simulation d'animaux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#17140f);--ink:light-dark(#1d1a14,#efe9dc);--mut:light-dark(#6b6253,#a99f8c);--pan:light-dark(#e7e0d1,#221e17);--line:light-dark(#d4cab6,#3a3328);--acc:#1f78b4;--soil:#a07b4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,main,section{padding-left:max(3vw,16px);padding-right:max(3vw,16px);max-width:1400px;margin:0 auto}
+header{padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+h1{font:700 clamp(30px,4vw,44px)/1.05 Archivo,Inter,sans-serif;margin:0}
+h2{font:700 22px/1.2 Archivo,Inter,sans-serif;margin:0 0 10px}
+header p{margin:0;color:var(--mut)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding-top:14px;padding-bottom:20px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+#wrap{position:relative;aspect-ratio:1;width:min(100%,max(320px,calc(100vh - 110px)));margin-inline:auto;background:#000;border-radius:6px;overflow:hidden;touch-action:none;cursor:grab}
+#wrap.drag{cursor:grabbing}
+#map{width:100%;height:100%;display:block}
+#busy{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,16,10,.55);color:#fff;font-weight:600}
+#busy[hidden]{display:none}
+#zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+#scale{position:absolute;left:10px;bottom:10px;color:#fff;font-size:13px;background:rgba(20,16,10,.7);padding:3px 8px 6px;border-radius:5px}
+#scale i{display:block;height:6px;border:2px solid #fff;border-top:0;margin-top:2px;box-shadow:0 1px 2px #000}
+#tip{position:absolute;pointer-events:none;background:rgba(20,16,10,.85);color:#fff;font-size:13px;padding:6px 9px;border-radius:5px;white-space:nowrap}
+#tip[hidden]{display:none}
+aside{display:flex;flex-direction:column;gap:16px}
+.box{background:var(--pan);border-radius:6px;padding:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#zoom button{width:44px;padding:0;background:rgba(255,255,255,.9);color:#222;border:0;font-size:20px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mut);margin-top:10px}
+label b{color:var(--ink);float:right;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+select,input[type=number]{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:12px}.row>*{flex:1}
+.leg{height:12px;border-radius:3px;margin-top:10px}
+.legl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+#figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px 20px;padding-block:18px 8px;border-top:1px solid var(--line)}
+#figs div{padding:8px 0}
+#figs b{display:block;font:700 28px/1.1 Archivo,Inter,sans-serif}
+#figs span{color:var(--mut);font-size:14px}
+.sci{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 28px;padding-bottom:40px}
+.sci p{margin:0;max-width:70ch}
+.sci h3{font:700 17px Archivo,Inter,sans-serif;margin:0 0 4px}
+small{color:var(--mut);font-size:13px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;color:var(--ink);font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.cinfo{margin:0;color:var(--mut);font-size:15px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}dt{color:var(--mut)}dd{margin:0;font-weight:600;text-align:right}
+.hb{height:8px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}.hb i{display:block;height:100%;background:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Plaine et rivière</h1>
+  <p>Carte de 2 000 × 2 000 m, 1 pixel = 1 mètre</p>
+</header>
+<main>
+  <div>
+    <div id="wrap">
+      <canvas id="map" aria-label="Carte du terrain"></canvas>
+      <div id="zoom"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button><button id="zfit" aria-label="Voir toute la carte">⤢</button></div>
+      <div id="scale"><span id="scl">200 m</span><i id="sbar"></i></div>
+      <div id="tip" hidden></div>
+      <div id="busy">Génération du terrain…</div>
+    </div>
+  </div>
+  <aside>
+    <div class="box">
+      <h2>Calque</h2>
+      <div class="tabs" id="layers">
+        <button data-l="relief" aria-pressed="true">Relief</button>
+        <button data-l="alt" aria-pressed="false">Altitude</button>
+        <button data-l="slope" aria-pressed="false">Pente</button>
+        <button data-l="dist" aria-pressed="false">Distance à l'eau</button>
+        <button data-l="hum" aria-pressed="false">Humidité</button>
+      </div>
+      <div class="leg" id="leg"></div>
+      <div class="legl"><span id="l0"></span><span id="l1"></span></div>
+      <label class="chk" for="grid"><input type="checkbox" id="grid" checked> Grille numérotée</label>
+    </div>
+    <div class="box" id="cellbox">
+      <h2 id="ctitle">Case</h2>
+      <p id="cinfo" class="cinfo">Clique sur une case de la carte pour voir son résumé.</p>
+    </div>
+    <div class="box">
+      <h2>Générer</h2>
+      <label for="seed">Graine (même graine = même carte)</label>
+      <input type="number" id="seed" value="7" min="0" step="1">
+      <label for="hills">Collines <b id="hillsv">2</b></label>
+      <input type="range" id="hills" min="1" max="2" step="1" value="2">
+      <label for="hh">Hauteur des collines <b id="hhv">28 m</b></label>
+      <input type="range" id="hh" min="8" max="60" step="1" value="28">
+      <label for="rw">Largeur de la rivière <b id="rwv">22 m</b></label>
+      <input type="range" id="rw" min="6" max="60" step="1" value="22">
+      <label for="gs">Taille des cases de la grille</label>
+      <select id="gs"><option value="50">50 m (1 600 cases)</option><option value="100" selected>100 m (400 cases)</option><option value="200">200 m (100 cases)</option></select>
+      <label for="me">Méandres <b id="mev">1</b></label>
+      <input type="range" id="me" min="0" max="1.6" step="0.1" value="1">
+      <div class="row"><button id="rand">Au hasard</button><button id="gen" class="main">Générer</button></div>
+    </div>
+  </aside>
+</main>
+<section>
+  <div id="figs"></div>
+</section>
+<section class="sci">
+  <div><h3>La rivière suit le modèle des méandres</h3><p>Son tracé est une courbe « engendrée par un sinus » (Langbein et Leopold, 1966) : la direction θ change le long du cours selon θ(s) = ω·sin(2πs/λ), avec une longueur d'onde λ d'environ 12 fois la largeur, comme dans les vraies rivières. Un bruit lent rend chaque boucle différente.</p></div>
+  <div><h3>L'eau descend vers l'aval</h3><p>La plaine s'abaisse de 1,5 m par kilomètre d'ouest en est. Le niveau de l'eau baisse le long du cours, les berges dominent l'eau d'environ 1 m et le lit forme une cuvette, plus profonde au milieu.</p></div>
+  <div><h3>L'humidité va de 0 (sec) à 1 (humide)</h3><p>Elle combine l'indice d'humidité topographique TWI = ln(a / tan β) (Beven et Kirkby, 1979), où a est la surface drainée en amont calculée par écoulement D8 et β la pente, la hauteur au-dessus de la rivière (la nappe est proche dans la plaine basse) et la proximité des berges. Elle est ensuite lissée sur une dizaine de mètres. L'eau vaut 1, les sommets des collines sont les plus secs.</p></div>
+  <div><h3>La grille est numérotée à la création</h3><p>Les cases sont numérotées de gauche à droite puis de haut en bas, la case 1 en haut à gauche. Chaque case garde son altitude moyenne, minimale et maximale, sa part d'eau et son humidité moyenne. Clique sur une case pour voir son résumé.</p></div>
+  <div><h3>Prêt pour les animaux</h3><p>Chaque mètre carré garde son altitude, sa pente, son humidité, l'eau et la distance à l'eau la plus proche (transformée de distance exacte). Les animaux s'en serviront pour boire, se déplacer et choisir où vivre. Le code est dans terrain.js, séparé de l'affichage.</p></div>
+</section>
+<script src="terrain.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const wrap = $('wrap'), cv = $('map'), ctx = cv.getContext('2d');
+const src = document.createElement('canvas'), sctx = src.getContext('2d');
+let T = null, sel = null, layer = 'relief', view = { x: 0, y: 0, z: 1 }, worker = null;
+
+const LEG = {
+  relief: ['linear-gradient(90deg,#6f5233,#a07b4f,#c9a978,#e6d3a8)', 'bas', 'haut'],
+  alt: ['linear-gradient(90deg,#2d5a3c,#7a8f4a,#c7b36a,#b5793f,#8a4a2c,#f0e6d8)', '', ''],
+  slope: ['linear-gradient(90deg,#f6f1e3,#f2c14e,#e36b2c,#7a1f2b)', '0°', '30°+'],
+  dist: ['linear-gradient(90deg,#1f78b4,#6fb2d9,#d9ecf2,#f3e3c2,#c98b4a)', '0 m', '600 m+'],
+  hum: ['linear-gradient(90deg,#d9b779,#e8dcae,#9fc6b8,#4f97b8,#1f5f99)', '0 : sec', '1 : humide'],
+};
+
+const lerp = (a, b, t) => a + (b - a) * t;
+function ramp(stops, t) {
+  t = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+  const i = Math.min(stops.length - 2, Math.floor(t)), f = t - i, a = stops[i], b = stops[i + 1];
+  return [lerp(a[0], b[0], f), lerp(a[1], b[1], f), lerp(a[2], b[2], f)];
+}
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const R_SOIL = ['#6f5233', '#a07b4f', '#c9a978', '#e6d3a8'].map(hex);
+const R_ALT = ['#2d5a3c', '#7a8f4a', '#c7b36a', '#b5793f', '#8a4a2c', '#f0e6d8'].map(hex);
+const R_SLOPE = ['#f6f1e3', '#f2c14e', '#e36b2c', '#7a1f2b'].map(hex);
+const R_DIST = ['#1f78b4', '#6fb2d9', '#d9ecf2', '#f3e3c2', '#c98b4a'].map(hex);
+const R_HUM = ['#d9b779', '#e8dcae', '#9fc6b8', '#4f97b8', '#1f5f99'].map(hex);
+const R_WATER = ['#5aa6d6', '#1f5f99', '#123f6e'].map(hex);
+
+// Dessine le calque choisi dans une image de 2000 × 2000 (une fois par calque).
+function paint() {
+  const S = T.size;
+  if (src.width !== S) { src.width = S; src.height = S; }
+  const img = sctx.createImageData(S, S), d = img.data;
+  const { alt, water, depth, slope, distWater } = T;
+  const lo = T.minAlt, hi = T.maxAlt;
+  const lx = -0.6, ly = -0.6, lz = 0.53; // lumière venant du nord-ouest
+  for (let y = 0; y < S; y++) {
+    const ym = y ? y - 1 : 0, yp = y < S - 1 ? y + 1 : y;
+    for (let x = 0; x < S; x++) {
+      const i = y * S + x, o = i * 4;
+      const xm = x ? x - 1 : 0, xp = x < S - 1 ? x + 1 : x;
+      const gx = (alt[y * S + xp] - alt[y * S + xm]) * 2.5, gy = (alt[yp * S + x] - alt[ym * S + x]) * 2.5;
+      const nl = Math.hypot(gx, gy, 2);
+      const sh = Math.max(0, (-gx * lx - gy * ly + 2 * lz) / nl);
+      let c;
+      if (water[i]) c = ramp(R_WATER, depth[i] / 3);
+      else if (layer === 'relief') c = ramp(R_SOIL, (alt[i] - lo) / (hi - lo));
+      else if (layer === 'alt') c = ramp(R_ALT, (alt[i] - lo) / (hi - lo));
+      else if (layer === 'slope') c = ramp(R_SLOPE, slope[i] / 30);
+      else if (layer === 'hum') c = ramp(R_HUM, T.humidity[i]);
+      else c = ramp(R_DIST, Math.sqrt(distWater[i] / 600));
+      let k = layer === 'relief' ? 0.35 + 0.85 * sh : layer === 'alt' || layer === 'hum' ? 0.75 + 0.3 * sh : 1;
+      if (water[i]) k = 1;
+      // courbes de niveau : fine tous les mètres, épaisse tous les 5 m
+      if (!water[i] && (layer === 'relief' || layer === 'alt')) {
+        const a = alt[i], b = alt[y * S + xp], e = alt[yp * S + x];
+        if (Math.floor(a / 5) !== Math.floor(b / 5) || Math.floor(a / 5) !== Math.floor(e / 5)) k *= 0.62;
+        else if (Math.floor(a) !== Math.floor(b) || Math.floor(a) !== Math.floor(e)) k *= 0.86;
+      }
+      d[o] = c[0] * k; d[o + 1] = c[1] * k; d[o + 2] = c[2] * k; d[o + 3] = 255;
+    }
+  }
+  sctx.putImageData(img, 0, 0);
+  const L = LEG[layer];
+  $('leg').style.background = L[0];
+  $('l0').textContent = layer === 'alt' ? T.minAlt.toFixed(0) + ' m' : L[1];
+  $('l1').textContent = layer === 'alt' ? T.maxAlt.toFixed(0) + ' m' : L[2];
+  draw();
+}
+
+// Affichage : zoom et déplacement dans l'image source
+function size() {
+  const r = wrap.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+}
+function fit() { view = { x: 0, y: 0, z: cv.width / (T ? T.size : 2000) }; clamp(); }
+function clamp() {
+  const S = T ? T.size : 2000, min = cv.width / S;
+  view.z = Math.max(min, Math.min(view.z, 40 * (devicePixelRatio || 1)));
+  const vw = cv.width / view.z, vh = cv.height / view.z;
+  view.x = Math.max(0, Math.min(S - vw, view.x)); view.y = Math.max(0, Math.min(S - vh, view.y));
+}
+function draw() {
+  if (!T) return;
+  ctx.imageSmoothingEnabled = view.z < 1.5;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(src, view.x, view.y, cv.width / view.z, cv.height / view.z, 0, 0, cv.width, cv.height);
+  const dpr0 = devicePixelRatio || 1;
+  if ($('grid').checked && T.grid) {
+    const g = T.grid, px = g.cell * view.z;
+    const c0 = Math.floor(view.x / g.cell), c1 = Math.min(g.cols - 1, Math.floor((view.x + cv.width / view.z) / g.cell));
+    const r0 = Math.floor(view.y / g.cell), r1 = Math.min(g.rows - 1, Math.floor((view.y + cv.height / view.z) / g.cell));
+    ctx.lineWidth = dpr0; ctx.strokeStyle = 'rgba(255,255,255,.45)';
+    ctx.beginPath();
+    for (let c = c0; c <= c1 + 1; c++) { const X = Math.round((c * g.cell - view.x) * view.z) + .5; ctx.moveTo(X, 0); ctx.lineTo(X, cv.height); }
+    for (let r = r0; r <= r1 + 1; r++) { const Y = Math.round((r * g.cell - view.y) * view.z) + .5; ctx.moveTo(0, Y); ctx.lineTo(cv.width, Y); }
+    ctx.stroke();
+    if (sel) {
+      const X = (sel.x0 - view.x) * view.z, Y = (sel.y0 - view.y) * view.z;
+      ctx.lineWidth = 3 * dpr0; ctx.strokeStyle = '#ff6f3c'; ctx.strokeRect(X, Y, sel.size * view.z, sel.size * view.z);
+    }
+    const fs = Math.min(15, Math.max(11, px / dpr0 / 3.4)) * dpr0;
+    if (px / dpr0 >= 30) {
+      ctx.font = `600 ${fs}px Inter, sans-serif`; ctx.textBaseline = 'top';
+      ctx.lineWidth = 3 * dpr0; ctx.strokeStyle = 'rgba(0,0,0,.65)'; ctx.fillStyle = '#fff';
+      for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+        const id = String(r * g.cols + c + 1), X = (c * g.cell - view.x) * view.z + 4 * dpr0, Y = (r * g.cell - view.y) * view.z + 3 * dpr0;
+        ctx.strokeText(id, X, Y); ctx.fillText(id, X, Y);
+      }
+    }
+  } else if (sel) {
+    const X = (sel.x0 - view.x) * view.z, Y = (sel.y0 - view.y) * view.z;
+    ctx.lineWidth = 3 * dpr0; ctx.strokeStyle = '#ff6f3c'; ctx.strokeRect(X, Y, sel.size * view.z, sel.size * view.z);
+  }
+  // échelle : longueur ronde proche de 110 px à l'écran
+  const dpr = devicePixelRatio || 1, mPerCss = dpr / view.z, target = 110 * mPerCss;
+  const nice = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(v => v >= target * 0.6) || 1000;
+  $('sbar').style.width = (nice / mPerCss) + 'px';
+  $('scl').textContent = nice >= 1000 ? nice / 1000 + ' km' : nice + ' m';
+}
+function zoomAt(f, cx, cy) {
+  const mx = view.x + cx / view.z, my = view.y + cy / view.z;
+  view.z *= f; view.x = mx - cx / view.z; view.y = my - cy / view.z; clamp(); draw();
+}
+const toCanvas = e => { const r = cv.getBoundingClientRect(), dpr = cv.width / r.width; return [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr]; };
+
+wrap.addEventListener('wheel', e => { e.preventDefault(); const [x, y] = toCanvas(e); zoomAt(Math.exp(-e.deltaY * 0.0015), x, y); }, { passive: false });
+const ptrs = new Map(); let pinch = 0;
+let downAt = null;
+wrap.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; downAt = [e.clientX, e.clientY]; wrap.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, toCanvas(e)); wrap.classList.add('drag'); $('tip').hidden = true; });
+wrap.addEventListener('pointermove', e => {
+  const p = toCanvas(e);
+  if (ptrs.has(e.pointerId)) {
+    const old = ptrs.get(e.pointerId); ptrs.set(e.pointerId, p);
+    if (ptrs.size === 1) { view.x -= (p[0] - old[0]) / view.z; view.y -= (p[1] - old[1]) / view.z; clamp(); draw(); }
+    else if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()], dist = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pinch) zoomAt(dist / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+      pinch = dist;
+    }
+    return;
+  }
+  if (!T || e.pointerType === 'touch') return;
+  const mx = view.x + p[0] / view.z, my = view.y + p[1] / view.z;
+  if (mx < 0 || my < 0 || mx >= T.size || my >= T.size) { $('tip').hidden = true; return; }
+  const i = Math.floor(my) * T.size + Math.floor(mx);
+  const cid = Math.floor(my / T.grid.cell) * T.grid.cols + Math.floor(mx / T.grid.cell) + 1;
+  const lines = [`Case n° ${cid} · x ${Math.floor(mx)} m, y ${Math.floor(my)} m`, `Altitude ${T.alt[i].toFixed(1)} m`, `Humidité ${T.humidity[i].toFixed(2).replace('.', ',')}`];
+  if (T.water[i]) lines.push(`Dans l'eau, profondeur ${T.depth[i].toFixed(1)} m`);
+  else lines.push(`Pente ${T.slope[i].toFixed(1)}°`, `Eau à ${Math.round(T.distWater[i])} m`);
+  const tip = $('tip'); tip.textContent = ''; lines.forEach(l => { const s = document.createElement('div'); s.textContent = l; tip.append(s); });
+  const r = wrap.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
+  tip.hidden = false;
+  tip.style.left = Math.min(cx + 14, r.width - tip.offsetWidth - 6) + 'px';
+  tip.style.top = Math.min(cy + 14, r.height - tip.offsetHeight - 6) + 'px';
+});
+const up = e => {
+  if (e.type === 'pointerup' && downAt && T && ptrs.size === 1 && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) < 6) {
+    const p = toCanvas(e), mx = view.x + p[0] / view.z, my = view.y + p[1] / view.z;
+    if (mx >= 0 && my >= 0 && mx < T.size && my < T.size) select(T.grid.cells[Math.floor(my / T.grid.cell) * T.grid.cols + Math.floor(mx / T.grid.cell)]);
+  }
+  downAt = null; ptrs.delete(e.pointerId); pinch = 0; if (!ptrs.size) wrap.classList.remove('drag'); };
+wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', up);
+wrap.addEventListener('pointerleave', () => { $('tip').hidden = true; });
+const f1 = v => v.toFixed(1).replace('.', ',');
+function select(c) {
+  sel = c; draw();
+  $('ctitle').textContent = `Case n° ${c.id}`;
+  const rows = [
+    ['Position', `colonne ${c.col}, ligne ${c.row}`],
+    ['Coin', `x ${c.x0} m, y ${c.y0} m`],
+    ['Altitude moyenne', f1(c.alt) + ' m'],
+    ['Altitude min – max', `${f1(c.altMin)} – ${f1(c.altMax)} m`],
+    ["Part d'eau", Math.round(c.water * 100) + ' %'],
+    ['Humidité moyenne', c.humidity.toFixed(2).replace('.', ',')],
+  ];
+  const box = $('cinfo'); box.textContent = '';
+  const dl = document.createElement('dl');
+  rows.forEach(([a, b]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = a; dd.textContent = b; dl.append(dt, dd); });
+  const bar = document.createElement('div'); bar.className = 'hb'; bar.innerHTML = '<i></i>'; bar.firstChild.style.width = (c.humidity * 100) + '%';
+  box.append(dl, bar);
+}
+$('grid').addEventListener('change', draw);
+$('zin').onclick = () => zoomAt(1.6, cv.width / 2, cv.height / 2);
+$('zout').onclick = () => zoomAt(1 / 1.6, cv.width / 2, cv.height / 2);
+$('zfit').onclick = () => { fit(); draw(); };
+const ro = new ResizeObserver(() => { const keep = T && view.z > cv.width / T.size + 1e-6; const c = [view.x, view.y, view.z / (cv.width || 1)]; size(); if (keep) { view.x = c[0]; view.y = c[1]; view.z = c[2] * cv.width; clamp(); } else fit(); draw(); });
+ro.observe(wrap);
+
+document.querySelectorAll('#layers button').forEach(b => b.onclick = () => {
+  layer = b.dataset.l;
+  document.querySelectorAll('#layers button').forEach(o => o.setAttribute('aria-pressed', o === b));
+  if (T) paint();
+});
+
+const P = () => ({ gridCell: +$('gs').value, seed: +$('seed').value || 0, hills: +$('hills').value, hillHeight: +$('hh').value, riverWidth: +$('rw').value, meander: +$('me').value });
+function labels() { $('hillsv').textContent = $('hills').value; $('hhv').textContent = $('hh').value + ' m'; $('rwv').textContent = $('rw').value + ' m'; $('mev').textContent = (+$('me').value).toFixed(1); }
+['hills', 'hh', 'rw', 'me'].forEach(id => $(id).addEventListener('input', labels));
+
+function figs() {
+  const f = [
+    [(T.riverLength / 1000).toFixed(2).replace('.', ',') + ' km', 'longueur de la rivière sur la carte'],
+    [(T.riverLength / 2000).toFixed(2).replace('.', ','), 'sinuosité (longueur ÷ distance en ligne droite)'],
+    [(T.waterArea / 10000).toFixed(1).replace('.', ',') + ' ha', 'surface en eau'],
+    ...T.hills.map((h, k) => [Math.round(h.top) + ' m', `sommet de la colline ${k + 1}`]),
+    [Math.round(T.maxAlt - T.minAlt) + ' m', 'dénivelé total de la carte'],
+    [(T.grid.cells.reduce((a, c) => a + c.humidity, 0) / T.grid.count).toFixed(2).replace('.', ','), 'humidité moyenne du sol (0 sec, 1 humide)'],
+    [T.grid.count + ' cases', `grille de ${T.grid.cell} m × ${T.grid.cell} m`],
+  ];
+  $('figs').innerHTML = f.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
+}
+
+function generate() {
+  $('busy').hidden = false; $('gen').disabled = true;
+  const params = P();
+  const done = data => {
+    T = data; $('busy').hidden = true; $('gen').disabled = false;
+    sel = null; $('ctitle').textContent = 'Case'; $('cinfo').textContent = 'Clique sur une case de la carte pour voir son résumé.';
+    fit(); paint(); figs(); save();
+  };
+  try {
+    if (!worker) { worker = new Worker('worker.js'); }
+    worker.onmessage = e => done(e.data);
+    worker.onerror = () => { worker = null; setTimeout(() => done(new Terrain(params)), 30); };
+    worker.postMessage(params);
+  } catch (err) { setTimeout(() => done(new Terrain(params)), 30); }
+}
+$('gen').onclick = generate;
+$('rand').onclick = () => { $('seed').value = Math.floor(Math.random() * 100000); generate(); };
+
+// garder les réglages si la page se recharge
+function save() { window.claude?.hot?.snapshot?.(() => P()); }
+function start(d) {
+  if (d && d.seed !== undefined) { $('seed').value = d.seed; $('hills').value = d.hills; $('hh').value = d.hillHeight; $('rw').value = d.riverWidth; $('me').value = d.meander; if (d.gridCell) $('gs').value = d.gridCell; }
+  labels(); size(); generate();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
